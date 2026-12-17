@@ -1,0 +1,41 @@
+id,text,language,department,urgency,ward,source,notes
+F001,"Nehru Road பகுதியில் மூன்று நாட்களாக குப்பை அள்ளப்படவில்லை, துர்நாற்றம் வீசுகிறது.",ta,sanitation,mid,Ward 5,text,written before the Tamil/Tanglish fix; needs native review
+F002,"Park Street வீட்டு வாசலில் மின்கம்பி அறுந்து தொங்குகிறது, உடனடியாக சரிசெய்யுங்கள்.",ta,electricity,high,Ward 15,text,written before the Tamil/Tanglish fix; needs native review
+F003,Mill Street குடியிருப்புகளில் குழாயில் தண்ணீர் மிகக் குறைவாக வருகிறது.,ta,water,low,Ward 21,text,written before the Tamil/Tanglish fix; needs native review
+F004,"Station Road அருகே சாலையில் பெரிய குழி உள்ளது, இருசக்கர வாகனங்கள் விழுகின்றன.",ta,roads,mid,Ward 18,image,written before the Tamil/Tanglish fix; needs native review
+F005,"Anna Main Road பகுதியில் நேற்று இரவு வீட்டில் திருட்டு நடந்தது, காவல் துறை விசாரிக்க வேண்டும்.",ta,police,mid,Ward 12,text,written before the Tamil/Tanglish fix; needs native review
+F006,Canal Road பகுதியில் கொசுத் தொல்லையால் பலருக்கு காய்ச்சல் பரவி வருகிறது.,ta,health,high,Ward 15,voice,written before the Tamil/Tanglish fix; needs native review
+F007,"River Road பகுதியில் ஐந்து நாட்களாக மின்சாரம் இல்லை, வயதானவர்கள் சிரமப்படுகிறார்கள்.",ta,electricity,high,Ward 21,text,written before the Tamil/Tanglish fix; needs native review
+F008,Bus Stand Road பேருந்து நிலையம் அருகே தெருவிளக்குகள் எரியவில்லை.,ta,electricity,mid,Ward 7,image,written before the Tamil/Tanglish fix; needs native review
+F009,Garden Lane பகுதியில் சாக்கடை அடைத்து கழிவுநீர் வீட்டுக்குள் புகுகிறது.,ta,sanitation,mid,Ward 21,text,written before the Tamil/Tanglish fix; needs native review
+F010,Library Road அரசு மருத்துவமனையில் மருத்துவர் இல்லாததால் நோயாளிகள் காத்திருக்கிறார்கள்.,ta,health,mid,Ward 18,voice,written before the Tamil/Tanglish fix; needs native review
+F011,"Lake View Road பள்ளி அருகே சாக்கடை மூடி திறந்து கிடக்கிறது, குழந்தைகள் விழக்கூடும்.",ta,roads,high,Ward 15,image,written before the Tamil/Tanglish fix; needs native review
+F012,"Market Road பகுதியில் இரவில் குடித்துவிட்டு சண்டை போடுகிறார்கள், ரோந்து தேவை.",ta,police,low,Ward 7,text,written before the Tamil/Tanglish fix; needs native review
+F013,Temple Road குடிநீர் குழாய் உடைந்து தெரு முழுவதும் தண்ணீர் ஓடுகிறது.,ta,water,high,Ward 12,image,written before the Tamil/Tanglish fix; needs native review
+F014,"Green Park Avenue பகுதியில் குப்பைத் தொட்டிகள் போதவில்லை, கூடுதல் தொட்டிகள் வைக்கவும்.",ta,sanitation,low,Ward 18,text,written before the Tamil/Tanglish fix; needs native review
+F015,Bazaar Street பகுதியில் நான்கு நாட்களாக குடிநீர் வரவில்லை.,ta,water,high,Ward 5,voice,written before the Tamil/Tanglish fix; needs native review
+F016,School Street அருகே பாதசாரிகள் கடக்க வெள்ளைக் கோடு வரைய வேண்டுகிறேன்.,ta,roads,low,Ward 12,text,written before the Tamil/Tanglish fix; needs native review
+F017,Gandhi Street சாலையில் இறந்த நாய் இரண்டு நாட்களாக கிடக்கிறது.,ta,sanitation,mid,Ward 5,image,written before the Tamil/Tanglish fix; needs native review
+F018,"Park Street பகுதிக்கு ஆம்புலன்ஸ் வர ஒரு மணி நேரம் ஆனது, நோயாளியின் நிலை கவலைக்கிடம்.",ta,health,high,Ward 15,voice,written before the Tamil/Tanglish fix; needs native review
+F019,"Nehru Road மின்மாற்றி அருகே தீப்பொறி பறக்கிறது, மிகவும் ஆபத்தாக உள்ளது.",ta,electricity,high,Ward 5,text,written before the Tamil/Tanglish fix; needs native review
+F020,"Station Road பகுதியில் ஆயுதங்களுடன் சிலர் மிரட்டுகிறார்கள், போலீஸ் உடனே வர வேண்டும்.",ta,police,high,Ward 18,text,written before the Tamil/Tanglish fix; needs native review
+F021,"Mill Street la naalu naala thanni varala, kuzhandhaigal romba kashtapaduranga.",tanglish,water,high,Ward 21,text,written before the Tamil/Tanglish fix; needs native review
+F022,"Temple Street la street light eriyala, iravu romba iruttu.",tanglish,electricity,mid,Ward 7,text,written before the Tamil/Tanglish fix; needs native review
+F023,"Anna Main Road la rendu naala kuppai edukkala, naatram thaangala.",tanglish,sanitation,mid,Ward 12,voice,written before the Tamil/Tanglish fix; needs native review
+F024,"Lake View Road la perusa pallam irukku, bike la pora aalunga vizhuranga.",tanglish,roads,mid,Ward 15,image,written before the Tamil/Tanglish fix; needs native review
+F025,"River Road la transformer pakkathula theeppori varudhu, bayama irukku.",tanglish,electricity,high,Ward 21,voice,written before the Tamil/Tanglish fix; needs native review
+F026,"Canal Road la kosu thollai adhigam, neraya perukku jooram varudhu.",tanglish,health,high,Ward 15,text,written before the Tamil/Tanglish fix; needs native review
+F027,"Gandhi Street la nethu raathiri veetla thirudu nadandhuchu, police varanum.",tanglish,police,mid,Ward 5,text,written before the Tamil/Tanglish fix; needs native review
+F028,Bus Stand Road la kudineer pipe udanju thanni ellaam road la odudhu.,tanglish,water,high,Ward 7,image,written before the Tamil/Tanglish fix; needs native review
+F029,"School Street la manhole moodi illa, kuzhandhaigal vizha vaaippu irukku.",tanglish,roads,high,Ward 12,image,written before the Tamil/Tanglish fix; needs native review
+F030,Park Street la drainage adaichu kazhivu neer veetukku varudhu.,tanglish,sanitation,mid,Ward 15,text,written before the Tamil/Tanglish fix; needs native review
+F031,"Garden Lane la clinic la doctor illa, moonu naala aachu.",tanglish,health,mid,Ward 21,voice,written before the Tamil/Tanglish fix; needs native review
+F032,"Library Road la kaalaila irundhu current illa, 6 naala aachu, vayasaanavanga kashtapaduranga.",tanglish,electricity,high,Ward 18,text,written before the Tamil/Tanglish fix; needs native review
+F033,"Market Road la raathri loud speaker pottu thollai pannuranga, konjam gavanichchu paarunga.",tanglish,police,low,Ward 7,voice,written before the Tamil/Tanglish fix; needs native review
+F034,Nehru Road la thanni pressure romba kammiya varudhu.,tanglish,water,low,Ward 5,text,written before the Tamil/Tanglish fix; needs native review
+F035,"Green Park Avenue la kuppai thotti nirambi vazhiyudhu, eduthuttu ponga.",tanglish,sanitation,mid,Ward 18,image,written before the Tamil/Tanglish fix; needs native review
+F036,"Station Road la zebra crossing venum, school pasanga road cross panna kashtam.",tanglish,roads,low,Ward 18,text,written before the Tamil/Tanglish fix; needs native review
+F037,Bazaar Street la sethu pona naai rendu naala road la kidakku.,tanglish,sanitation,mid,Ward 5,image,written before the Tamil/Tanglish fix; needs native review
+F038,"Temple Road la streetlight rendu moonu eriyala, konjam paathukonga.",tanglish,electricity,mid,Ward 12,text,written before the Tamil/Tanglish fix; needs native review
+F039,"Lake View Road la ambulance ku call pannom, 45 nimisham aachu innum varala, patient seriousa irukkaru.",tanglish,health,high,Ward 15,voice,written before the Tamil/Tanglish fix; needs native review
+F040,"Garden Lane la sandai, aayudham vechu bayamurithuranga, udane police vaanga.",tanglish,police,high,Ward 21,text,written before the Tamil/Tanglish fix; needs native review

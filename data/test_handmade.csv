@@ -1,0 +1,196 @@
+id,text,language,department,urgency,ward,source,notes
+H001,"Gandhi Street la daily night 11 manikku mela loudspeaker romba sathama irukku, thoonga mudiyala.",tanglish,police,low,Ward 5,text,
+H002,மழைக்குப் பிறகு Temple Street சாலை மிகவும் சேதமடைந்துள்ளது.,ta,roads,mid,Ward 7,text,
+H003,School Street पर बिजली का तार टूटकर सड़क पर गिर गया है और उससे चिंगारी निकल रही है।,hi,electricity,high,Ward 12,text,
+H004,Lake View Road சந்திப்பில் பாதசாரிகள் கடக்க வெள்ளை கோடு (Zebra crossing) போடவும்.,ta,roads,low,Ward 15,voice,voice-transcript
+H005,[Photo attached] Deep caved-in pit on Library Road near the school gate is dangerous for children.,en,roads,high,Ward 18,image,vulnerable-group|photo-attached
+H006,Garden Lane பகுதியில் கூடுதலாக இரண்டு குப்பைத் தொட்டிகள் வைக்க வேண்டுகிறோம்.,ta,sanitation,low,Ward 21,text,
+H007,Gandhi Street அருகே உள்ள ஆரம்ப சுகாதார நிலையத்தில் 2 நாட்களாக மருத்துவர் இல்லை.,ta,health,mid,Ward 5,text,
+H008,"Temple Street clinic la 2 naala doctor illa, patient ellam thirumbi poranga.",tanglish,health,mid,Ward 7,text,
+H009,"Hello sir, no doctor has been available at the Ward 12 clinic on School Street for 5 days.",en,health,high,Ward 12,voice,ward-mentioned|duration-escalated|voice-transcript
+H010,[Photo attached] Please trim tree branches touching the overhead power line on Lake View Road.,en,electricity,low,Ward 15,image,photo-attached
+H011,transformer near library road caught fire an hour ago and smoke is coming out.,en,electricity,high,Ward 18,text,lowercase
+H012,"Garden Lane school pakkathula drainage thanni road la vazhiyuthu, kuzhandhaigalukku fever varum.",tanglish,sanitation,high,Ward 21,text,vulnerable-group
+H013,Armed miscreants are threatening shopkeepers on Gandhi Street; send police immediately.,en,police,high,Ward 5,text,
+H014,"Ward 7 Temple Street பகுதியில் 6 நாட்களாக மின்சாரம் இல்லை, முதியவர்கள் மற்றும் குழந்தைகள் மிகவும் சிரமப்படுகின்றனர்.",ta,electricity,high,Ward 7,voice,ward-mentioned|duration-escalated|vulnerable-group|voice-transcript
+H015,[Photo attached] Sewage is overflowing onto School Street right outside the primary school.,en,sanitation,high,Ward 12,image,vulnerable-group|photo-attached
+H016,"Garden Lane pakkathula nethu evening chain snatching nadandhuchu, police action venum.",tanglish,police,mid,Ward 21,text,
+H017,"Hello sir, Gandhi Street la nethu night bike thirudu poyiduchu, CCTV check pannunga.",tanglish,police,mid,Ward 5,voice,voice-transcript
+H018,[फोटो संलग्न] Temple Street में दो दिनों से बार-बार बिजली जा रही है।,hi,electricity,mid,Ward 7,image,photo-attached
+H019,Lake View Road பகுதியில் உள்ள சாய்ந்த மின்கம்பத்தை ஓரமாக மாற்ற வேண்டுகிறோம்.,ta,electricity,low,Ward 15,text,
+H020,Library Road பகுதியில் தேங்கிய நீரால் கொசு தொல்லை அதிகரித்து டெங்கு காய்ச்சல் பரவுகிறது.,ta,health,high,Ward 18,text,
+H021,Garden Lane पर दो नए बड़े कूड़ेदान रखवाने की कृपा करें।,hi,sanitation,low,Ward 21,voice,voice-transcript
+H022,[फोटो संलग्न] Gandhi Street के कोने पर लगे बिजली के खंभे को थोड़ा पीछे हटाने का अनुरोध है।,hi,electricity,low,Ward 5,image,photo-attached
+H023,"Temple Street la thanni thengi kosu romba athigam aayiduchu, neraya perukku fever varuthu.",tanglish,health,high,Ward 7,text,
+H024,School Street पर कल शाम मोबाइल छीनने की घटना हुई है।,hi,police,mid,Ward 12,text,
+H025,Lake View Road के पास पैदल चलने वालों के लिए जेब्रा क्रॉसिंग बनाने की कृपा करें।,hi,roads,low,Ward 15,text,
+H026,"Hello sir, Library Road la current voltage romba kammiya irukku, fan kooda odala.",tanglish,electricity,mid,Ward 18,voice,voice-transcript
+H027,"[फोटो संलग्न] Garden Lane पर 6 दिनों से कचरा नहीं उठा है, चारों तरफ बदबू और मक्खियां हैं।",hi,sanitation,high,Ward 21,image,duration-escalated|photo-attached
+H028,"Gandhi Street corner la irukkura EB post ah konjam side la maathi vaingga, vandi thiruppa kashtama irukku.",tanglish,electricity,low,Ward 5,text,
+H029,"Temple Street की सड़क पर कई गहरे गड्ढे बन गए हैं, गाड़ियां फंस रही हैं।",hi,roads,mid,Ward 7,text,
+H030,"school street naduvula manhole moodi illa, romba aabatha irukku udane moodi podunga.",tanglish,roads,high,Ward 12,text,lowercase
+H031,"Hello sir, kindly extend the morning water supply timing by 30 minutes on Lake View Road.",en,water,low,Ward 15,voice,voice-transcript
+H032,[புகைப்படம் இணைக்கப்பட்டுள்ளது] Library Road பகுதியில் நேற்று இரவு நிறுத்தப்பட்டிருந்த இருசக்கர வாகனம் திருடு போனது.,ta,police,mid,Ward 18,image,photo-attached
+H033,"Garden Lane la kosu marundhu adichu romba naal aachu, konjam fogging pannunga.",tanglish,health,mid,Ward 21,text,
+H034,"Gandhi Street la 3 naala kuppai vandi varala, ella veetu kuppaiyum theruvula irukku.",tanglish,sanitation,mid,Ward 5,text,
+H035,Urgent: A violent fight with iron rods is happening right now near Temple Street.,en,police,high,Ward 7,text,
+H036,Library Road அருகே நேற்று மாலை நகை பறிப்பு சம்பவம் நடந்துள்ளது.,ta,police,mid,Ward 18,text,
+H037,Requesting regular evening police patrolling near the school on Garden Lane.,en,police,low,Ward 21,text,
+H038,"Gandhi Street la 6 naala current varala, kuzhandhaigalum periyavangalum romba kashtapaduranga.",tanglish,electricity,high,Ward 5,text,duration-escalated|vulnerable-group
+H039,"Hello sir, requesting an awareness camp on seasonal flu near Temple Street.",en,health,low,Ward 7,voice,voice-transcript
+H040,[फोटो संलग्न] School Street में 5 दिनों से पीने का पानी बिल्कुल नहीं आ रहा है।,hi,water,high,Ward 12,image,duration-escalated|photo-attached
+H041,Lake View Road में मच्छरों का प्रकोप बहुत बढ़ गया है और कई लोगों को बुखार आ रहा है।,hi,health,high,Ward 15,text,
+H042,Tap water on Library Road is muddy and has a foul smell since yesterday.,en,water,mid,Ward 18,text,
+H043,"Garden Lane பகுதியில் 5 நாட்களாக குப்பை அள்ளப்படவில்லை, துர்நாற்றம் தாங்க முடியவில்லை.",ta,sanitation,high,Ward 21,text,duration-escalated
+H044,[Photo attached] Waste collection van has not visited Temple Street (Ward 7) for 3 days.,en,sanitation,mid,Ward 7,image,ward-mentioned|photo-attached
+H045,"Lake View Road la street light 3 naala eriyala, night la romba irutta irukku.",tanglish,electricity,mid,Ward 15,text,
+H046,"Library Road சாலையில் நிறைய குழிகள் உள்ளன, வாகனங்கள் செல்ல முடியவில்லை.",ta,roads,mid,Ward 18,text,
+H047,"Garden Lane சாலையில் பாதாள சாக்கடை மூடி திறந்து கிடக்கிறது, குழந்தைகள் விழுந்துவிடும் அபாயம் உள்ளது.",ta,roads,high,Ward 21,voice,vulnerable-group|voice-transcript
+H048,[Photo attached] Large potholes on Gandhi Street are causing traffic jams and damaging bikes.,en,roads,mid,Ward 5,image,photo-attached
+H049,"Mazhaikku appuram Temple Street road romba mosama odanji irukku, konjam repair pannunga.",tanglish,roads,mid,Ward 7,text,
+H050,Lake View Road பகுதியில் இரவு 11 மணிக்கு மேல் அதிக சத்தத்துடன் ஒலிபெருக்கி போடுகிறார்கள்.,ta,police,low,Ward 15,text,
+H051,"[Photo anuppirukken] Garden Lane pakkathula rendu extra dustbin vaingga, kuppai kotta easy ah irukkum.",tanglish,sanitation,low,Ward 21,image,photo-attached
+H052,"Gandhi Street पर मेनहोल का ढक्कन गायब है, रात में कोई भी गिर सकता है।",hi,roads,high,Ward 5,text,
+H053,"Temple Street pakkathula live current wire road la kidakku, romba danger ah irukku udane paarunga.",tanglish,electricity,high,Ward 7,text,
+H054,School Street தெருவில் கடந்த 2 நாட்களாக தண்ணீர் சரியாக வரவில்லை.,ta,water,mid,Ward 12,text,
+H055,"Lake View Road में सुबह पानी का प्रेशर बहुत कम रहता है, टंकी नहीं भरती।",hi,water,low,Ward 15,voice,voice-transcript
+H056,"[Photo anuppirukken] Library Road la 5 naala thanni varala, veetla kuzhandhainga irukkanga romba kashtama irukku.",tanglish,water,high,Ward 18,image,duration-escalated|vulnerable-group|photo-attached
+H057,Gandhi Street பகுதியில் வரும் குடிநீர் கலங்கலாகவும் துர்நாற்றத்துடனும் உள்ளது.,ta,water,mid,Ward 5,text,
+H058,"Temple Street la 2 naala thanni correct ah varala, konjam check pannunga.",tanglish,water,mid,Ward 7,text,
+H059,School Street பகுதியில் குடிநீர் பிரதான குழாய் உடைந்து தண்ணீர் வீணாக ஓடுகிறது.,ta,water,high,Ward 12,voice,voice-transcript
+H060,"[புகைப்படம் இணைக்கப்பட்டுள்ளது] Lake View Road தெருவில் 5 நாட்களாக குடிநீர் வரவில்லை, உடனடியாக லாரி மூலம் தண்ணீர் அனுப்பவும்.",ta,water,high,Ward 15,image,duration-escalated|photo-attached
+H061,"Library Road அருகே மின்சார கம்பி அறுந்து சாலையில் விழுந்துள்ளது, தீப்பொறி வருகிறது.",ta,electricity,high,Ward 18,text,
+H062,Please paint a zebra crossing and install a speed breaker near Garden Lane.,en,roads,low,Ward 21,text,
+H063,Requesting to relocate the leaning electric pole from the corner of Gandhi Street (Ward 5).,en,electricity,low,Ward 5,text,ward-mentioned
+H064,"Hello sir, Temple Street la vara kudineer romba kalangala smell adikkuthu, kudikka mudiyala.",tanglish,water,mid,Ward 7,voice,voice-transcript
+H065,[Photo attached] The ward clinic near School Street has been without a doctor for the past 2 days.,en,health,mid,Ward 12,image,photo-attached
+H066,"Lake View Road road full ah pallam ah irukku, car bike ellam damage aaguthu.",tanglish,roads,mid,Ward 15,text,
+H067,"Library Road பள்ளிக்கூடம் அருகே கழிவுநீர் வழிந்தோடுகிறது, குழந்தைகளுக்கு நோய் பரவும் அபாயம்.",ta,sanitation,high,Ward 18,text,vulnerable-group
+H068,"Garden Lane से कल रात दो मोटरसाइकिल चोरी हो गईं, कृपया जांच करें।",hi,police,mid,Ward 21,text,
+H069,"Hello sir, power outage on Gandhi Street for the last 2 days during afternoon hours.",en,electricity,mid,Ward 5,voice,voice-transcript
+H070,"[Photo anuppirukken] Temple Street pakkathula zebra crossing illa, nadandhu poravangalukku konjam paint podunga.",tanglish,roads,low,Ward 7,image,photo-attached
+H071,Three street lights on School Street have not been working since Tuesday evening.,en,electricity,mid,Ward 12,text,
+H072,Lake View Road பள்ளி அருகே மாலை நேரத்தில் போலீஸ் ரோந்து அதிகரிக்க வேண்டும்.,ta,police,low,Ward 15,text,
+H073,Library Road पर पानी की मुख्य पाइपलाइन फट गई है और पूरी सड़क पर पानी बह रहा है।,hi,water,high,Ward 18,text,
+H074,[Photo attached] Main drinking water pipe burst on Gandhi Street; clean water is flooding the entire lane.,en,water,high,Ward 5,image,photo-attached
+H075,"School Street la main water pipe odanji road full ah thanni oduthu, udane stop pannunga.",tanglish,water,high,Ward 12,text,
+H076,"Lake View Road பகுதியில் சாலை உள்வாங்கி பெரிய குழி ஏற்பட்டுள்ளது, உடனே சரிசெய்யவும்.",ta,roads,high,Ward 15,text,
+H077,"Hello sir, requesting a footpath repair along Library Road for morning walkers.",en,roads,low,Ward 18,voice,voice-transcript
+H078,[Photo attached] Emergency: An elderly person collapsed on Garden Lane; we called 108 ambulance 45 minutes ago and it has not arrived.,en,health,high,Ward 21,image,vulnerable-group|photo-attached
+H079,Gandhi Street பகுதியில் இலவச மருத்துவ முகாம் நடத்த வேண்டுகிறோம்.,ta,health,low,Ward 5,text,
+H080,Dengue fever cases are rising on Temple Street due to stagnant water and heavy mosquitoes.,en,health,high,Ward 7,text,
+H081,No power supply on School Street in Ward 12 for the past 5 days; elderly residents are struggling in the heat.,en,electricity,high,Ward 12,text,ward-mentioned|duration-escalated|vulnerable-group
+H082,Lake View Road में पिछले दो दिन से पानी की सप्लाई अनियमित है।,hi,water,mid,Ward 15,voice,voice-transcript
+H083,"[புகைப்படம் இணைக்கப்பட்டுள்ளது] Library Road தெருவிளக்குகள் கடந்த மூன்று நாட்களாக எரியவில்லை, இரவில் இருட்டாக உள்ளது.",ta,electricity,mid,Ward 18,image,photo-attached
+H084,"Gandhi Street की स्ट्रीट लाइट तीन दिन से बंद है, रात में अंधेरा रहता है।",hi,electricity,mid,Ward 5,text,
+H085,Frequent voltage fluctuations on Temple Street are damaging home appliances.,en,electricity,mid,Ward 7,text,
+H086,School Street में पिछले 3 दिनों से सफाई कर्मचारी कचरा लेने नहीं आए हैं।,hi,sanitation,mid,Ward 12,voice,voice-transcript
+H087,[Photo attached] A snapped high-tension wire is lying across Lake View Road near the bus stop and sparking badly.,en,electricity,high,Ward 15,image,photo-attached
+H088,Library Road school pakkathula evening time la police patrol konjam athigam pannunga.,tanglish,police,low,Ward 18,text,
+H089,Garden Lane में नल से गंदा और बदबूदार पानी आ रहा है।,hi,water,mid,Ward 21,text,
+H090,"Gandhi Street மூலை அருகே இறந்த நாய் கிடக்கிறது, உடனே அப்புறப்படுத்தவும்.",ta,sanitation,mid,Ward 5,text,
+H091,Temple Street में इस रविवार एक मुफ्त स्वास्थ्य जांच शिविर लगवाने का अनुरोध है।,hi,health,low,Ward 7,voice,voice-transcript
+H092,[Photo attached] Mosquito fogging has not been done on School Street this month.,en,health,mid,Ward 12,image,photo-attached
+H093,Library Road பகுதியில் கொசு மருந்து அடிக்க வேண்டுகிறோம்.,ta,health,mid,Ward 18,text,
+H094,Garden Lane के सरकारी क्लिनिक में दो दिन से डॉक्टर नहीं बैठ रहे हैं।,hi,health,mid,Ward 21,text,
+H095,"Hello sir, Gandhi Street la oru periyavarukku udambu mudiyala, ambulance phone panni 1 hour aachu innum varala.",tanglish,health,high,Ward 5,voice,vulnerable-group|voice-transcript
+H096,"[Photo anuppirukken] Temple Street la oru free medical camp nadathunga, makkalukku romba useful ah irukkum.",tanglish,health,low,Ward 7,image,photo-attached
+H097,A dead stray animal is lying near the corner of Lake View Road since this morning.,en,sanitation,mid,Ward 15,text,
+H098,Library Road में इस महीने मच्छर मारने का धुआं नहीं छिड़का गया है।,hi,health,mid,Ward 18,text,
+H099,"[Photo anuppirukken] Gandhi Street la 5 naala kuppai allala, romba naatham adikkuthu udane clean pannunga.",tanglish,sanitation,high,Ward 5,image,duration-escalated|photo-attached
+H100,"Temple Street corner la oru dead dog kidakku, romba smell varuthu udane edunga.",tanglish,sanitation,mid,Ward 7,text,
+H101,School Street தெருவில் கடந்த 3 நாட்களாக குப்பை வண்டி வரவில்லை.,ta,sanitation,mid,Ward 12,text,
+H102,"Library Road में स्कूल के पास सड़क धंस गई है, बच्चों के लिए बहुत खतरा है।",hi,roads,high,Ward 18,voice,vulnerable-group|voice-transcript
+H103,[Photo attached] Two parked motorcycles were stolen from Garden Lane last night.,en,police,mid,Ward 21,image,photo-attached
+H104,Gandhi Street பகுதியில் மின்னழுத்த ஏற்ற இறக்கம் அதிகமாக உள்ளது.,ta,electricity,mid,Ward 5,text,
+H105,"Temple Street में रोज रात देर तक तेज आवाज में डीजे बजता है, कृपया रोक लगाएं।",hi,police,low,Ward 7,text,
+H106,"Hello sir, requesting regular sweeping of dry leaves along Lake View Road.",en,sanitation,low,Ward 15,voice,voice-transcript
+H107,[Photo attached] Garbage has not been cleared on Library Road for 6 days; stray dogs and flies are everywhere.,en,sanitation,high,Ward 18,image,duration-escalated|photo-attached
+H108,Loudspeakers are playing music past 11 PM every night on Garden Lane; please stop the noise.,en,police,low,Ward 21,text,
+H109,Please place two additional dustbins near the bus stop on Temple Street.,en,sanitation,low,Ward 7,text,
+H110,"Hello sir, School Street la road ulvaangi periya kuzhi aayiduchu, school pasanga nadakka bayama irukku.",tanglish,roads,high,Ward 12,voice,vulnerable-group|voice-transcript
+H111,"Library Road la daily night 11 manikku mela loudspeaker romba sathama irukku, thoonga mudiyala.",tanglish,police,low,Ward 18,text,
+H112,மழைக்குப் பிறகு Garden Lane சாலை மிகவும் சேதமடைந்துள்ளது.,ta,roads,mid,Ward 21,text,
+H113,Gandhi Street पर बिजली का तार टूटकर सड़क पर गिर गया है और उससे चिंगारी निकल रही है।,hi,electricity,high,Ward 5,text,
+H114,Temple Street சந்திப்பில் பாதசாரிகள் கடக்க வெள்ளை கோடு (Zebra crossing) போடவும்.,ta,roads,low,Ward 7,voice,voice-transcript
+H115,[Photo attached] Deep caved-in pit on School Street near the school gate is dangerous for children.,en,roads,high,Ward 12,image,vulnerable-group|photo-attached
+H116,Lake View Road பகுதியில் கூடுதலாக இரண்டு குப்பைத் தொட்டிகள் வைக்க வேண்டுகிறோம்.,ta,sanitation,low,Ward 15,text,
+H117,Library Road அருகே உள்ள ஆரம்ப சுகாதார நிலையத்தில் 2 நாட்களாக மருத்துவர் இல்லை.,ta,health,mid,Ward 18,text,
+H118,"Garden Lane clinic la 2 naala doctor illa, patient ellam thirumbi poranga.",tanglish,health,mid,Ward 21,text,
+H119,"Hello sir, no doctor has been available at the Ward 5 clinic on Gandhi Street for 5 days.",en,health,high,Ward 5,voice,ward-mentioned|duration-escalated|voice-transcript
+H120,[Photo attached] Please trim tree branches touching the overhead power line on Temple Street.,en,electricity,low,Ward 7,image,photo-attached
+H121,Transformer near School Street caught fire an hour ago and smoke is coming out.,en,electricity,high,Ward 12,text,
+H122,"Lake View Road school pakkathula drainage thanni road la vazhiyuthu, kuzhandhaigalukku fever varum.",tanglish,sanitation,high,Ward 15,text,vulnerable-group
+H123,Armed miscreants are threatening shopkeepers on Library Road; send police immediately.,en,police,high,Ward 18,text,
+H124,"Ward 21 Garden Lane பகுதியில் 6 நாட்களாக மின்சாரம் இல்லை, முதியவர்கள் மற்றும் குழந்தைகள் மிகவும் சிரமப்படுகின்றனர்.",ta,electricity,high,Ward 21,voice,ward-mentioned|duration-escalated|vulnerable-group|voice-transcript
+H125,[Photo attached] Sewage is overflowing onto Gandhi Street right outside the primary school.,en,sanitation,high,Ward 5,image,vulnerable-group|photo-attached
+H126,Manhole cover is completely missing on Temple Street; two-wheelers can easily fall in at night.,en,roads,high,Ward 7,text,
+H127,"Lake View Road pakkathula nethu evening chain snatching nadandhuchu, police action venum.",tanglish,police,mid,Ward 15,text,
+H128,"Hello sir, Library Road la nethu night bike thirudu poyiduchu, CCTV check pannunga.",tanglish,police,mid,Ward 18,voice,voice-transcript
+H129,[फोटो संलग्न] Garden Lane में दो दिनों से बार-बार बिजली जा रही है।,hi,electricity,mid,Ward 21,image,photo-attached
+H130,Temple Street பகுதியில் உள்ள சாய்ந்த மின்கம்பத்தை ஓரமாக மாற்ற வேண்டுகிறோம்.,ta,electricity,low,Ward 7,text,
+H131,School Street பகுதியில் தேங்கிய நீரால் கொசு தொல்லை அதிகரித்து டெங்கு காய்ச்சல் பரவுகிறது.,ta,health,high,Ward 12,text,
+H132,Lake View Road पर दो नए बड़े कूड़ेदान रखवाने की कृपा करें।,hi,sanitation,low,Ward 15,voice,voice-transcript
+H133,[फोटो संलग्न] Library Road के कोने पर लगे बिजली के खंभे को थोड़ा पीछे हटाने का अनुरोध है।,hi,electricity,low,Ward 18,image,photo-attached
+H134,"Garden Lane la thanni thengi kosu romba athigam aayiduchu, neraya perukku fever varuthu.",tanglish,health,high,Ward 21,text,
+H135,Gandhi Street पर कल शाम मोबाइल छीनने की घटना हुई है।,hi,police,mid,Ward 5,text,
+H136,Temple Street के पास पैदल चलने वालों के लिए जेब्रा क्रॉसिंग बनाने की कृपा करें।,hi,roads,low,Ward 7,text,
+H137,"Hello sir, School Street la current voltage romba kammiya irukku, fan kooda odala.",tanglish,electricity,mid,Ward 12,voice,voice-transcript
+H138,"[फोटो संलग्न] Lake View Road पर 6 दिनों से कचरा नहीं उठा है, चारों तरफ बदबू और मक्खियां हैं।",hi,sanitation,high,Ward 15,image,duration-escalated|photo-attached
+H139,"Library Road corner la irukkura EB post ah konjam side la maathi vaingga, vandi thiruppa kashtama irukku.",tanglish,electricity,low,Ward 18,text,
+H140,"Garden Lane की सड़क पर कई गहरे गड्ढे बन गए हैं, गाड़ियां फंस रही हैं।",hi,roads,mid,Ward 21,text,
+H141,"Gandhi Street naduvula manhole moodi illa, romba aabatha irukku udane moodi podunga.",tanglish,roads,high,Ward 5,text,
+H142,"Hello sir, kindly extend the morning water supply timing by 30 minutes on Temple Street.",en,water,low,Ward 7,voice,voice-transcript
+H143,[புகைப்படம் இணைக்கப்பட்டுள்ளது] School Street பகுதியில் நேற்று இரவு நிறுத்தப்பட்டிருந்த இருசக்கர வாகனம் திருடு போனது.,ta,police,mid,Ward 12,image,photo-attached
+H144,"lake view road la kosu marundhu adichu romba naal aachu, konjam fogging pannunga.",tanglish,health,mid,Ward 15,text,lowercase
+H145,Urgent: A violent fight with iron rods is happening right now near Garden Lane.,en,police,high,Ward 21,text,
+H146,School Street அருகே நேற்று மாலை நகை பறிப்பு சம்பவம் நடந்துள்ளது.,ta,police,mid,Ward 12,text,
+H147,Requesting regular evening police patrolling near the school on Lake View Road.,en,police,low,Ward 15,text,
+H148,"Library Road la 6 naala current varala, kuzhandhaigalum periyavangalum romba kashtapaduranga.",tanglish,electricity,high,Ward 18,text,duration-escalated|vulnerable-group
+H149,"Hello sir, requesting an awareness camp on seasonal flu near Garden Lane.",en,health,low,Ward 21,voice,voice-transcript
+H150,[फोटो संलग्न] Gandhi Street में 5 दिनों से पीने का पानी बिल्कुल नहीं आ रहा है।,hi,water,high,Ward 5,image,duration-escalated|photo-attached
+H151,Temple Street में मच्छरों का प्रकोप बहुत बढ़ गया है और कई लोगों को बुखार आ रहा है।,hi,health,high,Ward 7,text,
+H152,tap water on school street is muddy and has a foul smell since yesterday.,en,water,mid,Ward 12,text,lowercase
+H153,"Lake View Road பகுதியில் 5 நாட்களாக குப்பை அள்ளப்படவில்லை, துர்நாற்றம் தாங்க முடியவில்லை.",ta,sanitation,high,Ward 15,text,duration-escalated
+H154,[Photo attached] Waste collection van has not visited Garden Lane (Ward 21) for 3 days.,en,sanitation,mid,Ward 21,image,ward-mentioned|photo-attached
+H155,"Temple Street la street light 3 naala eriyala, night la romba irutta irukku.",tanglish,electricity,mid,Ward 7,text,
+H156,"School Street சாலையில் நிறைய குழிகள் உள்ளன, வாகனங்கள் செல்ல முடியவில்லை.",ta,roads,mid,Ward 12,text,
+H157,"Lake View Road சாலையில் பாதாள சாக்கடை மூடி திறந்து கிடக்கிறது, குழந்தைகள் விழுந்துவிடும் அபாயம் உள்ளது.",ta,roads,high,Ward 15,voice,vulnerable-group|voice-transcript
+H158,[Photo attached] Large potholes on Library Road are causing traffic jams and damaging bikes.,en,roads,mid,Ward 18,image,photo-attached
+H159,"Mazhaikku appuram Garden Lane road romba mosama odanji irukku, konjam repair pannunga.",tanglish,roads,mid,Ward 21,text,
+H160,Temple Street பகுதியில் இரவு 11 மணிக்கு மேல் அதிக சத்தத்துடன் ஒலிபெருக்கி போடுகிறார்கள்.,ta,police,low,Ward 7,text,
+H161,"[Photo anuppirukken] Lake View Road pakkathula rendu extra dustbin vaingga, kuppai kotta easy ah irukkum.",tanglish,sanitation,low,Ward 15,image,photo-attached
+H162,"Library Road पर मेनहोल का ढक्कन गायब है, रात में कोई भी गिर सकता है।",hi,roads,high,Ward 18,text,
+H163,"Garden Lane pakkathula live current wire road la kidakku, romba danger ah irukku udane paarunga.",tanglish,electricity,high,Ward 21,text,
+H164,Gandhi Street தெருவில் கடந்த 2 நாட்களாக தண்ணீர் சரியாக வரவில்லை.,ta,water,mid,Ward 5,text,
+H165,"Temple Street में सुबह पानी का प्रेशर बहुत कम रहता है, टंकी नहीं भरती।",hi,water,low,Ward 7,voice,voice-transcript
+H166,"[Photo anuppirukken] School Street la 5 naala thanni varala, veetla kuzhandhainga irukkanga romba kashtama irukku.",tanglish,water,high,Ward 12,image,duration-escalated|vulnerable-group|photo-attached
+H167,Library Road பகுதியில் வரும் குடிநீர் கலங்கலாகவும் துர்நாற்றத்துடனும் உள்ளது.,ta,water,mid,Ward 18,text,
+H168,"Garden Lane la 2 naala thanni correct ah varala, konjam check pannunga.",tanglish,water,mid,Ward 21,text,
+H169,Gandhi Street பகுதியில் குடிநீர் பிரதான குழாய் உடைந்து தண்ணீர் வீணாக ஓடுகிறது.,ta,water,high,Ward 5,voice,voice-transcript
+H170,"[புகைப்படம் இணைக்கப்பட்டுள்ளது] Temple Street தெருவில் 5 நாட்களாக குடிநீர் வரவில்லை, உடனடியாக லாரி மூலம் தண்ணீர் அனுப்பவும்.",ta,water,high,Ward 7,image,duration-escalated|photo-attached
+H171,"School Street அருகே மின்சார கம்பி அறுந்து சாலையில் விழுந்துள்ளது, தீப்பொறி வருகிறது.",ta,electricity,high,Ward 12,text,
+H172,Please paint a zebra crossing and install a speed breaker near Lake View Road.,en,roads,low,Ward 15,text,
+H173,Requesting to relocate the leaning electric pole from the corner of Library Road (Ward 18).,en,electricity,low,Ward 18,text,ward-mentioned
+H174,"Hello sir, Garden Lane la vara kudineer romba kalangala smell adikkuthu, kudikka mudiyala.",tanglish,water,mid,Ward 21,voice,voice-transcript
+H175,[Photo attached] The ward clinic near Gandhi Street has been without a doctor for the past 2 days.,en,health,mid,Ward 5,image,photo-attached
+H176,"Temple Street road full ah pallam ah irukku, car bike ellam damage aaguthu.",tanglish,roads,mid,Ward 7,text,
+H177,"School Street பள்ளிக்கூடம் அருகே கழிவுநீர் வழிந்தோடுகிறது, குழந்தைகளுக்கு நோய் பரவும் அபாயம்.",ta,sanitation,high,Ward 12,text,vulnerable-group
+H178,"Lake View Road से कल रात दो मोटरसाइकिल चोरी हो गईं, कृपया जांच करें।",hi,police,mid,Ward 15,text,
+H179,"Hello sir, power outage on Library Road for the last 2 days during afternoon hours.",en,electricity,mid,Ward 18,voice,voice-transcript
+H180,"[Photo anuppirukken] Garden Lane pakkathula zebra crossing illa, nadandhu poravangalukku konjam paint podunga.",tanglish,roads,low,Ward 21,image,photo-attached
+H181,Three street lights on Gandhi Street have not been working since Tuesday evening.,en,electricity,mid,Ward 5,text,
+H182,Temple Street பள்ளி அருகே மாலை நேரத்தில் போலீஸ் ரோந்து அதிகரிக்க வேண்டும்.,ta,police,low,Ward 7,text,
+H183,School Street पर पानी की मुख्य पाइपलाइन फट गई है और पूरी सड़क पर पानी बह रहा है।,hi,water,high,Ward 12,text,
+H184,[Photo attached] Main drinking water pipe burst on Library Road; clean water is flooding the entire lane.,en,water,high,Ward 18,image,photo-attached
+H185,"Gandhi Street la main water pipe odanji road full ah thanni oduthu, udane stop pannunga.",tanglish,water,high,Ward 5,text,
+H186,"Temple Street பகுதியில் சாலை உள்வாங்கி பெரிய குழி ஏற்பட்டுள்ளது, உடனே சரிசெய்யவும்.",ta,roads,high,Ward 7,text,
+H187,"Hello sir, requesting a footpath repair along School Street for morning walkers.",en,roads,low,Ward 12,voice,voice-transcript
+H188,[Photo attached] Emergency: An elderly person collapsed on Lake View Road; we called 108 ambulance 45 minutes ago and it has not arrived.,en,health,high,Ward 15,image,vulnerable-group|photo-attached
+H189,Dengue fever cases are rising on Garden Lane due to stagnant water and heavy mosquitoes.,en,health,high,Ward 21,text,
+H190,No power supply on Gandhi Street in Ward 5 for the past 5 days; elderly residents are struggling in the heat.,en,electricity,high,Ward 5,text,ward-mentioned|duration-escalated|vulnerable-group
+H191,Temple Street में पिछले दो दिन से पानी की सप्लाई अनियमित है।,hi,water,mid,Ward 7,voice,voice-transcript
+H192,"[புகைப்படம் இணைக்கப்பட்டுள்ளது] School Street தெருவிளக்குகள் கடந்த மூன்று நாட்களாக எரியவில்லை, இரவில் இருட்டாக உள்ளது.",ta,electricity,mid,Ward 12,image,photo-attached
+H193,"Library Road की स्ट्रीट लाइट तीन दिन से बंद है, रात में अंधेरा रहता है।",hi,electricity,mid,Ward 18,text,
+H194,Frequent voltage fluctuations on Garden Lane are damaging home appliances.,en,electricity,mid,Ward 21,text,
+H195,Gandhi Street में पिछले 3 दिनों से सफाई कर्मचारी कचरा लेने नहीं आए हैं।,hi,sanitation,mid,Ward 5,voice,voice-transcript

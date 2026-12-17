@@ -1,0 +1,73 @@
+id_a,id_b,is_duplicate,note
+T0097,T0225,1,planted cross-language
+T0386,T0223,1,planted cross-language
+T0341,T0356,1,planted reworded
+T0281,T0282,1,planted cross-language
+T0175,T0362,1,planted cross-language
+T0040,T0209,1,planted reworded
+T0089,T0230,1,planted cross-language
+T0032,T0345,1,planted cross-language
+T0105,T0284,1,planted reworded
+T0285,T0157,1,planted cross-language
+T0465,T0243,1,planted cross-language
+T0256,T0273,1,planted reworded
+T0210,T0048,1,planted cross-language
+T0008,T0059,1,planted cross-language
+T0289,T0231,1,planted reworded
+T0475,T0241,1,planted cross-language
+T0228,T0087,1,planted cross-language
+T0010,T0156,1,planted reworded
+T0184,T0298,1,planted cross-language
+T0469,T0170,1,planted cross-language
+T0252,T0030,1,planted reworded
+T0364,T0078,1,planted cross-language
+T0051,T0388,1,planted cross-language
+T0109,T0384,1,planted reworded
+T0382,T0279,1,planted cross-language
+T0461,T0063,1,planted cross-language
+T0149,T0427,1,planted reworded
+T0029,T0013,1,planted cross-language
+T0399,T0093,1,planted cross-language
+T0168,T0409,1,planted reworded
+T0266,T0159,1,planted cross-language
+T0437,T0403,1,planted cross-language
+T0099,T0197,1,planted reworded
+T0391,T0383,1,planted cross-language
+T0486,T0368,1,planted cross-language
+T0449,T0396,1,planted reworded
+T0323,T0397,0,"near-miss: same issue, different ward"
+T0085,T0287,0,"near-miss: same issue, different ward"
+T0060,T0159,0,"near-miss: same department and ward, different issue"
+T0463,T0246,0,"near-miss: same department and ward, different issue"
+T0126,T0051,0,"near-miss: same department and ward, different issue"
+T0161,T0310,0,"near-miss: same issue, different ward"
+T0210,T0208,0,"near-miss: same department and ward, different issue"
+T0189,T0465,0,"near-miss: same issue, different ward"
+T0195,T0090,0,"near-miss: same department and ward, different issue"
+T0402,T0086,0,"near-miss: same department and ward, different issue"
+T0346,T0073,0,"near-miss: same department and ward, different issue"
+T0214,T0379,0,"near-miss: same issue, different ward"
+T0131,T0049,0,"near-miss: same department and ward, different issue"
+T0226,T0014,0,"near-miss: same department and ward, different issue"
+T0431,T0260,0,"near-miss: same issue, different ward"
+T0088,T0177,0,"near-miss: same department and ward, different issue"
+T0441,T0185,0,"near-miss: same department and ward, different issue"
+T0154,T0350,0,"near-miss: same issue, different ward"
+T0154,T0124,0,"near-miss: same issue, different ward"
+T0254,T0475,0,"near-miss: same issue, different ward"
+T0237,T0296,0,"near-miss: same department and ward, different issue"
+T0248,T0097,0,"near-miss: same issue, different ward"
+T0033,T0366,0,"near-miss: same issue, different ward"
+T0158,T0461,0,"near-miss: same issue, different ward"
+T0082,T0396,0,"near-miss: same issue, different ward"
+T0429,T0292,0,"near-miss: same issue, different ward"
+T0073,T0194,0,"near-miss: same department and ward, different issue"
+T0029,T0041,0,"near-miss: same issue, different ward"
+T0041,T0360,0,"near-miss: same issue, different ward"
+T0433,T0284,0,"near-miss: same department and ward, different issue"
+T0350,T0447,0,"near-miss: same department and ward, different issue"
+T0018,T0261,0,"near-miss: same department and ward, different issue"
+T0011,T0138,0,"near-miss: same department and ward, different issue"
+T0097,T0084,0,"near-miss: same department and ward, different issue"
+T0410,T0241,0,"near-miss: same issue, different ward"
+T0134,T0209,0,"near-miss: same issue, different ward"

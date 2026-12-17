@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+*.db
+models/
+*.pt
+*.bin
+.ipynb_checkpoints/
+.DS_Store
+
+data/demo_credentials.txt
+.claude/

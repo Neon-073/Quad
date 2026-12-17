@@ -1,0 +1,10 @@
+id,language,source,text,true_dept,pred_dept,dept_conf,true_urgency,pred_urgency,urgency_reason,review_reasons
+F003,ta,text,Mill Street குடியிருப்புகளில் குழாயில் தண்ணீர் மிகக் குறைவாக வருகிறது.,water,water,0.89,low,high,No danger or duration rule matched; model estimate (0.49),
+F009,ta,text,Garden Lane பகுதியில் சாக்கடை அடைத்து கழிவுநீர் வீட்டுக்குள் புகுகிறது.,sanitation,water,0.31,mid,mid,No danger or duration rule matched; model estimate (0.59),low department confidence (0.31)
+F010,ta,voice,Library Road அரசு மருத்துவமனையில் மருத்துவர் இல்லாததால் நோயாளிகள் காத்திருக்கிறார்கள்.,health,health,0.91,mid,high,No danger or duration rule matched; model estimate (0.83),
+F012,ta,text,"Market Road பகுதியில் இரவில் குடித்துவிட்டு சண்டை போடுகிறார்கள், ரோந்து தேவை.",police,police,0.49,low,high,No danger or duration rule matched; model estimate (0.51),low department confidence (0.49)
+F017,ta,image,Gandhi Street சாலையில் இறந்த நாய் இரண்டு நாட்களாக கிடக்கிறது.,sanitation,electricity,0.38,mid,high,No danger or duration rule matched; model estimate (0.73),low department confidence (0.38)
+F025,tanglish,voice,"River Road la transformer pakkathula theeppori varudhu, bayama irukku.",electricity,roads,0.33,high,high,Mentions a danger or emergency ('bayama'),low department confidence (0.33); rules say high but model says mid
+F026,tanglish,text,"Canal Road la kosu thollai adhigam, neraya perukku jooram varudhu.",health,sanitation,0.49,high,mid,No danger or duration rule matched; model estimate (0.62),low department confidence (0.49)
+F028,tanglish,image,Bus Stand Road la kudineer pipe udanju thanni ellaam road la odudhu.,water,water,0.62,high,mid,No danger or duration rule matched; model estimate (0.64),
+F031,tanglish,voice,"Garden Lane la clinic la doctor illa, moonu naala aachu.",health,health,0.8,mid,high,No danger or duration rule matched; model estimate (0.50),

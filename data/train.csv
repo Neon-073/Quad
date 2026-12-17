@@ -1,0 +1,487 @@
+id,text,language,department,urgency,ward,source,issue_id,petitioner,notes
+T0001,Baazar Street la 1 naala night la current cut aaguthu.,tanglish,electricity,mid,Ward 5,text,elec_power_cut,,typo
+T0002,"repsected sir/madam, the electricity pole on garden lane blocks the entrance, please move it. please resolve this soon. Ward 21. - Suresh",en,electricity,low,Ward 21,text,elec_pole_shift,Suresh,lowercase|typo|ward-mentioned
+T0003,Gandhi Street அருகிலுள்ள மருந்தகத்தில் 5 நாட்களாக மருத்துவர் வரவில்லை. குழந்தைகளும் முதியவர்களும் சிரமப்படுகிறார்கள்.,ta,health,high,Ward 5,text,health_no_doctor,,
+T0004,The street lamp near School Street has been off for 2 days. Plaese resolve this soon.,en,electricity,mid,Ward 12,text,elec_street_light,,typo
+T0005,"Repsected Sir/Madam, Request for a health camp near Park Street. Ward 15.",en,health,low,Ward 15,text,health_camp,,typo|ward-mentioned
+T0006,Request: A dead dog has been on Garden Lane since morning and nobody removed it. Ward 21.,en,sanitation,mid,Ward 21,text,san_dead_animal,,ward-mentioned
+T0007,School Street இல் இரவு தாமதமாக ஒலிபெருக்கி வைத்து தொந்தரவு செய்கிறார்கள்.,ta,police,low,Ward 12,text,police_noise,,
+T0008,"Bazaar Street helath centre la 5 naal aachu doctor illa, patients kashtam. Kuzhandhaigalum periyavangalum romba kashtapaduranga. Ward 5. - Mohan",tanglish,health,high,Ward 5,text,health_no_doctor,Mohan,typo|ward-mentioned
+T0009,Gandhi Street இல் தண்ணீர் குழாய் வெடித்து சாலை முழுவதும் நீர் தேங்கி நிற்கிறது. Ward 5. - Divya,ta,water,high,Ward 5,text,water_pipe_burst,Divya,ward-mentioned
+T0010,"Dead animal lying on Green Park Avenue, there is a bad smell. Kindly look into this. Ward 18.",en,sanitation,mid,Ward 18,text,san_dead_animal,,ward-mentioned
+T0011,"Water pipe burst near Temple Road, water is flooding the road. Please act urgently.",en,water,high,Ward 12,text,water_pipe_burst,,
+T0012,A main water pipeline is broken on Nehru Road and the street is flooded. Please act urgently. Ward 5.,en,water,high,Ward 5,text,water_pipe_burst,,ward-mentioned
+T0013,"Bazaar Street la saakkadai adaichikichu, kazhivu neer veetukkulla varudhu. - Arun",tanglish,sanitation,mid,Ward 5,text,san_sewage,Arun,planted-duplicate
+T0014,Baazar Street pakkam pudhu dustbin vaikanum nu keakkuren. Ward 5. - Meena,tanglish,sanitation,low,Ward 5,text,san_dustbin,Meena,typo|ward-mentioned
+T0015,"Please place dustbins on Bazaar Street, people throw waste on the road. Please resolve this soon.",en,sanitation,low,Ward 5,text,san_dustbin,,
+T0016,Temple Street பகுதியில் இரவில் அதிக சத்தம் வருவதால் தூங்க முடியவில்லை. Ward 7. - Karthik,ta,police,low,Ward 7,text,police_noise,Karthik,ward-mentioned
+T0017,"nehru road health centre la 6 naal aachu doctor illa, patients kashtam. Ward 5.",tanglish,health,high,Ward 5,text,health_no_doctor,,lowercase|ward-mentioned
+T0018,"Gandhi Street சாலை மழையால் சேதமடைந்து நடக்கவே முடியவில்லை, சீரமைக்கவும். Ward 5. - Lakshmi",ta,roads,mid,Ward 5,text,roads_broken,Lakshmi,ward-mentioned
+T0019,School Street के सरकारी क्लिनिक में 1 दिनों से डॉक्टर नहीं है। Ward 12.,hi,health,mid,Ward 12,text,health_no_doctor,,ward-mentioned
+T0020,"Respected Sir/Madam, Drinking water is dirty and smells bad on Green Park Avenue. Please resolve this soon.",en,water,mid,Ward 18,text,water_dirty,,
+T0021,"Complaint: The manhole cover is missing on Mill Street, someone may fall in. Please act urgently.",en,roads,high,Ward 21,text,roads_open_manhole,,
+T0022,School Street அருகே சாக்கடை நிரம்பி கழிவுநீர் தெருவில் ஓடுகிறது. Ward 12.,ta,sanitation,mid,Ward 12,text,san_sewage,,ward-mentioned
+T0023,"Respected Sir/Madam, Request for more dustbins near the makret on Park Street. - Divya",en,sanitation,low,Ward 15,text,san_dustbin,Divya,typo
+T0024,Lake View Road அரசு மருத்துவமனையில் 6 நாட்களாக மருத்துவர் இல்லை. - Ravi,ta,health,high,Ward 15,text,health_no_doctor,Ravi,
+T0025,"Hello, Request to shift the electric pole on Nehru Road. Please take action. Ward 5.",en,electricity,low,Ward 5,text,elec_pole_shift,,ward-mentioned
+T0026,Library Road la kudineer romba ashingama smell adikkuthu. Ward 18.,tanglish,water,mid,Ward 18,text,water_dirty,,ward-mentioned
+T0027,Please add a pedestrian crossing on River Road. Please take action. Ward 21. - Meena,en,roads,low,Ward 21,text,roads_zebra,Meena,ward-mentioned
+T0028,Market Road pakkathula zebra crossing podunga please. please paarunga.,tanglish,roads,low,Ward 7,text,roads_zebra,,
+T0029,Sewage water is flowing on the road at Bazaar Street. Please resolve this soon. - Meena,en,sanitation,mid,Ward 5,text,san_sewage,Meena,
+T0030,Library Road வீடுகளுக்கு 1 நாளாக குழாயில் நீர் வரவே இல்லை. குழந்தைகளும் முதியவர்களும் சிரமப்படுகிறார்கள். Ward 18.,ta,water,high,Ward 18,text,water_no_supply,,ward-mentioned|planted-duplicate
+T0031,LIVE WIRE HANGING NEAR THE SCHOOL GATE ON TEMPLE STREET. PLEASE ACT URGENTLY.,en,electricity,high,Ward 7,text,elec_live_wire,,caps
+T0032,River Road la kadai poottu odachu panam thirudiruka.,tanglish,police,mid,Ward 21,text,police_theft,,
+T0033,complaint: a main water pipeline is broken on bus stand road and the street is flooded. this is an emergency.,en,water,high,Ward 7,text,water_pipe_burst,,lowercase
+T0034,Library Road la night laate speaker pottu disturb pannuranga.,tanglish,police,low,Ward 18,text,police_noise,,typo
+T0035,Mill Street la vilakku kedu aagi niraya naal aachu. Ward 21.,tanglish,electricity,mid,Ward 21,text,elec_street_light,,ward-mentioned
+T0036,Nehru Road pakkam pedestrian crossing vendum nu request. please paarunga. Ward 5.,tanglish,roads,low,Ward 5,text,roads_zebra,,ward-mentioned
+T0037,"Bazaar Street இல் தெரு விளக்குகள் ஒளிர்வதில்லை, இருட்டாக உள்ளது. - Ravi",ta,electricity,mid,Ward 5,text,elec_street_light,Ravi,
+T0038,River Road இல் சிலர் கத்தியுடன் சுற்றித் திரிந்து மக்களை பயமுறுத்துகிறார்கள். Ward 21.,ta,police,high,Ward 21,text,police_weapons,,ward-mentioned
+T0039,no water supply on lake view road for 5 days. children and elderly people are suffering. Ward 15.,en,water,high,Ward 15,text,water_no_supply,,lowercase|ward-mentioned
+T0040,"Temple Street road la oru periya pallam, bike ellaam vizhuthu.",tanglish,roads,mid,Ward 7,text,roads_pothole,,
+T0041,"Hello, Drain is overflowing with sewage near Anna Main Road. Please take action.",en,sanitation,mid,Ward 12,text,san_sewage,,
+T0042,Anna Main Road पर बिजली के खंभे को हटाने का अनुरोध है।,hi,electricity,low,Ward 12,text,elec_pole_shift,,
+T0043,"Hello, Very loud speakers every night on Temple Street, plesae stop the noise. - Meena",en,police,low,Ward 7,text,police_noise,Meena,typo
+T0044,"Library Road la kuppai thotti illa, konjam vaikka mudiyuma. please paarunga. Ward 18.",tanglish,sanitation,low,Ward 18,text,san_dustbin,,ward-mentioned
+T0045,"Respected Sir/Madam, The tap water near Temple Road is muddy and not fit to drink. Ward 12.",en,water,mid,Ward 12,text,water_dirty,,ward-mentioned
+T0046,School Street இல் சாலை நடுவே உள்ள மின் கம்பத்தை ஓரமாக மாற்றி வைக்கவும். - Arun,ta,electricity,low,Ward 12,text,elec_pole_shift,Arun,
+T0047,"water pipe burst near temple street, water is flooding the road. Ward 7.",en,water,high,Ward 7,text,water_pipe_burst,,lowercase|ward-mentioned
+T0048,"Engal Green Park Avenue la tap la thanni vara maatenguthu, 4 naal aachu. Kuzhandhaigalum periyavangalum romba kashtapaduranga.",tanglish,water,high,Ward 18,text,water_no_supply,,planted-duplicate
+T0049,Complaint: The government clinic near Bus Stand Road has had no doctor for 1 day. Please resolve this soon. - Ravi,en,health,mid,Ward 7,text,health_no_doctor,Ravi,
+T0050,temple street la nethu night veetukkulla pugundhu nagai thirudittu poitaanga. Ward 7.,tanglish,police,mid,Ward 7,text,police_theft,,lowercase|ward-mentioned
+T0051,Library Road la thaar road pihcikittu kedakku.,tanglish,roads,mid,Ward 18,text,roads_broken,,typo
+T0052,"Green Park Avenue पर मरा हुआ जानवर पड़ा है, बहुत बदबू आ रही है। Ward 18.",hi,sanitation,mid,Ward 18,text,san_dead_animal,,ward-mentioned
+T0053,"Bazaar Street पर मरा हुआ जानवर पड़ा है, बहुत बदबू आ रही है। - Mohan",hi,sanitation,mid,Ward 5,text,san_dead_animal,Mohan,
+T0054,Temple Road பகுதியில் இலவச மருத்துவ முகாம் நடத்த வேண்டுகிறேன்.,ta,health,low,Ward 12,text,health_camp,,
+T0055,"Respected Sir/Madam, Drinking wtaer is dirty and smells bad on Anna Main Road.",en,water,mid,Ward 12,text,water_dirty,,typo
+T0056,Library Road में 7 दिनों से पानी नहीं आ रहा है।,hi,water,high,Ward 18,text,water_no_supply,,
+T0057,"Lake View Road சுகாதார நிலையத்தில் 4 நாளாக டாக்டர் இல்லை, நோயாளிகள் அவதி.",ta,health,high,Ward 15,text,health_no_doctor,,
+T0058,School Street में 2 दिनों से कचरा नहीं उठाया गया है।,hi,sanitation,mid,Ward 12,text,san_garbage,,
+T0059,Bazaar Street அருகிலுள்ள மருந்தகத்தில் 5 நாட்களாக மருத்துவர் வரவில்லை. குழந்தைகளும் முதியவர்களும் சிரமப்படுகிறார்கள்.,ta,health,high,Ward 5,text,health_no_doctor,,planted-duplicate
+T0060,Request: The government clinic near Bazaar Street has had no doctor for 4 days. Please take action.,en,health,high,Ward 5,text,health_no_doctor,,
+T0061,Station Road में स्वास्थ्य शिविर लगाने का अनुरोध है। Ward 18.,hi,health,low,Ward 18,text,health_camp,,ward-mentioned
+T0062,Big pothole on Library Road is damaging vehicles. Kindly look into this. Ward 18.,en,roads,mid,Ward 18,text,roads_pothole,,ward-mentioned
+T0063,Lake View Road இல் இரவு தாமதமாக ஒலிபெருக்கி வைத்து தொந்தரவு செய்கிறார்கள். Ward 15.,ta,police,low,Ward 15,text,police_noise,,ward-mentioned|planted-duplicate
+T0064,"Garden Lane के पास कुछ लोग हथियारों के साथ झगड़ रहे हैं, तुरंत पुलिस भेजें। Ward 21.",hi,police,high,Ward 21,text,police_weapons,,ward-mentioned
+T0065,Bazaar Street அருகே புதிய குப்பைத் தொட்டிகளை நிறுவ வேண்டும். - Priya,ta,sanitation,low,Ward 5,text,san_dustbin,Priya,
+T0066,"Bazaar Street la road orathula sethu pona maadu kedakku, edukkunga. please paarunga.",tanglish,sanitation,mid,Ward 5,text,san_dead_animal,,
+T0067,"Garden Lane health centre la 5 naal aachu doctor illa, patients kashtam. Kuzhandhaigalum periyavangalum romba kashtapaduranga. please paarunga. Ward 21.",tanglish,health,high,Ward 21,text,health_no_doctor,,ward-mentioned
+T0068,Park Street இல் மின் கம்பி தரையில் விழுந்து தீப்பொறி வருகிறது. Ward 15. - Mohan,ta,electricity,high,Ward 15,text,elec_live_wire,Mohan,ward-mentioned
+T0069,"School Street la gang aayudhathoda motha poranga, police udane vaanga. please paarunga. Ward 12.",tanglish,police,high,Ward 12,text,police_weapons,,ward-mentioned
+T0070,"Hello, We have had no electricity at night near Shcool Street for 6 days. - Divya",en,electricity,high,Ward 12,text,elec_power_cut,Divya,typo
+T0071,A main water pipeline is broken on Gandhi Street and the street is flooded. This is an emergency.,en,water,high,Ward 5,text,water_pipe_burst,,
+T0072,"Nehru Road la road orathula sethu pona maadu kedakku, edukkunga. Ward 5.",tanglish,sanitation,mid,Ward 5,text,san_dead_animal,,ward-mentioned
+T0073,School Street la paadhukaapukku police jeep vnadhu poganum.,tanglish,police,low,Ward 12,text,police_patrol,,typo
+T0074,Temple Street la 4 naala kuppai edukkala.,tanglish,sanitation,high,Ward 7,text,san_garbage,,
+T0075,"Park Street la patient ku ambulance varala, udane help venum. please paarunga.",tanglish,health,high,Ward 15,text,health_ambulance,,
+T0076,"Respected Sir/Madam, Waste is piling up near Station Road, no collection for 5 days. Ward 18. - Lakshmi",en,sanitation,high,Ward 18,text,san_garbage,Lakshmi,ward-mentioned
+T0077,Gandhi Srteet la free medical camp nadathunga please. Ward 5.,tanglish,health,low,Ward 5,text,health_camp,,typo|ward-mentioned
+T0078,"Nehru Road அருகே மின் கம்பம் வாகனங்களுக்கு இடையூறாக உள்ளது, இடம் மாற்றுங்கள். Ward 5.",ta,electricity,low,Ward 5,text,elec_pole_shift,,ward-mentioned|planted-duplicate
+T0079,Library Road பகுதியில் குடிநீர் அழுக்காகவும் துர்நாற்றத்துடனும் வருகிறது. Ward 18. - Lakshmi,ta,water,mid,Ward 18,text,water_dirty,Lakshmi,ward-mentioned
+T0080,"Respected Sir/Madam, The street lamp near Lake View Road has been off for 3 days. Kindly look into this. - Priya",en,electricity,mid,Ward 15,text,elec_street_light,Priya,
+T0081,"Bazaar Street pakkathula late night loud music, thoonga mudiyala. Ward 5.",tanglish,police,low,Ward 5,text,police_noise,,ward-mentioned
+T0082,"Hello, Request to paint a zebra crossing near Market Road. Please take action.",en,roads,low,Ward 7,text,roads_zebra,,
+T0083,Bazaar Street में 1 दिनों से कचरा नहीं उठाया गया है।,hi,sanitation,mid,Ward 5,text,san_garbage,,
+T0084,SOME PEOPLE ARE ATTACKING EACH OTHER WITH STICKS ON SCHOOL STREET. PLEASE ACT URGENTLY. - Lakshmi,en,police,high,Ward 12,text,police_weapons,Lakshmi,caps
+T0085,Green Park Avenue la current wire arundhu keezha vizhundhu spark aaguthu. - Mohan,tanglish,electricity,high,Ward 18,text,elec_live_wire,Mohan,
+T0086,Mill Street la 7 naala street lihgt eriyala. please paarunga.,tanglish,electricity,mid,Ward 21,text,elec_street_light,,typo
+T0087,Bus Stand Road la kuppai vandi 7 naal aache vara maatengudhu. please paarunga. Ward 7.,tanglish,sanitation,high,Ward 7,text,san_garbage,,ward-mentioned|planted-duplicate
+T0088,"Low water pressure on Gandhi Street, the tank tkaes hours to fill. Please resolve this soon.",en,water,low,Ward 5,text,water_low_pressure,,typo
+T0089,"River Road இல் இறந்த விலங்கு கிடக்கிறது, துர்நாற்றம் வீசுகிறது. Ward 21.",ta,sanitation,mid,Ward 21,text,san_dead_animal,,ward-mentioned
+T0090,A main water pipeline is broken on Lake View Road and the street is flooded.,en,water,high,Ward 15,text,water_pipe_burst,,
+T0091,"Mosquitoes and stagnant water near School Street, fever cases are rising. This is an emergency.",en,health,high,Ward 12,text,health_mosquito,,
+T0092,Park Street la current wire arundhu keezha vizhundhu spark aaguthu.,tanglish,electricity,high,Ward 15,text,elec_live_wire,,
+T0093,"Bazaar Street la raathri romba satham, thookam varala. Ward 5.",tanglish,police,low,Ward 5,text,police_noise,,ward-mentioned|planted-duplicate
+T0094,Request: Drain is overflowing with sewage near School Street. Kindly look into this.,en,sanitation,mid,Ward 12,text,san_sewage,,
+T0095,REQUEST: A DEAD DOG HAS BEEN ON ANNA MAIN ROAD SINCE MORNING AND NOBODY REMOVED IT. PLEASE TAKE ACTION. Ward 12.,en,sanitation,mid,Ward 12,text,san_dead_animal,,caps|ward-mentioned
+T0096,Lake View Road में पीने का पानी गंदा है और बदबू आ रही है। Ward 15. - Arun,hi,water,mid,Ward 15,text,water_dirty,Arun,ward-mentioned
+T0097,"Respected Sir/Madam, Very loud speakers evrey night on Temple Road, please stop the noise. Please resolve this soon. - Ravi",en,police,low,Ward 12,text,police_noise,Ravi,typo
+T0098,"Hello, We called for an ambulance to Market Road an hour ago, a sick person is waiting. This is an emergency.",en,health,high,Ward 7,text,health_ambulance,,
+T0099,Library Road में पीने का पानी गंदा है और बदबू आ रही है।,hi,water,mid,Ward 18,text,water_dirty,,
+T0100,"Complaint: Water pipe burst near Gandhi Street, water is flooding the road. This is an emergency. Ward 5.",en,water,high,Ward 5,text,water_pipe_burst,,ward-mentioned
+T0101,Temple Road पर बाज़ार के पास और डस्टबिन लगाने का अनुरोध है। Ward 12.,hi,sanitation,low,Ward 12,text,san_dustbin,,ward-mentioned
+T0102,Green Park Avenue பகுதியில் இரவில் அதிக சத்தம் வருவதால் தூங்க முடியவில்லை. Ward 18.,ta,police,low,Ward 18,text,police_noise,,ward-mentioned
+T0103,"Nehru Road la road orathula sethu pona maadu kedakku, edukkunga. Ward 5.",tanglish,sanitation,mid,Ward 5,text,san_dead_animal,,ward-mentioned
+T0104,Someone broke into a shop on Temple Road last night and stole goods.,en,police,mid,Ward 12,text,police_theft,,
+T0105,Canal Road la 7 naala kuppai edukkala.,tanglish,sanitation,high,Ward 15,text,san_garbage,,
+T0106,"The electricity pole on Gandhi Street blocks the entrance, please move it. Ward 5.",en,electricity,low,Ward 5,text,elec_pole_shift,,typo|ward-mentioned
+T0107,Complaint: Nehru Road road has been daamged by the recent rain and needs repair. Kindly look into this. - Divya,en,roads,mid,Ward 5,text,roads_broken,Divya,typo
+T0108,Complaint: Please organise a free medical camp on Garden Lane. Please take action. Ward 21.,en,health,low,Ward 21,text,health_camp,,ward-mentioned
+T0109,Temple Road அருகே ஒரு கடையில் பூட்டை உடைத்து பணம் திருடிச் சென்றுள்ளனர்.,ta,police,mid,Ward 12,text,police_theft,,
+T0110,"कल रात Lake View Road में चोरी हुई, ताला तोड़ा गया है। - Suresh",hi,police,mid,Ward 15,text,police_theft,Suresh,
+T0111,Bus Stand Road la kaal vaai nirambi kazhivu neer street la oduthu. please paarunga. Ward 7.,tanglish,sanitation,mid,Ward 7,text,san_sewage,,ward-mentioned
+T0112,Request: Water pressure is very low in the mornings on Temple Road. Ward 12.,en,water,low,Ward 12,text,water_low_pressure,,ward-mentioned
+T0113,"Temple Road पर मैनहोल खुला है, बच्चों और गाड़ियों के लिए बहुत खतरनाक है।",hi,roads,high,Ward 12,text,roads_open_manhole,,
+T0114,"Station Road के पास मच्छर और जमा हुआ पानी है, बुखार के मामले बढ़ रहे हैं।",hi,health,high,Ward 18,text,health_mosquito,,
+T0115,Bus Stand Road இல் சாலை நடுவே உள்ள மின் கம்பத்தை ஓரமாக மாற்றி வைக்கவும். - Arun,ta,electricity,low,Ward 7,text,elec_pole_shift,Arun,
+T0116,There is a deep pothole in the middle of Green Park Avenue.,en,roads,mid,Ward 18,text,roads_pothole,,
+T0117,Library Road இல் தண்ணீர் குழாய் வெடித்து சாலை முழுவதும் நீர் தேங்கி நிற்கிறது.,ta,water,high,Ward 18,text,water_pipe_burst,,
+T0118,A dead dog has been on Anna Main Road since morning and nobody removed it. Ward 12. - Anitha,en,sanitation,mid,Ward 12,text,san_dead_animal,Anitha,ward-mentioned
+T0119,Park Street la paadhukaapukku police jeep vandhu poganum.,tanglish,police,low,Ward 15,text,police_patrol,,
+T0120,"Bazaar Street पर मरा हुआ जानवर पड़ा है, बहुत बदबू आ रही है। Ward 5.",hi,sanitation,mid,Ward 5,text,san_dead_animal,,ward-mentioned
+T0121,"Respected Sir/Madam, Theft happened near Mill Street last night, the lock was broken. Kindly look into this. - Anitha",en,police,mid,Ward 21,text,police_theft,Anitha,
+T0122,Garden Lane சாலையில் உள்ள பள்ளத்தால் விபத்துகள் நடக்கின்றன. - Arun,ta,roads,mid,Ward 21,text,roads_pothole,Arun,
+T0123,"Garden Lane அருகே மின் கம்பம் வாகனங்களுக்கு இடையூறாக உள்ளது, இடம் மாற்றுங்கள்.",ta,electricity,low,Ward 21,text,elec_pole_shift,,
+T0124,Lake View Road पर स्कूल के पास पुलिस गश्त बढ़ाने का अनुरोध है। Ward 15.,hi,police,low,Ward 15,text,police_patrol,,ward-mentioned
+T0125,Complaint: No water supply on River Road for 5 days. Please resolve this soon.,en,water,high,Ward 21,text,water_no_supply,,
+T0126,"Green Park Avenue இல் மேன்ஹோல் மூடப்படாமல் உள்ளது, இரவில் மிகவும் ஆபத்து.",ta,roads,high,Ward 18,text,roads_open_manhole,,
+T0127,"Nehru Road la mela tank ku thanni yeralai, pressure illa. please paarunga.",tanglish,water,low,Ward 5,text,water_low_pressure,,
+T0128,School Street அருகே குடிநீர் குழாய் உடைந்து தெருவில் தண்ணீர் வெள்ளமாக ஓடுகிறது.,ta,water,high,Ward 12,text,water_pipe_burst,,
+T0129,school street la vilakku kedu aagi niraya naal aachu. - Ravi,tanglish,electricity,mid,Ward 12,text,elec_street_light,Ravi,lowercase
+T0130,"respected sir/madam, temple street road has been damaged by the recent rain and needs repair. please take action. Ward 7. - Priya",en,roads,mid,Ward 7,text,roads_broken,Priya,lowercase|ward-mentioned
+T0131,Please organise a free medical camp on Temple Street. Ward 7.,en,health,low,Ward 7,text,health_camp,,ward-mentioned
+T0132,"School Street இல் மேன்ஹோல் மூடப்படாமல் உள்ளது, இரவில் மிகவும் ஆபத்து. - Priya",ta,roads,high,Ward 12,text,roads_open_manhole,Priya,
+T0133,"School Street la saakkadai adaichikichu, kazhivu neer veetukkulla varudhu.",tanglish,sanitation,mid,Ward 12,text,san_sewage,,
+T0134,Big pothole on Bazaar Street is damaging vehicles.,en,roads,mid,Ward 5,text,roads_pothole,,
+T0135,"loud music late at night near anna main road, we cannot sleep. - Suresh",en,police,low,Ward 12,text,police_noise,Suresh,lowercase
+T0136,Garden Lane பகுதியில் குடிநீர் அழுக்காகவும் துர்நாற்றத்துடனும் வருகிறது. Ward 21. - Priya,ta,water,mid,Ward 21,text,water_dirty,Priya,ward-mentioned
+T0137,Gandhi Street பகுதியில் 4 நாட்களாக இரவில் மின்வெட்டு ஏற்படுகிறது. Ward 5.,ta,electricity,high,Ward 5,text,elec_power_cut,,ward-mentioned
+T0138,"Respected Sir/Madam, Low water pressure on Scohol Street, the tank takes hours to fill.",en,water,low,Ward 12,text,water_low_pressure,,typo
+T0139,No water supply on Market Road for 2 days. Please take action.,en,water,mid,Ward 7,text,water_no_supply,,
+T0140,"Waste is piling up near River Road, no collection for 3 days. Please take action. Ward 21.",en,sanitation,mid,Ward 21,text,san_garbage,,ward-mentioned
+T0141,"Repsected Sir/Madam, Request to paint a zebra crossing near Mill Street. Please resolve this soon.",en,roads,low,Ward 21,text,roads_zebra,,typo
+T0142,"Gandhi Street அருகே சாக்கடை மூடி இல்லாமல் திறந்து கிடக்கிறது, யாராவது விழுந்துவிடுவார்கள். - Priya",ta,roads,high,Ward 5,text,roads_open_manhole,Priya,
+T0143,"Respected Sir/Madam, Patient is in critical condition on Nehru Road, ambulance is not coming. - Divya",en,health,high,Ward 5,text,health_ambulance,Divya,
+T0144,"An electric wire has fallen on Green Park Avenue, it is sparking. Please act urgently.",en,electricity,high,Ward 18,text,elec_live_wire,,
+T0145,Market Road pakkathula zebra crossing podunga please. Ward 7.,tanglish,roads,low,Ward 7,text,roads_zebra,,typo|ward-mentioned
+T0146,Temple Street இல் உள்ள மின்கம்பத்தை இடமாற்றம் செய்ய வேண்டுகிறேன்.,ta,electricity,low,Ward 7,text,elec_pole_shift,,
+T0147,"lake view road la nadakkara aalungalukku crossing line illa, podunga.",tanglish,roads,low,Ward 15,text,roads_zebra,,lowercase
+T0148,No doctor available at the health centre on Marekt Road for 3 days. Please resolve this soon. Ward 7.,en,health,mid,Ward 7,text,health_no_doctor,,typo|ward-mentioned
+T0149,"Mill Street la veedu pakkathula wire thongudhu, shock adikkum. Ward 21.",tanglish,electricity,high,Ward 21,text,elec_live_wire,,ward-mentioned
+T0150,Temple Road பகுதியில் 7 நாட்களாக இரவில் மின்வெட்டு ஏற்படுகிறது. - Lakshmi,ta,electricity,high,Ward 12,text,elec_power_cut,Lakshmi,
+T0151,Request: Street light is not working on Canal Road for 1 day. Kindly look into this. Ward 15.,en,electricity,mid,Ward 15,text,elec_street_light,,ward-mentioned
+T0152,"Market Road அருகே கும்பல் ஆயுதங்களுடன் மோதிக்கொள்கிறது, போலீஸ் உடனே வேண்டும். Ward 7.",ta,police,high,Ward 7,text,police_weapons,,ward-mentioned
+T0153,Canal Road இல் 6 நாட்களாக குப்பை எடுக்கப்படவில்லை.,ta,sanitation,high,Ward 15,text,san_garbage,,
+T0154,school street la night time police rounds konjam adhigam pannunga. - Divya,tanglish,police,low,Ward 12,text,police_patrol,Divya,lowercase
+T0155,Library Road சந்திப்பில் விளக்கு பழுதாகி பல நாட்கள் ஆகிறது.,ta,electricity,mid,Ward 18,text,elec_street_light,,
+T0156,A dead dog has been on Green Park Avenue since morning and nobody removed it. Ward 18. - Meena,en,sanitation,mid,Ward 18,text,san_dead_animal,Meena,ward-mentioned|planted-duplicate
+T0157,"Canal Road la manhole mela moodi illa, yaaravadhu vizhundhuduvaanga. Ward 15. - Meena",tanglish,roads,high,Ward 15,text,roads_open_manhole,Meena,ward-mentioned|planted-duplicate
+T0158,"Very loud speakers every night on Mill Street, please stop the noise. Please take action.",en,police,low,Ward 21,text,police_noise,,
+T0159,Gandhi Street பகுதியில் கொசு அதிகமாகி பலருக்கு டெங்கு காய்ச்சல் வந்துள்ளது. Ward 5.,ta,health,high,Ward 5,text,health_mosquito,,ward-mentioned|planted-duplicate
+T0160,"Respected Sir/Madam, Water has not come to our area near Market Road for the last 1 day. Children and elderly people are suffering. This is an emergency.",en,water,high,Ward 7,text,water_no_supply,,
+T0161,Power cut every night on Canal Road for 3 days. Children and elderly people are suffering. Ward 15.,en,electricity,high,Ward 15,text,elec_power_cut,,ward-mentioned
+T0162,"very loud speakers every night on park street, please stop the noise. please take action.",en,police,low,Ward 15,text,police_noise,,lowercase
+T0163,Complaint: Street light is not working on Nehru Road for 4 days. Kindly look into this. Ward 5. - Lakshmi,en,electricity,mid,Ward 5,text,elec_street_light,Lakshmi,ward-mentioned
+T0164,Green Park Avenue பகுதியில் குடிநீர் அழுக்காகவும் துர்நாற்றத்துடனும் வருகிறது. Ward 18.,ta,water,mid,Ward 18,text,water_dirty,,ward-mentioned
+T0165,"waste is piling up near temple street, no collection for 6 days. children and elderly people are suffering. this is an emergency. - Arun",en,sanitation,high,Ward 7,text,san_garbage,Arun,lowercase
+T0166,"The road on River Road is broken after the rain, please repair it.",en,roads,mid,Ward 21,text,roads_broken,,
+T0167,"market road la school gate pakkathula current wire arundhu thongudhu, udane paarunga. - Lakshmi",tanglish,electricity,high,Ward 7,text,elec_live_wire,Lakshmi,lowercase
+T0168,anna main road la tahar road pichikittu kedakku.,tanglish,roads,mid,Ward 12,text,roads_broken,,lowercase|typo
+T0169,the government clinic near green park avenue has had no dcotor for 1 day. please resolve this soon. - Meena,en,health,mid,Ward 18,text,health_no_doctor,Meena,lowercase|typo
+T0170,Green Park Avenue அருகே பள்ளி குழந்தைகள் சாலை கடக்க கடவுப்பாதை அமைக்கவும். - Arun,ta,roads,low,Ward 18,text,roads_zebra,Arun,planted-duplicate
+T0171,"School Street la 4 naalaa current illa, veetula irukka mudiyala. Ward 12.",tanglish,electricity,high,Ward 12,text,elec_power_cut,,ward-mentioned
+T0172,Garden Lane में स्वास्थ्य शिविर लगाने का अनुरोध है। - Anitha,hi,health,low,Ward 21,text,health_camp,Anitha,
+T0173,"Hello, Sewage water is flowing on the road at Bazaar Street. Kindly look into this. Ward 5.",en,sanitation,mid,Ward 5,text,san_sewage,,ward-mentioned
+T0174,"School Street அருகே மின் கம்பம் வாகனங்களுக்கு இடையூறாக உள்ளது, இடம் மாற்றுங்கள். - Suresh",ta,electricity,low,Ward 12,text,elec_pole_shift,Suresh,
+T0175,River Road में सुबह पानी का दबाव बहुत कम रहता है। - Suresh,hi,water,low,Ward 21,text,water_low_pressure,Suresh,
+T0176,Canal Road அருகே புதிய குப்பைத் தொட்டிகளை நிறுவ வேண்டும்.,ta,sanitation,low,Ward 15,text,san_dustbin,,
+T0177,Complaint: A main water pipeline is broken on Nehru Road and the street is flooded. This is an emergency.,en,water,high,Ward 5,text,water_pipe_burst,,
+T0178,Anna Main Road पर बाज़ार के पास और डस्टबिन लगाने का अनुरोध है। Ward 12.,hi,sanitation,low,Ward 12,text,san_dustbin,,ward-mentioned
+T0179,"Green Park Avenue की सड़क पर बड़ा गड्ढा है, गाड़ियों को नुकसान हो रहा है। - Priya",hi,roads,mid,Ward 18,text,roads_pothole,Priya,
+T0180,Lake View Road la road nadula irukkura current kambatha orama maathunga.,tanglish,electricity,low,Ward 15,text,elec_pole_shift,,
+T0181,library road la road nadula irukkura current kambatha orama maathunga. please paarunga. - Mohan,tanglish,electricity,low,Ward 18,text,elec_pole_shift,Mohan,lowercase
+T0182,"Hello, Request for a health camp near Gandhi Street. Please resolve this soon.",en,health,low,Ward 5,text,health_camp,,
+T0183,water pressure is very low in the mornings on park street. please take action.,en,water,low,Ward 15,text,water_low_pressure,,lowercase
+T0184,"Station Road இல் 3 நாட்களாக குப்பை அகற்றப்படவில்லை, தெரு முழுவதும் நாற்றம். Ward 18. - Meena",ta,sanitation,mid,Ward 18,text,san_garbage,Meena,ward-mentioned
+T0185,"Many people near Station Road have fever, there is stagnant water breeding mosquitoes. Ward 18.",en,health,high,Ward 18,text,health_mosquito,,ward-mentioned
+T0186,"Library Road health centre la 6 naal aachu doctor illa, patients kashtam. Ward 18.",tanglish,health,high,Ward 18,text,health_no_doctor,,ward-mentioned
+T0187,"Station Road पर मरा हुआ जानवर पड़ा है, बहुत बदबू आ रही है।",hi,sanitation,mid,Ward 18,text,san_dead_animal,,
+T0188,Nehru Road இல் உள்ள மின்கம்பத்தை இடமாற்றம் செய்ய வேண்டுகிறேன். Ward 5.,ta,electricity,low,Ward 5,text,elec_pole_shift,,ward-mentioned
+T0189,"Temple Road அருகே கொசுக்களும் தேங்கிய நீரும் உள்ளன, காய்ச்சல் பாதிப்பு அதிகரிக்கிறது. Ward 12.",ta,health,high,Ward 12,text,health_mosquito,,ward-mentioned
+T0190,Temple Road அருகே சாக்கடை நிரம்பி கழிவுநீர் தெருவில் ஓடுகிறது. Ward 12. - Lakshmi,ta,sanitation,mid,Ward 12,text,san_sewage,Lakshmi,ward-mentioned
+T0191,"Park Street health centre la 4 naal aachu doctor illa, patients kashtam. Kuzhandhaigalum periyavangalum romba kashtapaduranga. please paarunga.",tanglish,health,high,Ward 15,text,health_no_doctor,,
+T0192,Garden Lane government clinic la 2 naala doctor illa.,tanglish,health,mid,Ward 21,text,health_no_doctor,,
+T0193,Anna Main Road में पीने का पानी गंदा है और बदबू आ रही है। Ward 12. - Suresh,hi,water,mid,Ward 12,text,water_dirty,Suresh,ward-mentioned
+T0194,"nethu night Scohol Street la thirudu nadanthuchu, lock-a odachirukkanga.",tanglish,police,mid,Ward 12,text,police_theft,,typo
+T0195,Canal Road में सुबह पानी का दबाव बहुत कम रहता है। Ward 15. - Lakshmi,hi,water,low,Ward 15,text,water_low_pressure,Lakshmi,ward-mentioned
+T0196,"We called for an ambulance to Canal Road an hour ago, a sick person is waiting. This is an emergency. Ward 15.",en,health,high,Ward 15,text,health_ambulance,,ward-mentioned
+T0197,Library Road में पीने का पानी गंदा है और बदबू आ रही है। Ward 18.,hi,water,mid,Ward 18,text,water_dirty,,ward-mentioned|planted-duplicate
+T0198,REQUEST: PLEASE ADD A PEDESTRIAN CROSSING ON RIVER ROAD.,en,roads,low,Ward 21,text,roads_zebra,,caps
+T0199,Anna Main Road பகுதியில் இலவச மருத்துவ முகாம் நடத்த வேண்டுகிறேன். - Suresh,ta,health,low,Ward 12,text,health_camp,Suresh,
+T0200,"The road on Canal Road is broken after the rain, please repair it. Please resolve this soon. Ward 15. - Karthik",en,roads,mid,Ward 15,text,roads_broken,Karthik,ward-mentioned
+T0201,Mill Street la night laate speaker pottu disturb pannuranga.,tanglish,police,low,Ward 21,text,police_noise,,
+T0202,"कल रात River Road में चोरी हुई, ताला तोड़ा गया है। Ward 21. - Divya",hi,police,mid,Ward 21,text,police_theft,Divya,ward-mentioned
+T0203,Garden Lane la current wire arundhu keezha vizhundhu spark aaguthu.,tanglish,electricity,high,Ward 21,text,elec_live_wire,,typo
+T0204,Temple Street பகுதியில் 2 நாட்களாக இரவில் மின்வெட்டு ஏற்படுகிறது.,ta,electricity,mid,Ward 7,text,elec_power_cut,,
+T0205,"River Road இல் திறந்த சாக்கடை மூடி உள்ளது, குழந்தைகளுக்கும் வாகனங்களுக்கும் மிகவும் ஆபத்து. Ward 21.",ta,roads,high,Ward 21,text,roads_open_manhole,,ward-mentioned
+T0206,"Respected Sir/Madam, Dead animal lying on Temple Street, there is a bad smell. Please resolve this soon. Ward 7. - Lakshmi",en,sanitation,mid,Ward 7,text,san_dead_animal,Lakshmi,ward-mentioned
+T0207,"Bus Stand Road la tap thanni kalangala varudhu, kudikka mudiyala. please paarunga. - Divya",tanglish,water,mid,Ward 7,text,water_dirty,Divya,typo
+T0208,"Station Road के पास पानी की पाइपलाइन फट गई है, सड़क पर पानी भर रहा है। Ward 18. - Anitha",hi,water,high,Ward 18,text,water_pipe_burst,Anitha,ward-mentioned
+T0209,"temple street nadula aazhamaana kuzhi irukku, accident aagum polarukku. Ward 7.",tanglish,roads,mid,Ward 7,text,roads_pothole,,lowercase|ward-mentioned|planted-duplicate
+T0210,Green Park Avenue வீடுகளுக்கு 4 நாளாக குழாயில் நீர் வரவே இல்லை. குழந்தைகளும் முதியவர்களும் சிரமப்படுகிறார்கள். Ward 18.,ta,water,high,Ward 18,text,water_no_supply,,ward-mentioned
+T0211,"Bazaar Street la 2 naal aache power cut, yaarum varala. Kuzhandhaigalum periyavangalum romba kashtapaduranga. please paarunga.",tanglish,electricity,high,Ward 5,text,elec_power_cut,,
+T0212,Please increase police patrolling on Station Road. Ward 18.,en,police,low,Ward 18,text,police_patrol,,ward-mentioned
+T0213,"hello, sewage water is flowing on the road at lake view road. Ward 15. - Arun",en,sanitation,mid,Ward 15,text,san_sewage,Arun,lowercase|ward-mentioned
+T0214,Market Road la morning la wtaer pressure romba kammiya irukku. please paarunga. Ward 7.,tanglish,water,low,Ward 7,text,water_low_pressure,,typo|ward-mentioned
+T0215,Anna Main Road la thaar road pichikittu kedakku. please paarunga.,tanglish,roads,mid,Ward 12,text,roads_broken,,
+T0216,"River Road की सड़क पर बड़ा गड्ढा है, गाड़ियों को नुकसान हो रहा है।",hi,roads,mid,Ward 21,text,roads_pothole,,
+T0217,"respected sir/madam, some poeple are attacking each other with sticks on lake view road. Ward 15.",en,police,high,Ward 15,text,police_weapons,,lowercase|typo|ward-mentioned
+T0218,"Respected Sir/Madam, Some people are attacking each other with sticks on Library Road.",en,police,high,Ward 18,text,police_weapons,,
+T0219,Anna Main Road அரசு மருத்துவமனையில் 4 நாட்களாக மருத்துவர் இல்லை. குழந்தைகளும் முதியவர்களும் சிரமப்படுகிறார்கள்.,ta,health,high,Ward 12,text,health_no_doctor,,
+T0220,Drain is overflowing with sewage near Lake View Road. Please resolve this soon.,en,sanitation,mid,Ward 15,text,san_sewage,,
+T0221,"Gandhi Street அருகே சிலர் ஆயுதங்களுடன் சண்டையிடுகிறார்கள், உடனே போலீஸ் வேண்டும்.",ta,police,high,Ward 5,text,police_weapons,,
+T0222,"Complaint: Many people near Gandhi Street have fever, there is stagnant water breeding mosquitoes. Please act urgently. Ward 5.",en,health,high,Ward 5,text,health_mosquito,,ward-mentioned
+T0223,Nehru Road இல் மின் கம்பி தரையில் விழுந்து தீப்பொறி வருகிறது. - Mohan,ta,electricity,high,Ward 5,text,elec_live_wire,Mohan,planted-duplicate
+T0224,"Theft happened near Library Road last night, the lock was broken.",en,police,mid,Ward 18,text,police_theft,,
+T0225,"Temple Road के पास देर रात तेज़ संगीत बज रहा है, सो नहीं पा रहे हैं। Ward 12.",hi,police,low,Ward 12,text,police_noise,,ward-mentioned|planted-duplicate
+T0226,Nehru Road में 1 दिनों से कचरा नहीं उठाया गया है। Ward 5.,hi,sanitation,mid,Ward 5,text,san_garbage,,ward-mentioned
+T0227,"Respected Sir/Madam, Someone broke into a shop on Park Street last night and stole goods. - Suresh",en,police,mid,Ward 15,text,police_theft,Suresh,
+T0228,"Waste is pliing up near Bus Stand Road, no collection for 7 days.",en,sanitation,high,Ward 7,text,san_garbage,,typo
+T0229,Mill Street அருகே பெரிய குடிநீர் குழாய் சேதமடைந்து தண்ணீர் வீணாகிறது. Ward 21. - Arun,ta,water,high,Ward 21,text,water_pipe_burst,Arun,ward-mentioned
+T0230,"Hello, A dead dog has been on River Road since morning and nobody removed it.",en,sanitation,mid,Ward 21,text,san_dead_animal,,planted-duplicate
+T0231,Garden Lane la health camp nadathunga please. Ward 21. - Karthik,tanglish,health,low,Ward 21,text,health_camp,Karthik,ward-mentioned|planted-duplicate
+T0232,Park Street இல் சிலர் கத்தியுடன் சுற்றித் திரிந்து மக்களை பயமுறுத்துகிறார்கள். Ward 15.,ta,police,high,Ward 15,text,police_weapons,,ward-mentioned
+T0233,"Hello, Big pothole on Gandhi Street is damagnig vehicles. Please take action.",en,roads,mid,Ward 5,text,roads_pothole,,typo
+T0234,"Lake View Road la 3 naalaa current illa, veetula irukka mudiyala. please paarunga.",tanglish,electricity,mid,Ward 15,text,elec_power_cut,,
+T0235,"Very loud speakers every night on Bus Stand Road, please stop the noise. Please resolve this soon. Ward 7.",en,police,low,Ward 7,text,police_noise,,ward-mentioned
+T0236,"hello, drinking water is dirty and smells bad on river road. kindly look into this. Ward 21.",en,water,mid,Ward 21,text,water_dirty,,lowercase|ward-mentioned
+T0237,Nehru Road இல் தண்ணீர் குழாய் வெடித்து சாலை முழுவதும் நீர் தேங்கி நிற்கிறது. - Meena,ta,water,high,Ward 5,text,water_pipe_burst,Meena,
+T0238,Park Street road has been damaged by the recent rain and needs repair. Ward 15.,en,roads,mid,Ward 15,text,roads_broken,,ward-mentioned
+T0239,"Hello, No doctor available at the health centre on Nehru Road for 6 days. Ward 5.",en,health,high,Ward 5,text,health_no_doctor,,ward-mentioned
+T0240,"canal road la gang aayudhathoda motha poranga, police udane vaanga. please paarunga. Ward 15.",tanglish,police,high,Ward 15,text,police_weapons,,lowercase|ward-mentioned
+T0241,"Bus Stand Road के पास पानी की पाइपलाइन फट गई है, सड़क पर पानी भर रहा है। - Divya",hi,water,high,Ward 7,text,water_pipe_burst,Divya,planted-duplicate
+T0242,"Please place dustbins on Bus Stand Road, people throw waste on the road. Please take action. Ward 7.",en,sanitation,low,Ward 7,text,san_dustbin,,ward-mentioned
+T0243,River Road la thanni thengi kosu perugi makkal udambu sari illama irukkaanga. please paarunga. - Karthik,tanglish,health,high,Ward 21,text,health_mosquito,Karthik,planted-duplicate
+T0244,Anna Main Road இல் 3 நாட்களாக தெருவிளக்கு எரியவில்லை.,ta,electricity,mid,Ward 12,text,elec_street_light,,
+T0245,Nehru Road में पीने का पानी गंदा है और बदबू आ रही है। - Meena,hi,water,mid,Ward 5,text,water_dirty,Meena,
+T0246,"Respected Sir/Madam, The road on Bazaar Street is broken after the rain, please repair it. - Karthik",en,roads,mid,Ward 5,text,roads_broken,Karthik,
+T0247,"An electric wire has fallen on Green Park Avenue, it is sparking. - Karthik",en,electricity,high,Ward 18,text,elec_live_wire,Karthik,
+T0248,"River Road के पास देर रात तेज़ संगीत बज रहा है, सो नहीं पा रहे हैं। Ward 21. - Suresh",hi,police,low,Ward 21,text,police_noise,Suresh,ward-mentioned
+T0249,Request: Please organise a free medical camp on Temple Road.,en,health,low,Ward 12,text,health_camp,,
+T0250,Park Street pakkathula dispensary la 4 naalaa doctor varala.,tanglish,health,high,Ward 15,text,health_no_doctor,,
+T0251,"Green Park Avenue சுகாதார நிலையத்தில் 6 நாளாக டாக்டர் இல்லை, நோயாளிகள் அவதி.",ta,health,high,Ward 18,text,health_no_doctor,,
+T0252,"Library Road அருகில் கடந்த 1 நாட்களாக குடிக்க தண்ணீர் கிடைக்கவில்லை, உதவுங்கள். குழந்தைகளும் முதியவர்களும் சிரமப்படுகிறார்கள். Ward 18.",ta,water,high,Ward 18,text,water_no_supply,,ward-mentioned
+T0253,Complaint: Sewage water is flowing on the road at Market Road. Kindly look into this.,en,sanitation,mid,Ward 7,text,san_sewage,,
+T0254,Canal Road இல் தண்ணீர் குழாய் வெடித்து சாலை முழுவதும் நீர் தேங்கி நிற்கிறது. Ward 15.,ta,water,high,Ward 15,text,water_pipe_burst,,ward-mentioned
+T0255,"Bazaar Street இல் 3 நாளாக மின்சாரம் துண்டிக்கப்பட்டுள்ளது, மக்கள் சிரமப்படுகிறார்கள். குழந்தைகளும் முதியவர்களும் சிரமப்படுகிறார்கள்.",ta,electricity,high,Ward 5,text,elec_power_cut,,
+T0256,"station road la 1 naal aache power cut, yaarum varala. kuzhandhaigalum periyavangalum romba kashtapaduranga. please paarunga. Ward 18.",tanglish,electricity,high,Ward 18,text,elec_power_cut,,lowercase|ward-mentioned
+T0257,Live wire hanging near the school gate on Garden Lane. - Lakshmi,en,electricity,high,Ward 21,text,elec_live_wire,Lakshmi,
+T0258,"Temple Road வீடுகளில் மாடிக்கு தண்ணீர் ஏறவில்லை, அழுத்தம் குறைவு.",ta,water,low,Ward 12,text,water_low_pressure,,
+T0259,Anna Main Road la paadhukaapukku police jeep vandhu poganum. please paarunga. Ward 12.,tanglish,police,low,Ward 12,text,police_patrol,,ward-mentioned
+T0260,Anna Main Road இல் செத்த மாடு கிடப்பதால் துர்நாற்றம் வீசுகிறது. - Ravi,ta,sanitation,mid,Ward 12,text,san_dead_animal,Ravi,
+T0261,Gandhi Street இல் பாதசாரிகளுக்கு கோடு போட்டு தருமாறு கேட்டுக்கொள்கிறேன். Ward 5.,ta,roads,low,Ward 5,text,roads_zebra,,ward-mentioned
+T0262,Live wire hanging near the school gate on Park Street. Please act urgently. Ward 15. - Mohan,en,electricity,high,Ward 15,text,elec_live_wire,Mohan,ward-mentioned
+T0263,Green Park Avenue la 6 naala night la current cut aaguthu.,tanglish,electricity,high,Ward 18,text,elec_power_cut,,typo
+T0264,Station Road இல் தண்ணீர் குழாய் வெடித்து சாலை முழுவதும் நீர் தேங்கி நிற்கிறது. Ward 18.,ta,water,high,Ward 18,text,water_pipe_burst,,ward-mentioned
+T0265,"Garden Lane के पास देर रात तेज़ संगीत बज रहा है, सो नहीं पा रहे हैं।",hi,police,low,Ward 21,text,police_noise,,
+T0266,"Hello, Many people near Gandhi Street have fever, there is stagnant water breeding mosquitoes. Please act urgently.",en,health,high,Ward 5,text,health_mosquito,,
+T0267,"बारिश के बाद River Road की सड़क टूट गई है, कृपया मरम्मत करें। Ward 21.",hi,roads,mid,Ward 21,text,roads_broken,,ward-mentioned
+T0268,"Bazaar Street அருகில் கடந்த 6 நாட்களாக குடிக்க தண்ணீர் கிடைக்கவில்லை, உதவுங்கள்.",ta,water,high,Ward 5,text,water_no_supply,,
+T0269,Garden Lane la morning la water pressure romba kammiya irukku. please paarunga. Ward 21.,tanglish,water,low,Ward 21,text,water_low_pressure,,ward-mentioned
+T0270,"An electric wire has fallen on Garden Lane, it is sparking. Please act urgently.",en,electricity,high,Ward 21,text,elec_live_wire,,
+T0271,"A group is fighting with weapons near Library Road, send police immediately. Please act urgently.",en,police,high,Ward 18,text,police_weapons,,
+T0272,"Garden Lane la tap thanni kalangala varudhu, kudikka mudiyala. Ward 21.",tanglish,water,mid,Ward 21,text,water_dirty,,ward-mentioned
+T0273,"Station Road la 1 naalaa current illa, veetula irukka mudiyala. Kuzhandhaigalum periyavangalum romba kashtapaduranga.",tanglish,electricity,high,Ward 18,text,elec_power_cut,,planted-duplicate
+T0274,"An electric wire has fallen on Geren Park Avenue, it is sparking. This is an emergency.",en,electricity,high,Ward 18,text,elec_live_wire,,typo
+T0275,"Respected Sir/Madam, Loud music late at night near Garden Lane, we cannot sleep. Please resolve this soon. Ward 21.",en,police,low,Ward 21,text,police_noise,,ward-mentioned
+T0276,Nehru Road பகுதியில் வரும் தண்ணீரில் கெட்ட வாசனை வருகிறது. Ward 5.,ta,water,mid,Ward 5,text,water_dirty,,ward-mentioned
+T0277,"An electric wire has fallen on Bus Stand Road, it is sparking. This is an emergency.",en,electricity,high,Ward 7,text,elec_live_wire,,
+T0278,Canal Road में पीने का पानी गंदा है और बदबू आ रही है।,hi,water,mid,Ward 15,text,water_dirty,,
+T0279,Request: Some people are attacking each other with sticks on Garden Lane. Please act urgently. Ward 21.,en,police,high,Ward 21,text,police_weapons,,ward-mentioned|planted-duplicate
+T0280,"Station Road के पास पानी की पाइपलाइन फट गई है, सड़क पर पानी भर रहा है। - Karthik",hi,water,high,Ward 18,text,water_pipe_burst,Karthik,
+T0281,request: request to shift the electric pole on gandhi street. please resolve this soon. - Karthik,en,electricity,low,Ward 5,text,elec_pole_shift,Karthik,lowercase
+T0282,"Gandhi Street la pole vandi povadharku thadai, edam maathi vaiyunga.",tanglish,electricity,low,Ward 5,text,elec_pole_shift,,planted-duplicate
+T0283,"Canal Road la kuppai thotti illa, konjam vaikka mudiyuma.",tanglish,sanitation,low,Ward 15,text,san_dustbin,,
+T0284,"Canal Road la 7 naalaa kuppai eduka aalu varala, vaasanai thaangala. - Priya",tanglish,sanitation,high,Ward 15,text,san_garbage,Priya,typo|planted-duplicate
+T0285,"Request: Open manhole on Canal Road, very dangerous for children and vehicles. Please act urgently. - Anitha",en,roads,high,Ward 15,text,roads_open_manhole,Anitha,
+T0286,Request for more dustbins near the market on Green Park Avenue. Please resolve this soon.,en,sanitation,low,Ward 18,text,san_dustbin,,
+T0287,"An electric wire has fallen on Bus Stand Road, it is sparking. Ward 7. - Karthik",en,electricity,high,Ward 7,text,elec_live_wire,Karthik,ward-mentioned
+T0288,Complaint: Drain is overflowing with sewage near River Road. Please resolve this soon. - Arun,en,sanitation,mid,Ward 21,text,san_sewage,Arun,
+T0289,garden lane la health camp nadathunga please. please paarunga.,tanglish,health,low,Ward 21,text,health_camp,,lowercase
+T0290,"Market Road पर मरीज की हालत गंभीर है, एम्बुलेंस नहीं आ रही है।",hi,health,high,Ward 7,text,health_ambulance,,
+T0291,"please place dustbins on bazaar street, people throw waste on the road. Ward 5.",en,sanitation,low,Ward 5,text,san_dustbin,,lowercase|ward-mentioned
+T0292,"Park Street la nadakkara aalungalukku crossing line illa, podunga. please paarunga. Ward 15. - Arun",tanglish,roads,low,Ward 15,text,roads_zebra,Arun,ward-mentioned
+T0293,Temple Road में 2 दिनों से रात में बिजली कटौती हो रही है। बच्चे और बुजुर्ग परेशान हैं।,hi,electricity,high,Ward 12,text,elec_power_cut,,
+T0294,"Patient is in critical condition on School Street, ambulance is not coming. Please act urgently. - Ravi",en,health,high,Ward 12,text,health_ambulance,Ravi,
+T0295,Bus Stand Road के सरकारी क्लिनिक में 5 दिनों से डॉक्टर नहीं है।,hi,health,high,Ward 7,text,health_no_doctor,,
+T0296,"Nehru Road வீடுகளில் மாடிக்கு தண்ணீர் ஏறவில்லை, அழுத்தம் குறைவு. - Arun",ta,water,low,Ward 5,text,water_low_pressure,Arun,
+T0297,There is a deep pothole in the middle of Library Road.,en,roads,mid,Ward 18,text,roads_pothole,,
+T0298,"hello, garbage has not been collected on station road for 3 days. please resolve this soon.",en,sanitation,mid,Ward 18,text,san_garbage,,lowercase|planted-duplicate
+T0299,No doctor available at the health centre on Green Park Avenue for 6 days. Children and elderly people are suffering. Ward 18.,en,health,high,Ward 18,text,health_no_doctor,,ward-mentioned
+T0300,"Gandhi Street के पास देर रात तेज़ संगीत बज रहा है, सो नहीं पा रहे हैं। - Arun",hi,police,low,Ward 5,text,police_noise,Arun,
+T0301,"Bus Stand Road la saakkadai adaichikichu, kazhivu neer veetukkulla varudhu.",tanglish,sanitation,mid,Ward 7,text,san_sewage,,
+T0302,market road pakkathula drainage overflow aagi kazhivu neer road la oduthu. please paarunga. - Divya,tanglish,sanitation,mid,Ward 7,text,san_sewage,Divya,lowercase
+T0303,"Mill Street சுகாதார நிலையத்தில் 6 நாளாக டாக்டர் இல்லை, நோயாளிகள் அவதி.",ta,health,high,Ward 21,text,health_no_doctor,,
+T0304,"Park Street அருகே கொசுக்களும் தேங்கிய நீரும் உள்ளன, காய்ச்சல் பாதிப்பு அதிகரிக்கிறது. - Priya",ta,health,high,Ward 15,text,health_mosquito,Priya,
+T0305,"Lake View Road की सड़क पर बड़ा गड्ढा है, गाड़ियों को नुकसान हो रहा है। Ward 15. - Priya",hi,roads,mid,Ward 15,text,roads_pothole,Priya,ward-mentioned
+T0306,Complaint: Power cut every night on Canal Road for 6 days. Please resolve this soon.,en,electricity,high,Ward 15,text,elec_power_cut,,
+T0307,"Request: Please place dustbins on Bus Stand Road, people throw waste on the road. Please resolve this soon.",en,sanitation,low,Ward 7,text,san_dustbin,,
+T0308,Request for a health camp near Lake View Road. Ward 15.,en,health,low,Ward 15,text,health_camp,,ward-mentioned
+T0309,"Bus Stand Road pakkathula konjam perr aayudhathoda sandai poduranga, udane police venum. please paarunga. Ward 7.",tanglish,police,high,Ward 7,text,police_weapons,,ward-mentioned
+T0310,"Bus Stand Road இல் 5 நாளாக மின்சாரம் துண்டிக்கப்பட்டுள்ளது, மக்கள் சிரமப்படுகிறார்கள். குழந்தைகளும் முதியவர்களும் சிரமப்படுகிறார்கள்.",ta,electricity,high,Ward 7,text,elec_power_cut,,
+T0311,A main water pipeline is broken on Canal Road and the street is flooded. This is an emergency.,en,water,high,Ward 15,text,water_pipe_burst,,
+T0312,"Bazaar Street के पास देर रात तेज़ संगीत बज रहा है, सो नहीं पा रहे हैं। - Lakshmi",hi,police,low,Ward 5,text,police_noise,Lakshmi,
+T0313,Park Street இல் தண்ணீர் குழாய் வெடித்து சாலை முழுவதும் நீர் தேங்கி நிற்கிறது. Ward 15. - Divya,ta,water,high,Ward 15,text,water_pipe_burst,Divya,ward-mentioned
+T0314,"Park Street அருகே மின் கம்பம் வாகனங்களுக்கு இடையூறாக உள்ளது, இடம் மாற்றுங்கள்.",ta,electricity,low,Ward 15,text,elec_pole_shift,,
+T0315,"station road road mazhai la romba damage aagiduchu, sari pannunga. Ward 18. - Mohan",tanglish,roads,mid,Ward 18,text,roads_broken,Mohan,lowercase|ward-mentioned
+T0316,Temple Street pakkathula zebra crossing podunga please. please paarunga. Ward 7. - Meena,tanglish,roads,low,Ward 7,text,roads_zebra,Meena,ward-mentioned
+T0317,Garden Lane के सरकारी क्लिनिक में 6 दिनों से डॉक्टर नहीं है। बच्चे और बुजुर्ग परेशान हैं।,hi,health,high,Ward 21,text,health_no_doctor,,
+T0318,Request: Street light is not working on Bazaar Street for 4 days. Kindly look into this. Ward 5.,en,electricity,mid,Ward 5,text,elec_street_light,,ward-mentioned
+T0319,Bazaar Street के सरकारी क्लिनिक में 6 दिनों से डॉक्टर नहीं है। Ward 5.,hi,health,high,Ward 5,text,health_no_doctor,,ward-mentioned
+T0320,"Request: The electricity pole on Gandhi Street blocks the entrance, please move it. Please take action.",en,electricity,low,Ward 5,text,elec_pole_shift,,
+T0321,Please increase police patrolling on Mill Street. Please resolve this soon. Ward 21.,en,police,low,Ward 21,text,police_patrol,,ward-mentioned
+T0322,"Respected Sir/Madam, Request for a health camp near Temple Street. - Ravi",en,health,low,Ward 7,text,health_camp,Ravi,
+T0323,"Temple Street சாலையில் பெரிய பள்ளம் உள்ளது, வாகனங்கள் சேதமடைகின்றன. Ward 7.",ta,roads,mid,Ward 7,text,roads_pothole,,ward-mentioned
+T0324,Lake View Road के पास नाला उफन रहा है और गंदा पानी सड़क पर बह रहा है। - Anitha,hi,sanitation,mid,Ward 15,text,san_sewage,Anitha,
+T0325,"Hello, The government clinic near Temple Street has had no doctor for 5 days. Please resolve this soon.",en,health,high,Ward 7,text,health_no_doctor,,
+T0326,"Request: Loud music late at night near Station Road, we cannot sleep.",en,police,low,Ward 18,text,police_noise,,
+T0327,Temple Road சந்திப்பில் விளக்கு பழுதாகி பல நாட்கள் ஆகிறது. Ward 12. - Suresh,ta,electricity,mid,Ward 12,text,elec_street_light,Suresh,ward-mentioned
+T0328,"Theft happened near Temple Srteet last night, the lock was broken. Ward 7. - Mohan",en,police,mid,Ward 7,text,police_theft,Mohan,typo|ward-mentioned
+T0329,rievr road la vara thanni la kettavaasanai adikkuthu. Ward 21.,tanglish,water,mid,Ward 21,text,water_dirty,,lowercase|typo|ward-mentioned
+T0330,"Hello, The government clinic near Bazaar Street has had no doctor for 5 days. Children and elderly people are suffering. Plaese act urgently. - Suresh",en,health,high,Ward 5,text,health_no_doctor,Suresh,typo
+T0331,Live wire hanging near the school gate on Bus Stand Road.,en,electricity,high,Ward 7,text,elec_live_wire,,
+T0332,Market Road पर स्कूल के पास पुलिस गश्त बढ़ाने का अनुरोध है। Ward 7. - Suresh,hi,police,low,Ward 7,text,police_patrol,Suresh,ward-mentioned
+T0333,"Anna Main Road पर मरा हुआ जानवर पड़ा है, बहुत बदबू आ रही है। Ward 12.",hi,sanitation,mid,Ward 12,text,san_dead_animal,,ward-mentioned
+T0334,"Hello, Some people are attacking each other with sticks on Garden Lane. This is an emergency.",en,police,high,Ward 21,text,police_weapons,,
+T0335,"कल रात Canal Road में चोरी हुई, ताला तोड़ा गया है।",hi,police,mid,Ward 15,text,police_theft,,
+T0336,Green Park Avenue பகுதியில் குடிநீர் அழுக்காகவும் துர்நாற்றத்துடனும் வருகிறது. - Anitha,ta,water,mid,Ward 18,text,water_dirty,Anitha,
+T0337,"Hello, Request to shift the electric pole on Lake View Road. Please take action. Ward 15.",en,electricity,low,Ward 15,text,elec_pole_shift,,ward-mentioned
+T0338,"Canal Road पर मरा हुआ जानवर पड़ा है, बहुत बदबू आ रही है।",hi,sanitation,mid,Ward 15,text,san_dead_animal,,
+T0339,Please add a pedestrian crossing on Market Road. Please take action. Ward 7.,en,roads,low,Ward 7,text,roads_zebra,,ward-mentioned
+T0340,Nehru Road வீடுகளில் 7 நாட்களாக கரண்ட் இல்லை. குழந்தைகளும் முதியவர்களும் சிரமப்படுகிறார்கள்.,ta,electricity,high,Ward 5,text,elec_power_cut,,
+T0341,"Request: Loud music late at night near Market Road, we cannot sleep. Kindly look into this. Ward 7.",en,police,low,Ward 7,text,police_noise,,ward-mentioned
+T0342,Complaint: Drinking water is dirty and smells bad on Green Park Avenue. Kindly look into this.,en,water,mid,Ward 18,text,water_dirty,,
+T0343,"please place dustbins on canal road, people throw waste on the road. Ward 15.",en,sanitation,low,Ward 15,text,san_dustbin,,lowercase|ward-mentioned
+T0344,"Respected Sir/Madam, Live wire hanging near the school gate on Station Road. This is an emergency.",en,electricity,high,Ward 18,text,elec_live_wire,,
+T0345,River Road இல் நேற்று இரவு வீடு புகுந்து நகை திருடப்பட்டது.,ta,police,mid,Ward 21,text,police_theft,,planted-duplicate
+T0346,"VERY LOUD SPEAKERS EVERY NGIHT ON ANNA MAIN ROAD, PLEASE STOP THE NOISE. KINDLY LOOK INTO THIS.",en,police,low,Ward 12,text,police_noise,,caps|typo
+T0347,Bazaar Street இல் தண்ணீர் குழாய் வெடித்து சாலை முழுவதும் நீர் தேங்கி நிற்கிறது. Ward 5. - Lakshmi,ta,water,high,Ward 5,text,water_pipe_burst,Lakshmi,ward-mentioned
+T0348,big pothole on garden lane is damaging vehicles. - Anitha,en,roads,mid,Ward 21,text,roads_pothole,Anitha,lowercase
+T0349,"Very loud speakers every night on Green Park Avenue, please stop the noise. Kindly look into this. Ward 18.",en,police,low,Ward 18,text,police_noise,,ward-mentioned
+T0350,Bus Stand Road पर स्कूल के पास पुलिस गश्त बढ़ाने का अनुरोध है। Ward 7. - Mohan,hi,police,low,Ward 7,text,police_patrol,Mohan,ward-mentioned
+T0351,Gandhi Street இல் மின் கம்பி தரையில் விழுந்து தீப்பொறி வருகிறது. Ward 5.,ta,electricity,high,Ward 5,text,elec_live_wire,,ward-mentioned
+T0352,Drain is overflowing with sewage near Lake View Road. Please resolve this soon. - Karthik,en,sanitation,mid,Ward 15,text,san_sewage,Karthik,
+T0353,"School Street இல் தெரு விளக்குகள் ஒளிர்வதில்லை, இருட்டாக உள்ளது.",ta,electricity,mid,Ward 12,text,elec_street_light,,
+T0354,Bazaar Street இல் இரவு நேர காவல் ரோந்தை அதிகப்படுத்த கோருகிறேன். Ward 5.,ta,police,low,Ward 5,text,police_patrol,,ward-mentioned
+T0355,"hello, drain is overflowing with sewage near river road. please resolve this soon. - Meena",en,sanitation,mid,Ward 21,text,san_sewage,Meena,lowercase
+T0356,"Very loud speakers every night on Market Road, please stop the noise. Ward 7.",en,police,low,Ward 7,text,police_noise,,ward-mentioned|planted-duplicate
+T0357,"Hello, Water has not come to our area near Park Street for the last 6 days. Children and elderly people are suffering. This is an emergency. Ward 15.",en,water,high,Ward 15,text,water_no_supply,,ward-mentioned
+T0358,"Bazaar Street la manhole open ah irukku, kuzhandhaigalukku romba aabathu.",tanglish,roads,high,Ward 5,text,roads_open_manhole,,
+T0359,Bus Stand Road पर बाज़ार के पास और डस्टबिन लगाने का अनुरोध है।,hi,sanitation,low,Ward 7,text,san_dustbin,,
+T0360,gandhi street la kaal vaai niarmbi kazhivu neer street la oduthu.,tanglish,sanitation,mid,Ward 5,text,san_sewage,,lowercase|typo
+T0361,Gandhi Street இல் செத்த மாடு கிடப்பதால் துர்நாற்றம் வீசுகிறது. Ward 5.,ta,sanitation,mid,Ward 5,text,san_dead_animal,,ward-mentioned
+T0362,"River Road la mela tank ku thanni yeralai, pressure illa.",tanglish,water,low,Ward 21,text,water_low_pressure,,planted-duplicate
+T0363,"Tehft happened near Mill Street last night, the lock was broken. Please take action.",en,police,mid,Ward 21,text,police_theft,,typo
+T0364,Nehru Road पर बिजली के खंभे को हटाने का अनुरोध है। Ward 5. - Mohan,hi,electricity,low,Ward 5,text,elec_pole_shift,Mohan,ward-mentioned
+T0365,"river road la gang aayudhathoda motha poranga, police udane vaanga. please paarunga. Ward 21.",tanglish,police,high,Ward 21,text,police_weapons,,lowercase|ward-mentioned
+T0366,"Lake View Road के पास पानी की पाइपलाइन फट गई है, सड़क पर पानी भर रहा है।",hi,water,high,Ward 15,text,water_pipe_burst,,
+T0367,"Mill Street la 2 naalaa kuppai eduka aalu varala, vaasanai thaangala.",tanglish,sanitation,mid,Ward 21,text,san_garbage,,
+T0368,"Garden Lane la mela tank ku thanni yeralai, pressure illa. please paarunga. Ward 21.",tanglish,water,low,Ward 21,text,water_low_pressure,,ward-mentioned|planted-duplicate
+T0369,"Waste is piling up near Nehru Road, no collection for 7 days. Kindly look into this. Ward 5.",en,sanitation,high,Ward 5,text,san_garbage,,ward-mentioned
+T0370,"Park Street पर स्कूल के गेट के पास बिजली का तार लटक रहा है, तुरंत ठीक करें।",hi,electricity,high,Ward 15,text,elec_live_wire,,
+T0371,Gandhi Street பள்ளி அருகே போலீஸ் ரோந்தை அதிகரிக்க வேண்டுகிறேன். Ward 5.,ta,police,low,Ward 5,text,police_patrol,,ward-mentioned
+T0372,park street la sila per kathi vechitu sutthi makkala bayamuruthuranga. please paarunga. Ward 15.,tanglish,police,high,Ward 15,text,police_weapons,,lowercase|ward-mentioned
+T0373,"Library Road के पास कुछ लोग हथियारों के साथ झगड़ रहे हैं, तुरंत पुलिस भेजें। - Arun",hi,police,high,Ward 18,text,police_weapons,Arun,
+T0374,The tap water near Temple Street is muddy and not fit to drink.,en,water,mid,Ward 7,text,water_dirty,,
+T0375,"Library Road la kuppai thotti illa, konjam vaikka mudiyuma. please paarunga. Ward 18.",tanglish,sanitation,low,Ward 18,text,san_dustbin,,ward-mentioned
+T0376,"Hello, Garbage has not been collected on Station Road for 5 days. Childern and elderly people are suffering. Please act urgently.",en,sanitation,high,Ward 18,text,san_garbage,,typo
+T0377,Nehru Road இல் 6 நாட்களாக குப்பை எடுக்கப்படவில்லை.,ta,sanitation,high,Ward 5,text,san_garbage,,
+T0378,River Road பகுதியில் இலவச மருத்துவ முகாம் நடத்த வேண்டுகிறேன். Ward 21.,ta,health,low,Ward 21,text,health_camp,,ward-mentioned
+T0379,"Complaint: Low water pressure on Green Park Avenue, the tank takes hours to fill. Kindly look into this.",en,water,low,Ward 18,text,water_low_pressure,,
+T0380,"Many people near Lake View Road have fever, there is stagnant water breeding mosquitoes. This is an emergency. Ward 15.",en,health,high,Ward 15,text,health_mosquito,,ward-mentioned
+T0381,Mill Street la health camp nadathunga please.,tanglish,health,low,Ward 21,text,health_camp,,
+T0382,"Garden Lane அருகே கும்பல் ஆயுதங்களுடன் மோதிக்கொள்கிறது, போலீஸ் உடனே வேண்டும். Ward 21. - Mohan",ta,police,high,Ward 21,text,police_weapons,Mohan,ward-mentioned
+T0383,"River Road la manhole mela moodi illa, yaaravadhu vizhundhuduvaanga.",tanglish,roads,high,Ward 21,text,roads_open_manhole,,typo|planted-duplicate
+T0384,Temple Road இல் நேற்று இரவு வீடு புகுந்து நகை திருடப்பட்டது. - Mohan,ta,police,mid,Ward 12,text,police_theft,Mohan,planted-duplicate
+T0385,"station road la light ellaam off, raahtiri full irutu. - Lakshmi",tanglish,electricity,mid,Ward 18,text,elec_street_light,Lakshmi,lowercase|typo
+T0386,"Nehru Road पर स्कूल के गेट के पास बिजली का तार लटक रहा है, तुरंत ठीक करें।",hi,electricity,high,Ward 5,text,elec_live_wire,,
+T0387,Bus Stand Road இல் நேற்று இரவு வீடு புகுந்து நகை திருடப்பட்டது. Ward 7. - Ravi,ta,police,mid,Ward 7,text,police_theft,Ravi,ward-mentioned
+T0388,"The road on Library Road is broken after the rain, please repair it. Please take action.",en,roads,mid,Ward 18,text,roads_broken,,planted-duplicate
+T0389,complaint: sewage water is floiwng on the road at canal road.,en,sanitation,mid,Ward 15,text,san_sewage,,lowercase|typo
+T0390,Tmeple Street la 3 naala kuppai edukkala. Ward 7.,tanglish,sanitation,mid,Ward 7,text,san_garbage,,typo|ward-mentioned
+T0391,"Request: The manhole cover is missing on River Road, someone may fall in. Ward 21. - Karthik",en,roads,high,Ward 21,text,roads_open_manhole,Karthik,ward-mentioned
+T0392,Garbage has not been collected on Nehru Road for 7 days. Chidlren and elderly people are suffering. Ward 5. - Karthik,en,sanitation,high,Ward 5,text,san_garbage,Karthik,typo|ward-mentioned
+T0393,"Lbirary Road la saakkadai adaichikichu, kazhivu neer veetukkulla varudhu. - Meena",tanglish,sanitation,mid,Ward 18,text,san_sewage,Meena,typo
+T0394,There is a deep pothole in the middle of School Street. Please take action.,en,roads,mid,Ward 12,text,roads_pothole,,
+T0395,Station Road இல் தேங்கிய நீரால் கொசு பெருகி மக்கள் நோய்வாய்ப்படுகிறார்கள். - Arun,ta,health,high,Ward 18,text,health_mosquito,Arun,
+T0396,Library Road pakkathula zebra crossing podunga please. Ward 18.,tanglish,roads,low,Ward 18,text,roads_zebra,,ward-mentioned|planted-duplicate
+T0397,"Temple Road road la oru periya pallam, bike ellaam vizhuthu. Ward 12.",tanglish,roads,mid,Ward 12,text,roads_pothole,,ward-mentioned
+T0398,Park Street में पीने का पानी गंदा है और बदबू आ रही है। Ward 15.,hi,water,mid,Ward 15,text,water_dirty,,ward-mentioned
+T0399,"Loud music late at night near Bazaar Street, we cannot sleep. Pelase take action. Ward 5.",en,police,low,Ward 5,text,police_noise,,typo|ward-mentioned
+T0400,"Library Road के पास पानी की पाइपलाइन फट गई है, सड़क पर पानी भर रहा है। Ward 18.",hi,water,high,Ward 18,text,water_pipe_burst,,ward-mentioned
+T0401,Station Road பகுதியில் குப்பை வண்டி 5 நாளாக வரவில்லை. குழந்தைகளும் முதியவர்களும் சிரமப்படுகிறார்கள். - Meena,ta,sanitation,high,Ward 18,text,san_garbage,Meena,
+T0402,"Hello, We have had no electricity at night near Garden Lane for 7 days.",en,electricity,high,Ward 21,text,elec_power_cut,,
+T0403,"Canal Road के पास मच्छर और जमा हुआ पानी है, बुखार के मामले बढ़ रहे हैं।",hi,health,high,Ward 15,text,health_mosquito,,planted-duplicate
+T0404,Tmeple Road la paadhukaapukku police jeep vandhu poganum. please paarunga.,tanglish,police,low,Ward 12,text,police_patrol,,typo
+T0405,"Hello, Many people near Mill Street have fever, there is stagnant water breeding mosquitoes. This is an emergency.",en,health,high,Ward 21,text,health_mosquito,,
+T0406,Park Street இல் இரவு நேர காவல் ரோந்தை அதிகப்படுத்த கோருகிறேன். Ward 15.,ta,police,low,Ward 15,text,police_patrol,,ward-mentioned
+T0407,"Garden Lane के पास कुछ लोग हथियारों के साथ झगड़ रहे हैं, तुरंत पुलिस भेजें।",hi,police,high,Ward 21,text,police_weapons,,
+T0408,"Mill Street la 7 naalaa current illa, veetula irukka mudiyala. - Priya",tanglish,electricity,high,Ward 21,text,elec_power_cut,Priya,
+T0409,"Anna Main Road road mazhai la romba damage aagiduchu, sari pannunga.",tanglish,roads,mid,Ward 12,text,roads_broken,,planted-duplicate
+T0410,Complaint: A main water pipeline is broekn on Park Street and the street is flooded. Please act urgently. - Mohan,en,water,high,Ward 15,text,water_pipe_burst,Mohan,typo
+T0411,"Temple Road की सड़क पर बड़ा गड्ढा है, गाड़ियों को नुकसान हो रहा है। Ward 12.",hi,roads,mid,Ward 12,text,roads_pothole,,ward-mentioned
+T0412,"respected sir/madam, no water supply on garden lane for 4 days. please take action.",en,water,high,Ward 21,text,water_no_supply,,lowercase
+T0413,"Respected Sir/Madam, Request for more police patrol near the school on Market Road. Kindly look into this. - Arun",en,police,low,Ward 7,text,police_patrol,Arun,
+T0414,Green Park Avenue में 1 दिनों से कचरा नहीं उठाया गया है। Ward 18.,hi,sanitation,mid,Ward 18,text,san_garbage,,ward-mentioned
+T0415,"Respected Sir/Madam, Water pipe burst near River Road, water is flooding the road. Please act urgently. Ward 21.",en,water,high,Ward 21,text,water_pipe_burst,,ward-mentioned
+T0416,Canal Road पर स्कूल के पास पुलिस गश्त बढ़ाने का अनुरोध है। Ward 15.,hi,police,low,Ward 15,text,police_patrol,,ward-mentioned
+T0417,Temple Street அருகே பள்ளி குழந்தைகள் சாலை கடக்க கடவுப்பாதை அமைக்கவும். - Ravi,ta,roads,low,Ward 7,text,roads_zebra,Ravi,
+T0418,"Green Park Avenue pakkathula konjam perr aayudhathoda sandai poduranga, udane police venum. - Lakshmi",tanglish,police,high,Ward 18,text,police_weapons,Lakshmi,
+T0419,"Hello, Drain is overflowing with sewage near Mill Street. Ward 21.",en,sanitation,mid,Ward 21,text,san_sewage,,ward-mentioned
+T0420,"Hello, Live wire hanging near the school gate on Bus Stand Road. This is an emergency. - Divya",en,electricity,high,Ward 7,text,elec_live_wire,Divya,
+T0421,"कल रात Station Road में चोरी हुई, ताला तोड़ा गया है। Ward 18. - Suresh",hi,police,mid,Ward 18,text,police_theft,Suresh,ward-mentioned
+T0422,Please add a pedestrian crossing on Mill Street.,en,roads,low,Ward 21,text,roads_zebra,,
+T0423,"Request: Dead animal lying on Station Road, there is a bad smell. Please resolve this soon.",en,sanitation,mid,Ward 18,text,san_dead_animal,,
+T0424,Request: Request for a health camp near Nehru Road. Please resolve this soon. Ward 5.,en,health,low,Ward 5,text,health_camp,,ward-mentioned
+T0425,"Bazaar Street la gang aayudhathoda motha poranga, police udane vaanga. Ward 5.",tanglish,police,high,Ward 5,text,police_weapons,,ward-mentioned
+T0426,"Temple Road வீடுகள் அருகே அறுந்த மின்சார வயர் தொங்குகிறது, ஆபத்து.",ta,electricity,high,Ward 12,text,elec_live_wire,,
+T0427,"mill street la school gate pakkathula current wire arundhu thongudhu, udane paarunga. - Karthik",tanglish,electricity,high,Ward 21,text,elec_live_wire,Karthik,lowercase|planted-duplicate
+T0428,"Resepcted Sir/Madam, Please organise a free medical camp on Bazaar Street. Please resolve this soon.",en,health,low,Ward 5,text,health_camp,,typo
+T0429,Temple Road அருகே பள்ளி குழந்தைகள் சாலை கடக்க கடவுப்பாதை அமைக்கவும். - Suresh,ta,roads,low,Ward 12,text,roads_zebra,Suresh,
+T0430,"Complaint: We called for an ambulance to Green Park Avenue an hour ago, a sick person is waiting. Please act urgently. Ward 18.",en,health,high,Ward 18,text,health_ambulance,,ward-mentioned
+T0431,Complaint: A dead dog has been on Bus Stand Road since morning and nobody remvoed it. Please take action. - Meena,en,sanitation,mid,Ward 7,text,san_dead_animal,Meena,typo
+T0432,"Lake View Road la raathri romba satham, thookam varala.",tanglish,police,low,Ward 15,text,police_noise,,
+T0433,"Respected Sir/Madam, Please place dustbins on Park Street, people throw waste on the road. Ward 15.",en,sanitation,low,Ward 15,text,san_dustbin,,ward-mentioned
+T0434,"Temple Street पर मरा हुआ जानवर पड़ा है, बहुत बदबू आ रही है। Ward 7. - Karthik",hi,sanitation,mid,Ward 7,text,san_dead_animal,Karthik,ward-mentioned
+T0435,Request: Garbage has not been collected on Mill Street for 5 days. Children and elderly people are suffering.,en,sanitation,high,Ward 21,text,san_garbage,,
+T0436,"Bazaar Street குழாய் நீர் கலங்கலாக உள்ளது, குடிக்க முடியவில்லை. - Divya",ta,water,mid,Ward 5,text,water_dirty,Divya,
+T0437,"Complaint: Many people near Canal Road have fever, there is stagnant water breeding mosquitoes. Please act urgently. - Lakshmi",en,health,high,Ward 15,text,health_mosquito,Lakshmi,
+T0438,"Green Park Avenue la kuppai thotti illa, konjam vaikka mudiyuma.",tanglish,sanitation,low,Ward 18,text,san_dustbin,,
+T0439,Request: Power cut every night on Park Street for 6 days. Please resolve this soon. - Arun,en,electricity,high,Ward 15,text,elec_power_cut,Arun,
+T0440,Mill Street பகுதியில் மருத்துவ முகாம் நடத்த வேண்டுகிறேன்.,ta,health,low,Ward 21,text,health_camp,,
+T0441,"Green Park Avenue அருகே அவசர ஊர்தி மிகவும் தாமதமாக வந்தது, உயிருக்கு ஆபத்து. Ward 18.",ta,health,high,Ward 18,text,health_ambulance,,ward-mentioned
+T0442,"बारिश के बाद Market Road की सड़क टूट गई है, कृपया मरम्मत करें।",hi,roads,mid,Ward 7,text,roads_broken,,
+T0443,"Bus Stand Road la sethavai kedakku, naatram romba.",tanglish,sanitation,mid,Ward 7,text,san_dead_animal,,
+T0444,Park Street la kuppai vandi 1 naal aache vara maatengudhu. Kuzhandhaigalum periyavangalum romba kashtapaduranga. Ward 15.,tanglish,sanitation,high,Ward 15,text,san_garbage,,ward-mentioned
+T0445,nehru road la vilakku kedu aagi niraya naal aachu. - Karthik,tanglish,electricity,mid,Ward 5,text,elec_street_light,Karthik,lowercase
+T0446,Request for more dustbins near the market on Temple Road. Pelase resolve this soon. - Karthik,en,sanitation,low,Ward 12,text,san_dustbin,Karthik,typo
+T0447,"Hello, Very loud speakers every night on Market Road, please stop the noise. Please take action. Ward 7.",en,police,low,Ward 7,text,police_noise,,ward-mentioned
+T0448,"Complaint: The electricity pole on Temple Street blocks the entrance, please move it. Kindly look into this.",en,electricity,low,Ward 7,text,elec_pole_shift,,
+T0449,Library Road pakkathula zebra crossing podunga please. - Divya,tanglish,roads,low,Ward 18,text,roads_zebra,Divya,
+T0450,"Respected Sir/Madam, Someone broke into a shop on Lake View Road last night and stole goods. Ward 15.",en,police,mid,Ward 15,text,police_theft,,ward-mentioned
+T0451,"Respected Sir/Madam, Very loud speakers every night on River Road, please stop the noise. Please take action. Ward 21. - Divya",en,police,low,Ward 21,text,police_noise,Divya,ward-mentioned
+T0452,"Canal Road के पास कुछ लोग हथियारों के साथ झगड़ रहे हैं, तुरंत पुलिस भेजें।",hi,police,high,Ward 15,text,police_weapons,,
+T0453,"mazhaikku apram Library Road road udanjiduchu, please repair pannunga. Ward 18.",tanglish,roads,mid,Ward 18,text,roads_broken,,ward-mentioned
+T0454,Park Street சாலையில் உள்ள பள்ளத்தால் விபத்துகள் நடக்கின்றன. Ward 15.,ta,roads,mid,Ward 15,text,roads_pothole,,ward-mentioned
+T0455,Request: There is a deep pothole in the middle of Temple Street. - Priya,en,roads,mid,Ward 7,text,roads_pothole,Priya,
+T0456,"कल रात River Road में चोरी हुई, ताला तोड़ा गया है।",hi,police,mid,Ward 21,text,police_theft,,
+T0457,"Library Road के पास कुछ लोग हथियारों के साथ झगड़ रहे हैं, तुरंत पुलिस भेजें।",hi,police,high,Ward 18,text,police_weapons,,
+T0458,"Waste is piling up near River Road, no collection for 4 days. Children and elderly people are suffering. This is an emergency.",en,sanitation,high,Ward 21,text,san_garbage,,
+T0459,"Nehru Road के पास कुछ लोग हथियारों के साथ झगड़ रहे हैं, तुरंत पुलिस भेजें। Ward 5.",hi,police,high,Ward 5,text,police_weapons,,ward-mentioned
+T0460,Park Street में 6 दिनों से पानी नहीं आ रहा है।,hi,water,high,Ward 15,text,water_no_supply,,
+T0461,"Complaint: Loud music late at night near Lake View Road, we cannot sleep. Please resolve this soon. Ward 15.",en,police,low,Ward 15,text,police_noise,,ward-mentioned
+T0462,Request: Someone broke into a shop on River Road last night and stole goods. Please take action. Ward 21.,en,police,mid,Ward 21,text,police_theft,,ward-mentioned
+T0463,There is a deep pothole in the middle of Gandhi Street. Please take action. Ward 5.,en,roads,mid,Ward 5,text,roads_pothole,,ward-mentioned
+T0464,"Respected Sir/Madam, The street lamp near Lake View Road has been off for 5 days. Please resolve this soon.",en,electricity,mid,Ward 15,text,elec_street_light,,
+T0465,"Respected Sir/Madam, Mosquitoes and stagnant water near River Road, fever cases are rising. This is an emergency. Ward 21.",en,health,high,Ward 21,text,health_mosquito,,ward-mentioned
+T0466,"Anna Main Road pakkathula kosu, thengina thanni, fever caess athigamaaguthu. please paarunga. Ward 12. - Mohan",tanglish,health,high,Ward 12,text,health_mosquito,Mohan,typo|ward-mentioned
+T0467,"Respected Sir/Madam, Many people near Mill Street have fever, there is stagnant water breeding mosquitoes.",en,health,high,Ward 21,text,health_mosquito,,
+T0468,"Garden Lane la 4 naala thanni varala, konjam paarunga. Ward 21.",tanglish,water,high,Ward 21,text,water_no_supply,,ward-mentioned
+T0469,"respected sir/madam, request to paint a zebra crossing near green park avenue. Ward 18. - Ravi",en,roads,low,Ward 18,text,roads_zebra,Ravi,lowercase|ward-mentioned
+T0470,request: drain is overflowing with sewage near garden lane. please resolve this soon. Ward 21.,en,sanitation,mid,Ward 21,text,san_sewage,,lowercase|ward-mentioned
+T0471,"Temple Road la kuppai thotti illa, konjam vaikka mudiyuma. please paarunga. - Mohan",tanglish,sanitation,low,Ward 12,text,san_dustbin,Mohan,
+T0472,"Respected Sir/Madam, Very loud speakers every night on Mill Street, please stop the noise.",en,police,low,Ward 21,text,police_noise,,
+T0473,"Complaint: The electricity pole on Anna Main Road blocks the entrance, please move it.",en,electricity,low,Ward 12,text,elec_pole_shift,,
+T0474,"Canal Road pakkathula konjam perr aayudhathoda sandai poduranga, udane police venum. please paarunga. Ward 15.",tanglish,police,high,Ward 15,text,police_weapons,,ward-mentioned
+T0475,A main water pipeline is broken on Bus Stand Road and the steret is flooded. This is an emergency. Ward 7. - Anitha,en,water,high,Ward 7,text,water_pipe_burst,Anitha,typo|ward-mentioned
+T0476,"Temple Road அருகே கும்பல் ஆயுதங்களுடன் மோதிக்கொள்கிறது, போலீஸ் உடனே வேண்டும்.",ta,police,high,Ward 12,text,police_weapons,,
+T0477,Lake View Road பகுதியில் இரவில் அதிக சத்தம் வருவதால் தூங்க முடியவில்லை.,ta,police,low,Ward 15,text,police_noise,,
+T0478,"कल रात Temple Street में चोरी हुई, ताला तोड़ा गया है।",hi,police,mid,Ward 7,text,police_theft,,
+T0479,"Canal Road அருகே கும்பல் ஆயுதங்களுடன் மோதிக்கொள்கிறது, போலீஸ் உடனே வேண்டும். Ward 15.",ta,police,high,Ward 15,text,police_weapons,,ward-mentioned
+T0480,No water supply on Green Park Avenue for 2 days. Please resolve this soon. Ward 18. - Anitha,en,water,mid,Ward 18,text,water_no_supply,Anitha,ward-mentioned
+T0481,"Request: Loud music late at night near Garden Lane, we cannot sleep. Please take action. - Anitha",en,police,low,Ward 21,text,police_noise,Anitha,
+T0482,Temple Street में 2 दिनों से कचरा नहीं उठाया गया है। बच्चे और बुजुर्ग परेशान हैं। Ward 7.,hi,sanitation,high,Ward 7,text,san_garbage,,ward-mentioned
+T0483,"Lake View Road அருகே சாக்கடை மூடி இல்லாமல் திறந்து கிடக்கிறது, யாராவது விழுந்துவிடுவார்கள்.",ta,roads,high,Ward 15,text,roads_open_manhole,,
+T0484,"Lake View Road la mela tank ku thanni yeralai, pressure illa. please paarunga. - Suresh",tanglish,water,low,Ward 15,text,water_low_pressure,Suresh,
+T0485,Nehru Road में स्वास्थ्य शिविर लगाने का अनुरोध है। Ward 5.,hi,health,low,Ward 5,text,health_camp,,ward-mentioned
+T0486,"Low water pressure on Garden Lane, the tank takes hours to fill. Please take action. - Suresh",en,water,low,Ward 21,text,water_low_pressure,Suresh,

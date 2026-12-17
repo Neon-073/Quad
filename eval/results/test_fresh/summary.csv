@@ -1,0 +1,10 @@
+system,n,dept_accuracy,dept_macro_f1,urgency_accuracy,urgency_macro_f1,high_precision,high_recall
+keyword_rules_v0,40,0.575,0.601,0.75,0.678,1.0,0.706
+tfidf_lr_only,40,0.9,0.905,0.725,0.734,0.684,0.765
+embeddings_lr_only,40,0.7,0.715,0.675,0.68,0.733,0.647
+tfidf_plus_rules,40,0.9,0.905,0.775,0.772,0.714,0.882
+emb_plus_rules,40,0.7,0.715,0.775,0.766,0.789,0.882
+avg_plus_rules,40,0.825,0.832,0.825,0.828,0.75,0.882
+avg_model_only,40,0.825,0.832,0.775,0.775,0.722,0.765
+hybrid_model_only,40,0.9,0.905,0.75,0.769,0.684,0.765
+FINAL_hybrid_plus_rules,40,0.9,0.905,0.825,0.828,0.75,0.882

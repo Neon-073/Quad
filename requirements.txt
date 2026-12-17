@@ -1,0 +1,8 @@
+# Tested with Python 3.12. Install with: python -m pip install -r requirements.txt
+pandas>=2.2
+numpy>=1.26
+scipy>=1.11
+scikit-learn>=1.5
+joblib>=1.4
+sentence-transformers>=3.0   # also installs PyTorch; first run downloads a 470 MB model
+streamlit>=1.40

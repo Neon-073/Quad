@@ -1,0 +1,46 @@
+id,language,source,text,true_dept,pred_dept,dept_conf,true_urgency,pred_urgency,urgency_reason,review_reasons
+H007,ta,text,Gandhi Street அருகே உள்ள ஆரம்ப சுகாதார நிலையத்தில் 2 நாட்களாக மருத்துவர் இல்லை.,health,health,0.9,mid,high,No danger or duration rule matched; model estimate (0.91),
+H008,tanglish,text,"Temple Street clinic la 2 naala doctor illa, patient ellam thirumbi poranga.",health,health,0.79,mid,high,No danger or duration rule matched; model estimate (0.52),
+H012,tanglish,text,"Garden Lane school pakkathula drainage thanni road la vazhiyuthu, kuzhandhaigalukku fever varum.",sanitation,health,0.22,high,high,Mentions a danger or emergency ('fever'),low department confidence (0.22)
+H015,en,image,[Photo attached] Sewage is overflowing onto School Street right outside the primary school.,sanitation,sanitation,0.98,high,mid,No danger or duration rule matched; model estimate (0.86),
+H016,tanglish,text,"Garden Lane pakkathula nethu evening chain snatching nadandhuchu, police action venum.",police,police,1.0,mid,low,Looks like a request or suggestion,rules say low but model says high
+H018,hi,image,[फोटो संलग्न] Temple Street में दो दिनों से बार-बार बिजली जा रही है।,electricity,electricity,0.99,mid,high,No danger or duration rule matched; model estimate (0.60),
+H021,hi,voice,Garden Lane पर दो नए बड़े कूड़ेदान रखवाने की कृपा करें।,sanitation,sanitation,0.8,low,mid,No danger or duration rule matched; model estimate (0.63),
+H024,hi,text,School Street पर कल शाम मोबाइल छीनने की घटना हुई है।,police,police,0.76,mid,high,No danger or duration rule matched; model estimate (0.52),
+H026,tanglish,voice,"Hello sir, Library Road la current voltage romba kammiya irukku, fan kooda odala.",electricity,electricity,0.46,mid,low,No danger or duration rule matched; model estimate (0.53),low department confidence (0.46)
+H033,tanglish,text,"Garden Lane la kosu marundhu adichu romba naal aachu, konjam fogging pannunga.",health,electricity,0.19,mid,mid,No danger or duration rule matched; model estimate (0.41),low department confidence (0.19)
+H052,hi,text,"Gandhi Street पर मेनहोल का ढक्कन गायब है, रात में कोई भी गिर सकता है।",roads,electricity,0.58,high,high,Mentions a danger or emergency ('गिर सकता'),rules say high but model says mid
+H054,ta,text,School Street தெருவில் கடந்த 2 நாட்களாக தண்ணீர் சரியாக வரவில்லை.,water,water,0.35,mid,high,No danger or duration rule matched; model estimate (0.53),low department confidence (0.35)
+H067,ta,text,"Library Road பள்ளிக்கூடம் அருகே கழிவுநீர் வழிந்தோடுகிறது, குழந்தைகளுக்கு நோய் பரவும் அபாயம்.",sanitation,roads,0.32,high,mid,Service problem with children or elderly are affected,low department confidence (0.32); rules say mid but model says high
+H069,en,voice,"Hello sir, power outage on Gandhi Street for the last 2 days during afternoon hours.",electricity,electricity,0.97,mid,high,No danger or duration rule matched; model estimate (0.61),
+H075,tanglish,text,"School Street la main water pipe odanji road full ah thanni oduthu, udane stop pannunga.",water,water,0.62,high,mid,No danger or duration rule matched; model estimate (0.53),
+H076,ta,text,"Lake View Road பகுதியில் சாலை உள்வாங்கி பெரிய குழி ஏற்பட்டுள்ளது, உடனே சரிசெய்யவும்.",roads,electricity,0.33,high,mid,No danger or duration rule matched; model estimate (0.57),low department confidence (0.33)
+H085,en,text,Frequent voltage fluctuations on Temple Street are damaging home appliances.,electricity,electricity,0.96,mid,high,No danger or duration rule matched; model estimate (0.46),
+H090,ta,text,"Gandhi Street மூலை அருகே இறந்த நாய் கிடக்கிறது, உடனே அப்புறப்படுத்தவும்.",sanitation,roads,0.26,mid,high,No danger or duration rule matched; model estimate (0.75),low department confidence (0.26)
+H092,en,image,[Photo attached] Mosquito fogging has not been done on School Street this month.,health,electricity,0.62,mid,mid,No danger or duration rule matched; model estimate (0.44),
+H093,ta,text,Library Road பகுதியில் கொசு மருந்து அடிக்க வேண்டுகிறோம்.,health,health,0.46,mid,high,No danger or duration rule matched; model estimate (0.44),low department confidence (0.46)
+H098,hi,text,Library Road में इस महीने मच्छर मारने का धुआं नहीं छिड़का गया है।,health,electricity,0.58,mid,mid,No danger or duration rule matched; model estimate (0.55),
+H101,ta,text,School Street தெருவில் கடந்த 3 நாட்களாக குப்பை வண்டி வரவில்லை.,sanitation,sanitation,0.6,mid,high,No danger or duration rule matched; model estimate (0.43),
+H104,ta,text,Gandhi Street பகுதியில் மின்னழுத்த ஏற்ற இறக்கம் அதிகமாக உள்ளது.,electricity,electricity,0.64,mid,low,No danger or duration rule matched; model estimate (0.52),
+H112,ta,text,மழைக்குப் பிறகு Garden Lane சாலை மிகவும் சேதமடைந்துள்ளது.,roads,roads,0.67,mid,high,No danger or duration rule matched; model estimate (0.50),
+H117,ta,text,Library Road அருகே உள்ள ஆரம்ப சுகாதார நிலையத்தில் 2 நாட்களாக மருத்துவர் இல்லை.,health,health,0.86,mid,high,No danger or duration rule matched; model estimate (0.82),
+H118,tanglish,text,"Garden Lane clinic la 2 naala doctor illa, patient ellam thirumbi poranga.",health,health,0.85,mid,high,No danger or duration rule matched; model estimate (0.62),
+H120,en,image,[Photo attached] Please trim tree branches touching the overhead power line on Temple Street.,electricity,electricity,0.94,low,high,No danger or duration rule matched; model estimate (0.52),
+H125,en,image,[Photo attached] Sewage is overflowing onto Gandhi Street right outside the primary school.,sanitation,sanitation,0.98,high,mid,No danger or duration rule matched; model estimate (0.85),
+H127,tanglish,text,"Lake View Road pakkathula nethu evening chain snatching nadandhuchu, police action venum.",police,police,1.0,mid,low,Looks like a request or suggestion,
+H129,hi,image,[फोटो संलग्न] Garden Lane में दो दिनों से बार-बार बिजली जा रही है।,electricity,electricity,0.98,mid,high,No danger or duration rule matched; model estimate (0.70),
+H132,hi,voice,Lake View Road पर दो नए बड़े कूड़ेदान रखवाने की कृपा करें।,sanitation,sanitation,0.68,low,mid,No danger or duration rule matched; model estimate (0.62),
+H135,hi,text,Gandhi Street पर कल शाम मोबाइल छीनने की घटना हुई है।,police,police,0.68,mid,high,No danger or duration rule matched; model estimate (0.56),
+H137,tanglish,voice,"Hello sir, School Street la current voltage romba kammiya irukku, fan kooda odala.",electricity,electricity,0.71,mid,low,No danger or duration rule matched; model estimate (0.51),
+H139,tanglish,text,"Library Road corner la irukkura EB post ah konjam side la maathi vaingga, vandi thiruppa kashtama irukku.",electricity,electricity,0.21,low,mid,No danger or duration rule matched; model estimate (0.40),low department confidence (0.21)
+H144,tanglish,text,"lake view road la kosu marundhu adichu romba naal aachu, konjam fogging pannunga.",health,electricity,0.25,mid,mid,No danger or duration rule matched; model estimate (0.44),low department confidence (0.25)
+H156,ta,text,"School Street சாலையில் நிறைய குழிகள் உள்ளன, வாகனங்கள் செல்ல முடியவில்லை.",roads,electricity,0.31,mid,low,No danger or duration rule matched; model estimate (0.42),low department confidence (0.31)
+H162,hi,text,"Library Road पर मेनहोल का ढक्कन गायब है, रात में कोई भी गिर सकता है।",roads,electricity,0.28,high,high,Mentions a danger or emergency ('गिर सकता'),low department confidence (0.28); rules say high but model says mid
+H164,ta,text,Gandhi Street தெருவில் கடந்த 2 நாட்களாக தண்ணீர் சரியாக வரவில்லை.,water,water,0.44,mid,high,No danger or duration rule matched; model estimate (0.59),low department confidence (0.44)
+H166,tanglish,image,"[Photo anuppirukken] School Street la 5 naala thanni varala, veetla kuzhandhainga irukkanga romba kashtama irukku.",water,electricity,0.33,high,high,Essential issue with 5 days without service,low department confidence (0.33)
+H177,ta,text,"School Street பள்ளிக்கூடம் அருகே கழிவுநீர் வழிந்தோடுகிறது, குழந்தைகளுக்கு நோய் பரவும் அபாயம்.",sanitation,roads,0.23,high,mid,Service problem with children or elderly are affected,low department confidence (0.23); rules say mid but model says high
+H179,en,voice,"Hello sir, power outage on Library Road for the last 2 days during afternoon hours.",electricity,electricity,0.9,mid,high,No danger or duration rule matched; model estimate (0.48),
+H185,tanglish,text,"Gandhi Street la main water pipe odanji road full ah thanni oduthu, udane stop pannunga.",water,water,0.67,high,mid,No danger or duration rule matched; model estimate (0.49),
+H186,ta,text,"Temple Street பகுதியில் சாலை உள்வாங்கி பெரிய குழி ஏற்பட்டுள்ளது, உடனே சரிசெய்யவும்.",roads,roads,0.3,high,mid,No danger or duration rule matched; model estimate (0.39),low department confidence (0.30)
+H191,hi,voice,Temple Street में पिछले दो दिन से पानी की सप्लाई अनियमित है।,water,water,0.93,mid,high,No danger or duration rule matched; model estimate (0.51),
+H194,en,text,Frequent voltage fluctuations on Garden Lane are damaging home appliances.,electricity,electricity,0.96,mid,high,No danger or duration rule matched; model estimate (0.52),
