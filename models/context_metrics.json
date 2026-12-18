@@ -1,0 +1,192 @@
+{
+  "splits": {
+    "train": 639,
+    "val": 107,
+    "test": 107
+  },
+  "intent_accuracy": 0.9813,
+  "intent_macro_f1": 0.9613,
+  "intent_confusion_matrix": [
+    [
+      6,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      5,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      7,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      87
+    ]
+  ],
+  "intent_labels": [
+    "ambiguous",
+    "incomplete",
+    "unrelated",
+    "valid_petition"
+  ],
+  "department_accuracy": 0.8966,
+  "department_macro_f1": 0.8832,
+  "department_confusion_matrix": [
+    [
+      20,
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      9,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      19,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      7,
+      0,
+      1
+    ],
+    [
+      1,
+      1,
+      0,
+      0,
+      14,
+      2
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      9
+    ]
+  ],
+  "department_labels": [
+    "electricity",
+    "health",
+    "police",
+    "roads",
+    "sanitation",
+    "water"
+  ],
+  "false_positive_dept_rate": 0.1,
+  "intent_report": {
+    "ambiguous": {
+      "precision": 1.0,
+      "recall": 0.8571428571428571,
+      "f1-score": 0.9230769230769231,
+      "support": 7.0
+    },
+    "incomplete": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 5.0
+    },
+    "unrelated": {
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1-score": 0.9333333333333333,
+      "support": 8.0
+    },
+    "valid_petition": {
+      "precision": 0.9775280898876404,
+      "recall": 1.0,
+      "f1-score": 0.9886363636363636,
+      "support": 87.0
+    },
+    "accuracy": 0.9813084112149533,
+    "macro avg": {
+      "precision": 0.9943820224719101,
+      "recall": 0.9330357142857143,
+      "f1-score": 0.9612616550116551,
+      "support": 107.0
+    },
+    "weighted avg": {
+      "precision": 0.981728446917988,
+      "recall": 0.9813084112149533,
+      "f1-score": 0.9807436333137268,
+      "support": 107.0
+    }
+  },
+  "department_report": {
+    "electricity": {
+      "precision": 0.9090909090909091,
+      "recall": 0.9090909090909091,
+      "f1-score": 0.9090909090909091,
+      "support": 22.0
+    },
+    "health": {
+      "precision": 0.8181818181818182,
+      "recall": 1.0,
+      "f1-score": 0.9,
+      "support": 9.0
+    },
+    "police": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 19.0
+    },
+    "roads": {
+      "precision": 0.875,
+      "recall": 0.7777777777777778,
+      "f1-score": 0.8235294117647058,
+      "support": 9.0
+    },
+    "sanitation": {
+      "precision": 0.9333333333333333,
+      "recall": 0.7777777777777778,
+      "f1-score": 0.8484848484848485,
+      "support": 18.0
+    },
+    "water": {
+      "precision": 0.75,
+      "recall": 0.9,
+      "f1-score": 0.8181818181818182,
+      "support": 10.0
+    },
+    "accuracy": 0.896551724137931,
+    "macro avg": {
+      "precision": 0.8809343434343435,
+      "recall": 0.8941077441077442,
+      "f1-score": 0.8832144979203803,
+      "support": 87.0
+    },
+    "weighted avg": {
+      "precision": 0.9027429467084639,
+      "recall": 0.896551724137931,
+      "f1-score": 0.8961644846026185,
+      "support": 87.0
+    }
+  }
+}
