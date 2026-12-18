@@ -1,11 +1,19 @@
 .venv/
+venv/
 __pycache__/
 *.pyc
 .env
 *.db
 models/
+PetitionModels/
 *.pt
 *.bin
+*.safetensors
+*.onnx
+*.joblib
+*.pkl
+*.ckpt*
+*.model
 .ipynb_checkpoints/
 .DS_Store
 

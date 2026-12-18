@@ -27,7 +27,7 @@ REVIEW_CONFIDENCE = 0.50  # below this top-class probability the petition goes t
 
 DEPT_KEYWORDS = {
     "water": ["water", "pipe", "tap", "thanni", "kudineer", "தண்ணீர்", "குடிநீர்", "पानी", "पाइपलाइन"],
-    "roads": ["pothole", "road", "manhole", "zebra", "crossing", "pallam", "சாலை", "பள்ளம்", "सड़क", "गड्ढा", "मैनहोल"],
+    "roads": ["pothole", "road", "manhole", "zebra crossing", "pedestrian crossing", "pallam", "சாலை", "பள்ளம்", "सड़क", "गड्ढा", "मैनहोल"],
     "electricity": ["electric", "wire", "power", "street light", "streetlight", "lamp", "pole", "current",
                     "மின்", "தெருவிளக்கு", "बिजली", "तार", "स्ट्रीट लाइट"],
     "sanitation": ["garbage", "waste", "drain", "sewage", "dustbin", "dead animal", "kuppai", "kazhivu",

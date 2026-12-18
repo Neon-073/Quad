@@ -1,4 +1,4 @@
-"""SQLite storage for petitions. One file (data/arziflow.db, git-ignored), no server needed.
+"""PostgreSQL storage for petitions. Configured via DATABASE_URL (default: local PostgreSQL).
 
     from src import db
     db.init()
@@ -10,73 +10,126 @@ Tables: petitions (one row per petition, with the model's answer AND the clerk's
 corrections (a log of every time a clerk overruled the model, which is exactly the data we would retrain on).
 """
 import json
-import sqlite3
+import os
 from datetime import datetime
 from pathlib import Path
 
 import numpy as np
+import psycopg
+from psycopg import sql
+from psycopg.conninfo import conninfo_to_dict, make_conninfo
+from psycopg.rows import dict_row
+
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
 
 ROOT = Path(__file__).resolve().parent.parent
-DB_PATH = ROOT / "data" / "arziflow.db"
+DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://postgres:postgres@localhost:5432/arziflow")
 # Stricter than the 0.40 chosen on the pair test: with a whole database there are many more look-alikes to confuse
 # the finder, so the dashboard only shows strong matches. (A judgement call, not tuned on the test set.)
 DB_MIN_SCORE = 0.55
 STATUSES = ["New", "In progress", "Resolved"]
 URGENCY_ORDER = {"high": 0, "mid": 1, "low": 2}
 
-SCHEMA = """
-CREATE TABLE IF NOT EXISTS petitions (
-    id TEXT PRIMARY KEY,
-    created_at TEXT NOT NULL,
-    text TEXT NOT NULL,
-    language TEXT, petitioner TEXT, ward TEXT, issue TEXT, source TEXT,
-    department TEXT, dept_confidence REAL, urgency TEXT, urgency_reason TEXT,
-    needs_review INTEGER, review_reasons TEXT, similar TEXT, duplicate_of TEXT,
-    clerk_id TEXT, model_version TEXT,
-    owner TEXT,
-    status TEXT NOT NULL DEFAULT 'New',
-    final_department TEXT, final_urgency TEXT, confirmed_by TEXT, note TEXT,
-    embedding BLOB
-);
-CREATE TABLE IF NOT EXISTS users (
-    username TEXT PRIMARY KEY, display_name TEXT, role TEXT NOT NULL,
-    clerk_id TEXT, salt TEXT NOT NULL, password_hash TEXT NOT NULL,
-    failed INTEGER NOT NULL DEFAULT 0, locked_until REAL NOT NULL DEFAULT 0
-);
-CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
-CREATE TABLE IF NOT EXISTS corrections (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    petition_id TEXT NOT NULL, at TEXT NOT NULL, by TEXT,
-    field TEXT, model_value TEXT, clerk_value TEXT
-);
-"""
+_initialized = False
+
+SCHEMA_STATEMENTS = [
+    """
+    CREATE TABLE IF NOT EXISTS petitions (
+        id TEXT PRIMARY KEY,
+        created_at TEXT NOT NULL,
+        text TEXT NOT NULL,
+        language TEXT, petitioner TEXT, ward TEXT, issue TEXT, source TEXT,
+        department TEXT, dept_confidence DOUBLE PRECISION, urgency TEXT, urgency_reason TEXT,
+        needs_review INTEGER, review_reasons TEXT, "similar" TEXT, duplicate_of TEXT,
+        clerk_id TEXT, model_version TEXT,
+        owner TEXT,
+        status TEXT NOT NULL DEFAULT 'New',
+        final_department TEXT, final_urgency TEXT, confirmed_by TEXT, note TEXT,
+        embedding BYTEA
+    )
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS users (
+        username TEXT PRIMARY KEY, display_name TEXT, role TEXT NOT NULL,
+        clerk_id TEXT, salt TEXT NOT NULL, password_hash TEXT NOT NULL,
+        failed INTEGER NOT NULL DEFAULT 0, locked_until DOUBLE PRECISION NOT NULL DEFAULT 0
+    )
+    """,
+    "CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)",
+    """
+    CREATE TABLE IF NOT EXISTS corrections (
+        id SERIAL PRIMARY KEY,
+        petition_id TEXT NOT NULL, at TEXT NOT NULL, by TEXT,
+        field TEXT, model_value TEXT, clerk_value TEXT
+    )
+    """,
+    "ALTER TABLE petitions ADD COLUMN IF NOT EXISTS owner TEXT",
+    "ALTER TABLE petitions ADD COLUMN IF NOT EXISTS embedding BYTEA",
+    "ALTER TABLE petitions ADD COLUMN IF NOT EXISTS original_text TEXT",
+    "ALTER TABLE petitions ADD COLUMN IF NOT EXISTS processed_text TEXT",
+    "ALTER TABLE petitions ADD COLUMN IF NOT EXISTS predicted_category TEXT",
+    "ALTER TABLE petitions ADD COLUMN IF NOT EXISTS classification_status TEXT DEFAULT 'valid'",
+    "ALTER TABLE petitions ADD COLUMN IF NOT EXISTS clarification_question TEXT",
+    "ALTER TABLE petitions ADD COLUMN IF NOT EXISTS clarification_response TEXT",
+    "ALTER TABLE petitions ADD COLUMN IF NOT EXISTS manual_correction INTEGER DEFAULT 0",
+    "CREATE INDEX IF NOT EXISTS idx_petitions_ward_dept ON petitions(ward, department)",
+    "CREATE INDEX IF NOT EXISTS idx_petitions_clerk ON petitions(clerk_id)",
+    "CREATE INDEX IF NOT EXISTS idx_petitions_status ON petitions(classification_status)",
+]
+
+
+def _ensure_database():
+    """Create the target PostgreSQL database if it does not exist yet."""
+    params = conninfo_to_dict(DATABASE_URL)
+    dbname = params.get("dbname")
+    if not dbname or dbname in ("postgres", "template1"):
+        return
+    admin_conninfo = make_conninfo(**{**params, "dbname": "postgres"})
+    with psycopg.connect(admin_conninfo, autocommit=True) as con:
+        exists = con.execute("SELECT 1 FROM pg_database WHERE datname = %s", (dbname,)).fetchone()
+        if not exists:
+            con.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(dbname)))
 
 
 def connect():
-    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
-    con = sqlite3.connect(DB_PATH)
-    con.row_factory = sqlite3.Row
-    return con
+    return psycopg.connect(DATABASE_URL, row_factory=dict_row)
 
 
 def init():
-    with connect() as con:
-        con.executescript(SCHEMA)
-        cols = {r["name"] for r in con.execute("PRAGMA table_info(petitions)")}
-        if "owner" not in cols:  # database made before logins existed
-            con.execute("ALTER TABLE petitions ADD COLUMN owner TEXT")
+    global _initialized
+    if _initialized:
+        return
+    try:
+        with connect() as con:
+            for stmt in SCHEMA_STATEMENTS:
+                con.execute(stmt)
+    except psycopg.OperationalError as exc:
+        if "does not exist" not in str(exc):
+            raise
+        _ensure_database()
+        with connect() as con:
+            for stmt in SCHEMA_STATEMENTS:
+                con.execute(stmt)
+    _initialized = True
 
 
 def _next_id(con, year):
-    n = con.execute("SELECT COUNT(*) FROM petitions").fetchone()[0] + 1
+    n = con.execute("SELECT COUNT(*) AS cnt FROM petitions").fetchone()["cnt"] + 1
     return f"ARZ-{year}-{n:04d}"
 
 
 def _db_duplicates(con, emb, ward, department, k=3, exclude_id=None):
     """Earlier petitions in the DB, same ward and department, whose meaning is close enough."""
     from .duplicates import threshold
-    rows = con.execute("SELECT id, text, embedding FROM petitions WHERE ward = ? AND department = ? "
-                       "AND embedding IS NOT NULL", (ward, department)).fetchall()
+    rows = con.execute(
+        "SELECT id, text, embedding FROM petitions WHERE ward = %s AND department = %s "
+        "AND embedding IS NOT NULL",
+        (ward, department),
+    ).fetchall()
     out = []
     for r in rows:
         if r["id"] == exclude_id:
@@ -85,6 +138,62 @@ def _db_duplicates(con, emb, ward, department, k=3, exclude_id=None):
         if score >= max(threshold(), DB_MIN_SCORE):
             out.append({"id": r["id"], "score": round(score, 2), "text": r["text"]})
     return sorted(out, key=lambda x: -x["score"])[:k]
+
+
+def save_classified_petition(
+    classification: dict,
+    source: str = "text",
+    petitioner: str = None,
+    owner: str = None,
+    final_department: str = None,
+    clarification_response: str = None,
+) -> str:
+    """Persist a context-classified petition (and any user correction) in a single PostgreSQL transaction."""
+    from .embed import embed
+    init()
+    c = classification
+    pred_dept = c["predicted_department"]
+    confirmed_dept = final_department or pred_dept
+    manual_corr = int(bool(final_department and pred_dept and final_department != pred_dept))
+    text_for_emb = c.get("processed_text") or c.get("original_text") or ""
+    emb = embed([text_for_emb])[0] if text_for_emb else None
+    when = datetime.now().isoformat(timespec="seconds")
+    needs_rev = int(bool(c.get("needs_confirmation") or not c.get("ward")))
+    review_reasons = []
+    if c.get("needs_confirmation"):
+        review_reasons.append(f"confidence {c.get('confidence', 0):.0%} / semantic check")
+    if not c.get("ward"):
+        review_reasons.append("unknown ward")
+
+    with connect() as con:
+        similar = _db_duplicates(con, emb, c["ward"], confirmed_dept) if (emb is not None and c.get("ward") and confirmed_dept) else []
+        pid = _next_id(con, when[:4])
+        con.execute(
+            "INSERT INTO petitions (id, created_at, text, language, petitioner, ward, issue, source, department, "
+            "dept_confidence, urgency, urgency_reason, needs_review, review_reasons, \"similar\", duplicate_of, clerk_id, "
+            "model_version, embedding, owner, original_text, processed_text, predicted_category, classification_status, "
+            "clarification_question, clarification_response, final_department, manual_correction) "
+            "VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)",
+            (
+                pid, when, text_for_emb, c["language"], petitioner or "", c.get("ward") or "",
+                c.get("issue") or text_for_emb[:120], source, confirmed_dept, c.get("confidence", 0.0),
+                c.get("urgency", "mid"), c.get("urgency_reason", ""), needs_rev, json.dumps(review_reasons),
+                json.dumps(similar), similar[0]["id"] if similar else None, c.get("clerk_id"),
+                c.get("model_version", "v4-indicbert+e5-context"),
+                emb.astype("float32").tobytes() if emb is not None else None,
+                owner, c.get("original_text", text_for_emb), text_for_emb,
+                c.get("predicted_category"), c.get("classification_status", "valid"),
+                c.get("clarification_question"), clarification_response,
+                confirmed_dept, manual_corr,
+            ),
+        )
+        if manual_corr:
+            con.execute(
+                "INSERT INTO corrections (petition_id, at, by, field, model_value, clerk_value) "
+                "VALUES (%s,%s,%s,%s,%s,%s)",
+                (pid, when, owner or petitioner or "citizen", "department", pred_dept, confirmed_dept),
+            )
+    return pid
 
 
 def submit(text, ward=None, source="text", petitioner=None, created_at=None, owner=None):
@@ -100,12 +209,17 @@ def submit(text, ward=None, source="text", petitioner=None, created_at=None, own
         pid = _next_id(con, when[:4])
         con.execute(
             "INSERT INTO petitions (id, created_at, text, language, petitioner, ward, issue, source, department, "
-            "dept_confidence, urgency, urgency_reason, needs_review, review_reasons, similar, duplicate_of, clerk_id, "
-            "model_version, embedding, owner) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-            (pid, when, t["text"], t["language"], petitioner or t["extracted"]["petitioner"], t["extracted"]["location"],
-             t["extracted"]["issue"], source, t["department"], t["dept_confidence"], t["urgency"], t["urgency_reason"],
-             int(t["needs_review"]), json.dumps(t["review_reasons"]), json.dumps(similar),
-             similar[0]["id"] if similar else None, t["clerk_id"], t["model_version"], emb.astype("float32").tobytes(), owner))
+            "dept_confidence, urgency, urgency_reason, needs_review, review_reasons, \"similar\", duplicate_of, clerk_id, "
+            "model_version, embedding, owner) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)",
+            (
+                pid, when, t["text"], t["language"], petitioner or t["extracted"]["petitioner"],
+                t["extracted"]["location"], t["extracted"]["issue"], source, t["department"],
+                t["dept_confidence"], t["urgency"], t["urgency_reason"], int(t["needs_review"]),
+                json.dumps(t["review_reasons"]), json.dumps(similar),
+                similar[0]["id"] if similar else None, t["clerk_id"], t["model_version"],
+                emb.astype("float32").tobytes(), owner,
+            ),
+        )
     return pid
 
 
@@ -121,7 +235,7 @@ def _row(r):
 def get(pid):
     init()
     with connect() as con:
-        r = con.execute("SELECT * FROM petitions WHERE id = ?", (pid.strip().upper(),)).fetchone()
+        r = con.execute("SELECT * FROM petitions WHERE id = %s", (pid.strip().upper(),)).fetchone()
     return _row(r) if r else None
 
 
@@ -130,15 +244,15 @@ def list_petitions(clerk_id=None, status=None, department=None, urgency=None, ne
     init()
     q, args = "SELECT * FROM petitions WHERE 1=1", []
     if clerk_id:
-        q += " AND clerk_id = ?"; args.append(clerk_id)
+        q += " AND clerk_id = %s"; args.append(clerk_id)
     if owner:
-        q += " AND owner = ?"; args.append(owner)
+        q += " AND owner = %s"; args.append(owner)
     if status:
-        q += " AND status = ?"; args.append(status)
+        q += " AND status = %s"; args.append(status)
     if department:
-        q += " AND COALESCE(final_department, department) = ?"; args.append(department)
+        q += " AND COALESCE(final_department, department) = %s"; args.append(department)
     if urgency:
-        q += " AND COALESCE(final_urgency, urgency) = ?"; args.append(urgency)
+        q += " AND COALESCE(final_urgency, urgency) = %s"; args.append(urgency)
     if needs_review:
         q += " AND needs_review = 1 AND confirmed_by IS NULL"
     with connect() as con:
@@ -150,27 +264,35 @@ def list_petitions(clerk_id=None, status=None, department=None, urgency=None, ne
 def set_status(pid, status, note=None):
     assert status in STATUSES
     with connect() as con:
-        con.execute("UPDATE petitions SET status = ?, note = COALESCE(?, note) WHERE id = ?", (status, note, pid))
+        con.execute("UPDATE petitions SET status = %s, note = COALESCE(%s, note) WHERE id = %s", (status, note, pid))
 
 
 def confirm(pid, by):
     """Clerk agrees with the model's department and urgency."""
     with connect() as con:
-        con.execute("UPDATE petitions SET confirmed_by = ?, final_department = department, final_urgency = urgency "
-                    "WHERE id = ?", (by, pid))
+        con.execute(
+            "UPDATE petitions SET confirmed_by = %s, final_department = department, final_urgency = urgency "
+            "WHERE id = %s",
+            (by, pid),
+        )
 
 
 def correct(pid, department=None, urgency=None, by=None):
     """Clerk overrules the model. Every change is logged in the corrections table."""
     now = datetime.now().isoformat(timespec="seconds")
     with connect() as con:
-        r = con.execute("SELECT department, urgency FROM petitions WHERE id = ?", (pid,)).fetchone()
+        r = con.execute("SELECT department, urgency FROM petitions WHERE id = %s", (pid,)).fetchone()
         for field, new in (("department", department), ("urgency", urgency)):
             if new is not None and new != r[field]:
-                con.execute("INSERT INTO corrections (petition_id, at, by, field, model_value, clerk_value) "
-                            "VALUES (?,?,?,?,?,?)", (pid, now, by, field, r[field], new))
-        con.execute("UPDATE petitions SET final_department = ?, final_urgency = ?, confirmed_by = ? WHERE id = ?",
-                    (department or r["department"], urgency or r["urgency"], by, pid))
+                con.execute(
+                    "INSERT INTO corrections (petition_id, at, by, field, model_value, clerk_value) "
+                    "VALUES (%s,%s,%s,%s,%s,%s)",
+                    (pid, now, by, field, r[field], new),
+                )
+        con.execute(
+            "UPDATE petitions SET final_department = %s, final_urgency = %s, confirmed_by = %s WHERE id = %s",
+            (department or r["department"], urgency or r["urgency"], by, pid),
+        )
 
 
 def corrections():
@@ -182,10 +304,13 @@ def corrections():
 def count():
     init()
     with connect() as con:
-        return con.execute("SELECT COUNT(*) FROM petitions").fetchone()[0]
+        return con.execute("SELECT COUNT(*) AS cnt FROM petitions").fetchone()["cnt"]
 
 
 def reset():
     """Delete everything (used by the demo seeding script)."""
-    DB_PATH.unlink(missing_ok=True)
+    global _initialized
+    with connect() as con:
+        con.execute("DROP TABLE IF EXISTS corrections, petitions, users, settings CASCADE")
+    _initialized = False
     init()

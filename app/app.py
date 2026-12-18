@@ -13,10 +13,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import pandas as pd  # noqa: E402
 import streamlit as st  # noqa: E402
+import streamlit.components.v1 as components  # noqa: E402
 
 import style  # noqa: E402
-from src import auth, db  # noqa: E402
+from src import auth, db, voice_api  # noqa: E402
 from src.models import read_rows  # noqa: E402
+
+_voice_recorder = components.declare_component(
+    "voice_recorder",
+    path=str(Path(__file__).resolve().parent / "voice_recorder"),
+)
 
 st.set_page_config(page_title="ARZIFLOW", page_icon="📄", layout="wide")
 db.init()
@@ -36,6 +42,11 @@ def warm_up():
     from src.triage import triage
     triage("warm up petition on Gandhi Street")
     return True
+
+
+@st.cache_resource
+def ensure_voice_api():
+    return voice_api.start_background_server()
 
 
 def final(p, key):
@@ -156,24 +167,110 @@ def citizen_home():
                  f"Signed in as {escape(me['display_name'])}. This demo uses synthetic data only: please do not enter real personal details.")
     tab_new, tab_mine = st.tabs(["File a petition", "My petitions"])
     with tab_new:
+        api_url = ensure_voice_api()
+        voice_res = _voice_recorder(api_url=api_url, key="voice_widget", default=None)
+        if isinstance(voice_res, dict) and voice_res.get("nonce") and voice_res["nonce"] != st.session_state.get("_voice_nonce"):
+            st.session_state["_voice_nonce"] = voice_res["nonce"]
+            st.session_state["petition_text"] = voice_res.get("transcription", "")
+            st.session_state["petition_source"] = "voice"
+            st.session_state["voice_meta"] = voice_res
+
+        if st.session_state.get("voice_meta"):
+            vm = st.session_state["voice_meta"]
+            lang_label = vm.get("language_name") or vm.get("detected_language") or "unknown"
+            prob_pct = int(round((vm.get("language_probability") or 0) * 100))
+            style.notice(
+                f"<b>Voice transcribed</b> · Detected language: <b>{escape(str(lang_label))}</b> "
+                f"({escape(str(vm.get('detected_language') or ''))}, {prob_pct}% confidence, {vm.get('processing_time')}s). "
+                "Review or edit the text below before submitting.",
+                "good",
+            )
+
         with st.form("new"):
             text = st.text_area("Describe the problem (English, தமிழ், हिन्दी or a mix)", height=150,
+                                key="petition_text",
                                 placeholder="For example: No water supply on Gandhi Street for 5 days, children are suffering.")
             ward = st.selectbox("Ward", ["I don't know"] + WARD_NAMES)
-            go = st.form_submit_button("Submit petition", type="primary")
+            go = st.form_submit_button("Analyze & Submit petition", type="primary")
+
         if go:
-            if len(text.strip()) < 10:
-                st.error("Please describe the problem in a few words.")
+            from src.context_classifier import classify_petition
+            selected_ward = None if ward.startswith("I don't") else ward
+            detected_lang = (st.session_state.get("voice_meta") or {}).get("detected_language")
+            with st.spinner("Analyzing petition context..."):
+                res = classify_petition(text, ward=selected_ward, detected_language=detected_lang)
+            st.session_state["pending_cls"] = res
+            st.session_state["pending_clar_text"] = None
+
+        pending = st.session_state.get("pending_cls")
+        if pending:
+            st_code = pending["classification_status"]
+            if st_code == "unrelated":
+                style.notice(
+                    f"<b>Cannot classify as a government petition.</b> {escape(pending['clarification_question'] or '')}",
+                    "danger",
+                )
+            elif st_code in ("ambiguous", "insufficient_info"):
+                style.notice(
+                    f"<b>Petition clarification required</b><br>{escape(pending['clarification_question'] or '')}",
+                    "alert",
+                )
+                opts = pending.get("clarification_options") or ["Something else"]
+                picked_opt = st.radio("Select what best describes your issue:", opts, key="clar_radio")
+                extra_info = st.text_input("Additional details (optional):", key="clar_extra")
+                if st.button("Re-analyze with clarification", type="primary", key="btn_reanalyze"):
+                    from src.context_classifier import classify_petition
+                    clar_combined = f"{picked_opt}. {extra_info}".strip(". ")
+                    detected_lang = (st.session_state.get("voice_meta") or {}).get("detected_language")
+                    with st.spinner("Re-analyzing with your clarification..."):
+                        res2 = classify_petition(
+                            pending["original_text"],
+                            ward=pending.get("ward") or None,
+                            detected_language=detected_lang,
+                            clarification_response=clar_combined,
+                        )
+                    st.session_state["pending_cls"] = res2
+                    st.session_state["pending_clar_text"] = clar_combined
+                    st.rerun()
             else:
-                warm_up()
-                pid = db.submit(text, ward=None if ward.startswith("I don't") else ward,
-                                petitioner=me["display_name"], owner=me["username"])
-                p = db.get(pid)
-                style.notice(f"<b>Petition received.</b> Your tracking ID is <b>{pid}</b>. Follow it under My petitions. "
-                             f"It was routed to the <b>{escape(p['department'])}</b> department"
-                             + (f", {escape(p['ward'])}." if p["ward"] else ". We could not tell the ward, so a clerk will confirm it."), "good")
-                if p["urgency"] == "high":
-                    style.notice("Marked as urgent. It will be looked at first.", "alert")
+                # valid or confirm_needed: show predicted category, department, confidence, and allow confirm/correct
+                pred_dept = pending["predicted_department"]
+                conf = pending["confidence"]
+                cat = pending.get("predicted_category") or pred_dept.capitalize()
+                badge_type = "alert" if st_code == "confirm_needed" else "good"
+                msg_head = "Please confirm the department" if st_code == "confirm_needed" else "Classification ready"
+                style.notice(
+                    f"<b>{msg_head}</b> · Category: <b>{escape(cat)}</b> · "
+                    f"Department: <b>{escape(pred_dept.capitalize())}</b> · Confidence: <b>{conf:.0%}</b>"
+                    f"<br><span style='color:#5E6B6F'>Urgency: {escape(pending['urgency'].upper())} — {escape(pending['urgency_reason'])}</span>",
+                    badge_type,
+                )
+                chosen_dept = st.selectbox(
+                    "Confirm or correct department",
+                    DEPTS,
+                    index=DEPTS.index(pred_dept) if pred_dept in DEPTS else 0,
+                    key="confirm_dept_select",
+                )
+                if st.button("Confirm & Save Petition", type="primary", key="btn_confirm_save"):
+                    source = st.session_state.get("petition_source", "text")
+                    pid = db.save_classified_petition(
+                        pending,
+                        source=source,
+                        petitioner=me["display_name"],
+                        owner=me["username"],
+                        final_department=chosen_dept,
+                        clarification_response=st.session_state.get("pending_clar_text"),
+                    )
+                    st.session_state["petition_source"] = "text"
+                    st.session_state.pop("voice_meta", None)
+                    st.session_state.pop("pending_cls", None)
+                    st.session_state.pop("pending_clar_text", None)
+                    p = db.get(pid)
+                    style.notice(
+                        f"<b>Petition saved!</b> Tracking ID: <b>{pid}</b>. Routed to <b>{escape(final(p, 'department'))}</b>"
+                        + (f", {escape(p['ward'])}." if p["ward"] else ". Ward will be confirmed by a clerk."),
+                        "good",
+                    )
     with tab_mine:
         mine = db.list_petitions(owner=me["username"])
         mine.sort(key=lambda r: r["created_at"], reverse=True)

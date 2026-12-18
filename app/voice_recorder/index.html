@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  * { box-sizing: border-box; font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { margin: 0; padding: 0; background: transparent; color: #1E292B; }
+  .card {
+    background: #FFFFFF;
+    border: 1px solid #DCE3E5;
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #0F4C5C;
+  }
+  .status-pill {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #EEF3F4;
+    color: #465458;
+  }
+  .status-pill.recording { background: #FDECEC; color: #B42318; }
+  .status-pill.loading { background: #EBF5F7; color: #0F4C5C; }
+  .status-pill.done { background: #E8F5EE; color: #166534; }
+  .status-pill.error { background: #FDECEC; color: #B42318; }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid #CBD5D8;
+    background: #FFFFFF;
+    color: #1E292B;
+    border-radius: 8px;
+    padding: 7px 13px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  button:hover:not(:disabled) { background: #F3F6F7; border-color: #0F4C5C; }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  button.primary {
+    background: #0F4C5C;
+    border-color: #0F4C5C;
+    color: #FFFFFF;
+  }
+  button.primary:hover:not(:disabled) { background: #0B3A47; }
+  button.danger {
+    background: #B42318;
+    border-color: #B42318;
+    color: #FFFFFF;
+  }
+  button.danger:hover:not(:disabled) { background: #911B12; }
+
+  .timer {
+    font-variant-numeric: tabular-nums;
+    font-size: 13px;
+    font-weight: 600;
+    color: #465458;
+    margin-left: 4px;
+  }
+  .upload-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12.5px;
+    color: #0F4C5C;
+    cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px dashed #9BB3B8;
+    background: #F7FAFA;
+    margin-left: auto;
+  }
+  .upload-label:hover { background: #EBF4F6; }
+  .upload-label input { display: none; }
+
+  .preview-row {
+    margin-top: 10px;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .preview-row.visible { display: flex; }
+  audio { height: 34px; flex: 1; min-width: 200px; }
+
+  .msg {
+    margin-top: 8px;
+    font-size: 12.5px;
+    color: #465458;
+    display: none;
+  }
+  .msg.visible { display: block; }
+  .msg.error { color: #B42318; }
+  .msg.success { color: #166534; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="header">
+    <div class="title">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+        <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+        <line x1="12" y1="19" x2="12" y2="23"/>
+        <line x1="8" y1="23" x2="16" y2="23"/>
+      </svg>
+      <span>Voice Petition Input (English, Tamil, Hindi, Telugu &amp; more)</span>
+    </div>
+    <span id="statusPill" class="status-pill">Ready</span>
+  </div>
+
+  <div class="controls">
+    <button id="btnStart" class="primary" type="button">Start Recording</button>
+    <button id="btnStop" class="danger" type="button" disabled>Stop Recording</button>
+    <button id="btnReset" type="button" disabled>Record Again</button>
+    <span id="timer" class="timer">00:00</span>
+
+    <label class="upload-label" title="Upload an audio file (.wav, .mp3, .webm, .ogg, .m4a)">
+      <span>Upload Audio</span>
+      <input id="fileInput" type="file" accept="audio/*" />
+    </label>
+  </div>
+
+  <div id="previewRow" class="preview-row">
+    <audio id="audioPreview" controls></audio>
+    <button id="btnTranscribe" class="primary" type="button">Convert to Text</button>
+  </div>
+
+  <div id="msgBox" class="msg"></div>
+</div>
+
+<script>
+  let apiUrl = "http://127.0.0.1:8000";
+  let mediaRecorder = null;
+  let audioChunks = [];
+  let audioBlob = null;
+  let audioFilename = "recording.webm";
+  let streamRef = null;
+  let timerId = null;
+  let startTime = 0;
+
+  const btnStart = document.getElementById("btnStart");
+  const btnStop = document.getElementById("btnStop");
+  const btnReset = document.getElementById("btnReset");
+  const btnTranscribe = document.getElementById("btnTranscribe");
+  const fileInput = document.getElementById("fileInput");
+  const previewRow = document.getElementById("previewRow");
+  const audioPreview = document.getElementById("audioPreview");
+  const statusPill = document.getElementById("statusPill");
+  const timerEl = document.getElementById("timer");
+  const msgBox = document.getElementById("msgBox");
+
+  let lastHeight = 0;
+
+  function notifyHeight() {
+    const card = document.querySelector(".card");
+    const h = Math.ceil(card.getBoundingClientRect().height) + 2;
+    if (h !== lastHeight) {
+      lastHeight = h;
+      window.parent.postMessage({
+        isStreamlitMessage: true,
+        type: "streamlit:setFrameHeight",
+        height: h
+      }, "*");
+    }
+  }
+
+  function setStatus(text, cls) {
+    statusPill.textContent = text;
+    statusPill.className = "status-pill" + (cls ? " " + cls : "");
+  }
+
+  function showMsg(text, cls) {
+    msgBox.textContent = text || "";
+    msgBox.className = "msg" + (text ? " visible" : "") + (cls ? " " + cls : "");
+    notifyHeight();
+  }
+
+  function formatDuration(ms) {
+    const totalSec = Math.floor(ms / 1000);
+    const m = String(Math.floor(totalSec / 60)).padStart(2, "0");
+    const s = String(totalSec % 60).padStart(2, "0");
+    return `${m}:${s}`;
+  }
+
+  function stopTracks() {
+    if (streamRef) {
+      streamRef.getTracks().forEach(t => t.stop());
+      streamRef = null;
+    }
+  }
+
+  function resetAll() {
+    if (timerId) { clearInterval(timerId); timerId = null; }
+    stopTracks();
+    audioChunks = [];
+    audioBlob = null;
+    audioFilename = "recording.webm";
+    audioPreview.removeAttribute("src");
+    previewRow.classList.remove("visible");
+    fileInput.value = "";
+    timerEl.textContent = "00:00";
+    btnStart.disabled = false;
+    btnStop.disabled = true;
+    btnReset.disabled = true;
+    btnTranscribe.disabled = false;
+    setStatus("Ready", "");
+    showMsg("", "");
+    notifyHeight();
+  }
+
+  btnStart.addEventListener("click", async () => {
+    showMsg("", "");
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      setStatus("Unsupported", "error");
+      showMsg("Browser microphone recording is not supported here. Please use Upload Audio.", "error");
+      return;
+    }
+    try {
+      streamRef = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const mimeType = MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
+        ? "audio/webm;codecs=opus"
+        : (MediaRecorder.isTypeSupported("audio/webm") ? "audio/webm" : "");
+      mediaRecorder = mimeType ? new MediaRecorder(streamRef, { mimeType }) : new MediaRecorder(streamRef);
+      audioChunks = [];
+      mediaRecorder.ondataavailable = (e) => {
+        if (e.data && e.data.size > 0) audioChunks.push(e.data);
+      };
+      mediaRecorder.onstop = () => {
+        stopTracks();
+        if (timerId) { clearInterval(timerId); timerId = null; }
+        if (!audioChunks.length) {
+          setStatus("Empty", "error");
+          showMsg("Recording was empty. Please try again.", "error");
+          btnStart.disabled = false;
+          btnStop.disabled = true;
+          btnReset.disabled = false;
+          return;
+        }
+        const type = mediaRecorder.mimeType || "audio/webm";
+        audioBlob = new Blob(audioChunks, { type });
+        audioFilename = type.includes("ogg") ? "recording.ogg" : "recording.webm";
+        audioPreview.src = URL.createObjectURL(audioBlob);
+        previewRow.classList.add("visible");
+        btnStart.disabled = true;
+        btnStop.disabled = true;
+        btnReset.disabled = false;
+        setStatus("Recorded", "");
+        showMsg("Preview your audio and click Convert to Text.", "");
+      };
+
+      mediaRecorder.start(250);
+      startTime = Date.now();
+      timerEl.textContent = "00:00";
+      timerId = setInterval(() => {
+        timerEl.textContent = formatDuration(Date.now() - startTime);
+      }, 250);
+      btnStart.disabled = true;
+      btnStop.disabled = false;
+      btnReset.disabled = true;
+      previewRow.classList.remove("visible");
+      setStatus("Recording...", "recording");
+    } catch (err) {
+      stopTracks();
+      setStatus("Mic Blocked", "error");
+      const denied = err && (err.name === "NotAllowedError" || err.name === "PermissionDeniedError");
+      showMsg(
+        denied
+          ? "Microphone permission was denied. Allow mic access in your browser or use Upload Audio."
+          : `Could not access microphone: ${err.message || err}`,
+        "error"
+      );
+    }
+  });
+
+  btnStop.addEventListener("click", () => {
+    if (mediaRecorder && mediaRecorder.state === "recording") {
+      mediaRecorder.stop();
+    }
+  });
+
+  btnReset.addEventListener("click", resetAll);
+
+  fileInput.addEventListener("change", () => {
+    const f = fileInput.files && fileInput.files[0];
+    if (!f) return;
+    if (timerId) { clearInterval(timerId); timerId = null; }
+    stopTracks();
+    audioBlob = f;
+    audioFilename = f.name || "upload.wav";
+    audioPreview.src = URL.createObjectURL(f);
+    previewRow.classList.add("visible");
+    btnStart.disabled = true;
+    btnStop.disabled = true;
+    btnReset.disabled = false;
+    setStatus("File Ready", "");
+    showMsg(`Loaded "${audioFilename}". Click Convert to Text.`, "");
+  });
+
+  btnTranscribe.addEventListener("click", async () => {
+    if (!audioBlob || audioBlob.size === 0) {
+      setStatus("Empty", "error");
+      showMsg("No audio to transcribe. Record or upload audio first.", "error");
+      return;
+    }
+    btnTranscribe.disabled = true;
+    btnReset.disabled = true;
+    setStatus("Transcribing...", "loading");
+    showMsg("Transcribing audio locally with Whisper...", "");
+
+    try {
+      const fd = new FormData();
+      fd.append("file", audioBlob, audioFilename);
+      const resp = await fetch(`${apiUrl}/api/transcribe`, {
+        method: "POST",
+        body: fd,
+      });
+      const data = await resp.json();
+      if (!resp.ok || !data.success) {
+        setStatus("Error", "error");
+        showMsg(data.error || `Transcription failed (HTTP ${resp.status}).`, "error");
+        btnTranscribe.disabled = false;
+        btnReset.disabled = false;
+        return;
+      }
+
+      setStatus(`Done · ${data.language_name || data.detected_language}`, "done");
+      showMsg(
+        `Detected ${data.language_name || data.detected_language} (${Math.round((data.language_probability || 0) * 100)}%) in ${data.processing_time}s. Populated below.`,
+        "success"
+      );
+      btnTranscribe.disabled = false;
+      btnReset.disabled = false;
+
+      window.parent.postMessage({
+        isStreamlitMessage: true,
+        type: "streamlit:setComponentValue",
+        value: {
+          transcription: data.transcription,
+          detected_language: data.detected_language,
+          language_name: data.language_name,
+          language_probability: data.language_probability,
+          processing_time: data.processing_time,
+          nonce: Date.now()
+        }
+      }, "*");
+    } catch (err) {
+      setStatus("Network Error", "error");
+      showMsg(`Could not reach transcription API at ${apiUrl}: ${err.message || err}`, "error");
+      btnTranscribe.disabled = false;
+      btnReset.disabled = false;
+    }
+  });
+
+  window.addEventListener("message", (event) => {
+    const msg = event.data;
+    if (msg && msg.type === "streamlit:render") {
+      if (msg.args && msg.args.api_url) {
+        apiUrl = msg.args.api_url;
+      }
+      notifyHeight();
+    }
+  });
+
+  window.parent.postMessage({
+    isStreamlitMessage: true,
+    type: "streamlit:componentReady",
+    apiVersion: 1
+  }, "*");
+  notifyHeight();
+</script>
+</body>
+</html>

@@ -39,7 +39,7 @@ def main(n=41):
         when = (now - timedelta(hours=hours_ago)).isoformat(timespec="seconds")
         db.submit(text, ward=ward, source=source, created_at=when, owner=f"citizen{i % 3 + 1}")
         print(f"\rseeded {i + 1}/{len(items)}", end="", flush=True)
-    print(f"\nDone. {db.count()} petitions in {db.DB_PATH}")
+    print(f"\nDone. {db.count()} petitions in PostgreSQL ({db.DATABASE_URL.split('@')[-1]})")
     print(f"Demo logins are in {auth.CREDENTIALS_FILE}")
 
 

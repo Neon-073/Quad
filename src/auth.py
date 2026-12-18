@@ -40,9 +40,9 @@ def create_user(username, password, role, display_name="", clerk_id=None):
     db.init()
     salt = secrets.token_hex(16)
     with db.connect() as con:
-        if con.execute("SELECT 1 FROM users WHERE username = ?", (username,)).fetchone():
+        if con.execute("SELECT 1 FROM users WHERE username = %s", (username,)).fetchone():
             raise LoginError("That username is taken.")
-        con.execute("INSERT INTO users (username, display_name, role, clerk_id, salt, password_hash) VALUES (?,?,?,?,?,?)",
+        con.execute("INSERT INTO users (username, display_name, role, clerk_id, salt, password_hash) VALUES (%s,%s,%s,%s,%s,%s)",
                     (username, display_name or username, role, clerk_id, salt, _hash(password, salt)))
 
 
@@ -51,7 +51,7 @@ def login(username, password, allowed_roles=ROLES):
     username = username.strip().lower()
     db.init()
     with db.connect() as con:
-        u = con.execute("SELECT * FROM users WHERE username = ?", (username,)).fetchone()
+        u = con.execute("SELECT * FROM users WHERE username = %s", (username,)).fetchone()
         if u is None:
             _hash(password, "00" * 16)  # same work as a real check, so timing does not reveal valid usernames
             raise LoginError("Wrong username or password.")
@@ -60,13 +60,13 @@ def login(username, password, allowed_roles=ROLES):
         if not hmac.compare_digest(_hash(password, u["salt"]), u["password_hash"]):
             failed = u["failed"] + 1
             lock = time.time() + LOCK_SECONDS if failed >= MAX_FAILED else 0
-            con.execute("UPDATE users SET failed = ?, locked_until = ? WHERE username = ?",
+            con.execute("UPDATE users SET failed = %s, locked_until = %s WHERE username = %s",
                         (0 if lock else failed, lock, username))
             con.commit()  # raising below would otherwise roll this update back and the counter would never grow
             raise LoginError("Wrong username or password.")
         if u["role"] not in allowed_roles:  # right password, wrong door
             raise LoginError("This account belongs to the other portal. Use the other login page.")
-        con.execute("UPDATE users SET failed = 0, locked_until = 0 WHERE username = ?", (username,))
+        con.execute("UPDATE users SET failed = 0, locked_until = 0 WHERE username = %s", (username,))
     return {"username": u["username"], "display_name": u["display_name"], "role": u["role"], "clerk_id": u["clerk_id"]}
 
 
@@ -82,7 +82,7 @@ def create_staff_account(name, username, password, clerk_id):
 def user_count():
     db.init()
     with db.connect() as con:
-        return con.execute("SELECT COUNT(*) FROM users").fetchone()[0]
+        return con.execute("SELECT COUNT(*) AS cnt FROM users").fetchone()["cnt"]
 
 
 def seed_demo_users():
