@@ -166,6 +166,23 @@ section[data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"], [da
     radial-gradient(520px 520px at 0% 100%, rgba(120,160,235,.18), transparent 70%), linear-gradient(180deg, #F7FAFF 0%, #E9F0FF 100%);
   background-repeat: no-repeat; background-position: 3% calc(100% - 118px), 0 0, 0 0, 0 0; background-size: min(46vw, 560px) auto, auto, auto, auto; background-attachment: fixed; }
 .block-container { max-width: 1280px; padding-top: 1.6rem; }
+
+/* loading screen: Streamlit's st.spinner becomes a centred card with a ring */
+[data-testid="stSpinner"], div.stSpinner {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+  min-height: 46vh; padding: 40px 24px; margin: 8px 0; text-align: center;
+  background: #fff; border: 1px solid #E3EAF8; border-radius: 24px; box-shadow: 0 10px 30px rgba(11,31,92,.07);
+  color: #0B1F5C; font-weight: 600; font-size: 1.02rem;
+}
+[data-testid="stSpinner"] > i, [data-testid="stSpinner"] svg, div.stSpinner > i, div.stSpinner svg { display: none !important; }
+[data-testid="stSpinner"]::before, div.stSpinner::before {
+  content: ""; width: 54px; height: 54px; border-radius: 50%;
+  border: 5px solid #E1EAFF; border-top-color: #0B2F8F; animation: arz-spin .85s linear infinite;
+}
+[data-testid="stSpinner"]::after, div.stSpinner::after {
+  content: "Please wait a moment"; font-weight: 400; font-size: .86rem; color: #5B6B8F; order: 3;
+}
+@keyframes arz-spin { to { transform: rotate(360deg); } }
 </style>
 """
 

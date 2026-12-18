@@ -15,6 +15,19 @@ import pandas as pd  # noqa: E402
 import streamlit as st  # noqa: E402
 import streamlit.components.v1 as components  # noqa: E402
 
+st.set_page_config(page_title="ARZIFLOW", page_icon="📄", layout="wide")
+
+# Loading screen: drawn before the slow imports and database start-up, removed just before the page appears.
+_SPLASH = """<style>
+.arz-splash{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;min-height:78vh;text-align:center;color:#0B1F5C}
+.arz-ring{width:62px;height:62px;border-radius:50%;border:6px solid #E1EAFF;border-top-color:#0B2F8F;animation:arz-s .85s linear infinite}
+.arz-splash b{font-size:1.5rem;letter-spacing:-.01em}.arz-splash span{color:#5B6B8F;font-size:.95rem}
+@keyframes arz-s{to{transform:rotate(360deg)}}
+</style><div class="arz-splash"><div class="arz-ring"></div><b>ARZIFLOW</b><span>Starting up, one moment...</span></div>"""
+_boot = st.empty()
+if not st.session_state.get("_booted"):
+    _boot.markdown(_SPLASH, unsafe_allow_html=True)
+
 import style  # noqa: E402
 from src import auth, db  # noqa: E402
 from src.models import read_rows  # noqa: E402
@@ -24,7 +37,6 @@ _voice_recorder = components.declare_component(
     path=str(Path(__file__).resolve().parent / "voice_recorder"),
 )
 
-st.set_page_config(page_title="ARZIFLOW", page_icon="📄", layout="wide")
 db.init()
 if auth.user_count() == 0:  # first run without seeding: create demo accounts (passwords go to data/demo_credentials.txt)
     auth.seed_demo_users()
@@ -37,7 +49,7 @@ CLERKS = {c["clerk_id"]: c for c in read_rows("clerks.csv")}
 BAR = "#2F63E0"
 
 
-@st.cache_resource(show_spinner="Loading the language model (first time only)...")
+@st.cache_resource(show_spinner="Loading the language models (first time only, about a minute)...")
 def warm_up():
     from src.triage import triage
     triage("warm up petition on Gandhi Street")
@@ -84,13 +96,14 @@ def clerk_dashboard():
         urg = st.selectbox("Urgency", ["Any"] + URGS)
         only_review = st.checkbox("Only petitions that need my review")
 
-    rows = db.list_petitions(clerk_id=clerk_id, status=status if status in db.STATUSES else None,
-                             department=None if dept == "Any" else dept, urgency=None if urg == "Any" else urg,
-                             needs_review=only_review)
+    with st.spinner("Loading petitions..."):
+        rows = db.list_petitions(clerk_id=clerk_id, status=status if status in db.STATUSES else None,
+                                 department=None if dept == "Any" else dept, urgency=None if urg == "Any" else urg,
+                                 needs_review=only_review)
+        everything = db.list_petitions(clerk_id=clerk_id)
     if status.startswith("Open"):
         rows = [r for r in rows if r["status"] != "Resolved"]
 
-    everything = db.list_petitions(clerk_id=clerk_id)
     open_ = [r for r in everything if r["status"] != "Resolved"]
     style.kpis([("Open petitions", len(open_), False),
                 ("Urgent and open", sum(final(r, "urgency") == "high" for r in open_), True),
@@ -168,7 +181,8 @@ def citizen_home():
                  f"Signed in as {escape(me['display_name'])}. This demo uses synthetic data only: please do not enter real personal details.")
     tab_new, tab_mine = st.tabs(["File a petition", "My petitions"])
     with tab_new:
-        api_url = ensure_voice_api()
+        with st.spinner("Starting the voice service and language models..."):
+            api_url = ensure_voice_api()
         voice_res = _voice_recorder(api_url=api_url, key="voice_widget", default=None)
         if isinstance(voice_res, dict) and voice_res.get("nonce") and voice_res["nonce"] != st.session_state.get("_voice_nonce"):
             st.session_state["_voice_nonce"] = voice_res["nonce"]
@@ -295,7 +309,8 @@ def citizen_home():
 def analytics():
     style.apply(staff=True)
     style.header("All wards · supervisor", "Analytics", "What is being reported, where, and how the clerks have corrected the model.")
-    rows = db.list_petitions()
+    with st.spinner("Loading analytics..."):
+        rows = db.list_petitions()
     if not rows:
         st.info("No petitions yet.")
         return
@@ -400,6 +415,8 @@ elif user["role"] == "clerk":
 else:
     nav = st.navigation([st.Page(clerk_dashboard, title="Petition queue", url_path="supervisor", default=True),
                          st.Page(analytics, title="Analytics", url_path="analytics")])
+_boot.empty()
+st.session_state["_booted"] = True
 if user:
     _logout()
 nav.run()
