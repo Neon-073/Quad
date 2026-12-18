@@ -1,0 +1,7 @@
+true \ predicted,water,roads,electricity,sanitation,health,police
+water,7,1,0,0,0,1
+roads,0,13,0,0,0,0
+electricity,0,0,15,0,0,0
+sanitation,1,0,0,9,0,0
+health,0,0,0,1,3,0
+police,0,0,1,0,0,3

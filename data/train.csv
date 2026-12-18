@@ -485,3 +485,179 @@ T0483,"Lake View Road அருகே சாக்கடை மூடி இல�
 T0484,"Lake View Road la mela tank ku thanni yeralai, pressure illa. please paarunga. - Suresh",tanglish,water,low,Ward 15,text,water_low_pressure,Suresh,
 T0485,Nehru Road में स्वास्थ्य शिविर लगाने का अनुरोध है। Ward 5.,hi,health,low,Ward 5,text,health_camp,,ward-mentioned
 T0486,"Low water pressure on Garden Lane, the tank takes hours to fill. Please take action. - Suresh",en,water,low,Ward 21,text,water_low_pressure,Suresh,
+T0487,hospital munnadi irukkura road la romba kuzhi irukku.,tanglish,roads,mid,Ward 18,text,hard_landmark,,hard-example|first-draft-translation
+T0488,सरकारी अस्पताल के सामने की सड़क पर गहरे गड्ढे हैं।,hi,roads,mid,Ward 18,text,hard_landmark,,hard-example|first-draft-translation
+T0489,போலீஸ் நிலையம் முன்னால் உள்ள சாலையில் பெரிய பள்ளங்கள் உள்ளன.,ta,roads,mid,Ward 21,text,hard_landmark,,hard-example|first-draft-translation
+T0490,There are deep potholes on the road in front of the police station.,en,roads,mid,Ward 21,text,hard_landmark,,hard-example
+T0491,தண்ணீர் தொட்டி முன்னால் உள்ள சாலையில் பெரிய பள்ளங்கள் உள்ளன.,ta,roads,mid,Ward 18,text,hard_landmark,,hard-example|first-draft-translation
+T0492,There are deep potholes on the road in front of the water tank.,en,roads,mid,Ward 15,text,hard_landmark,,hard-example
+T0493,கிளினிக் முன்னால் உள்ள சாலையில் பெரிய பள்ளங்கள் உள்ளன.,ta,roads,mid,Ward 21,text,hard_landmark,,hard-example|first-draft-translation
+T0494,There are deep potholes on the road in front of the clinic.,en,roads,mid,Ward 5,text,hard_landmark,,hard-example
+T0495,school munnadi irukkura road la romba kuzhi irukku.,tanglish,roads,mid,Ward 7,text,hard_landmark,,hard-example|first-draft-translation
+T0496,பள்ளி முன்னால் உள்ள சாலையில் பெரிய பள்ளங்கள் உள்ளன.,ta,roads,mid,Ward 5,text,hard_landmark,,hard-example|first-draft-translation
+T0497,There are deep potholes on the road in front of the temple.,en,roads,mid,Ward 5,text,hard_landmark,,hard-example
+T0498,temple munnadi irukkura road la romba kuzhi irukku.,tanglish,roads,mid,Ward 12,text,hard_landmark,,hard-example|first-draft-translation
+T0499,பேருந்து நிலையம் முன்னால் உள்ள சாலையில் பெரிய பள்ளங்கள் உள்ளன.,ta,roads,mid,Ward 5,text,hard_landmark,,hard-example|first-draft-translation
+T0500,बस स्टैंड के सामने की सड़क पर गहरे गड्ढे हैं।,hi,roads,mid,Ward 18,text,hard_landmark,,hard-example|first-draft-translation
+T0501,बिजली विभाग के दफ्तर के सामने की सड़क पर गहरे गड्ढे हैं।,hi,roads,mid,Ward 12,text,hard_landmark,,hard-example|first-draft-translation
+T0502,மின்வாரிய அலுவலகம் முன்னால் உள்ள சாலையில் பெரிய பள்ளங்கள் உள்ளன.,ta,roads,mid,Ward 21,text,hard_landmark,,hard-example|first-draft-translation
+T0503,அரசு மருத்துவமனை அருகே குப்பை கொட்டப்பட்டு யாரும் அள்ளவில்லை.,ta,sanitation,mid,Ward 15,text,hard_landmark,,hard-example|first-draft-translation
+T0504,सरकारी अस्पताल के पास कचरा पड़ा है और कोई नहीं उठा रहा।,hi,sanitation,mid,Ward 21,text,hard_landmark,,hard-example|first-draft-translation
+T0505,Garbage is dumped beside the police station and nobody clears it.,en,sanitation,mid,Ward 5,text,hard_landmark,,hard-example
+T0506,पुलिस थाने के पास कचरा पड़ा है और कोई नहीं उठा रहा।,hi,sanitation,mid,Ward 18,text,hard_landmark,,hard-example|first-draft-translation
+T0507,पानी की टंकी के पास कचरा पड़ा है और कोई नहीं उठा रहा।,hi,sanitation,mid,Ward 21,text,hard_landmark,,hard-example|first-draft-translation
+T0508,தண்ணீர் தொட்டி அருகே குப்பை கொட்டப்பட்டு யாரும் அள்ளவில்லை.,ta,sanitation,mid,Ward 5,text,hard_landmark,,hard-example|first-draft-translation
+T0509,क्लिनिक के पास कचरा पड़ा है और कोई नहीं उठा रहा।,hi,sanitation,mid,Ward 12,text,hard_landmark,,hard-example|first-draft-translation
+T0510,கிளினிக் அருகே குப்பை கொட்டப்பட்டு யாரும் அள்ளவில்லை.,ta,sanitation,mid,Ward 21,text,hard_landmark,,hard-example|first-draft-translation
+T0511,स्कूल के पास कचरा पड़ा है और कोई नहीं उठा रहा।,hi,sanitation,mid,Ward 5,text,hard_landmark,,hard-example|first-draft-translation
+T0512,Garbage is dumped beside the school and nobody clears it.,en,sanitation,mid,Ward 7,text,hard_landmark,,hard-example
+T0513,"temple pakkathula kuppai kuvinju irukku, yaarum edukkala.",tanglish,sanitation,mid,Ward 15,text,hard_landmark,,hard-example|first-draft-translation
+T0514,Garbage is dumped beside the temple and nobody clears it.,en,sanitation,mid,Ward 18,text,hard_landmark,,hard-example
+T0515,Garbage is dumped beside the bus stand and nobody clears it.,en,sanitation,mid,Ward 5,text,hard_landmark,,hard-example
+T0516,"bus stand pakkathula kuppai kuvinju irukku, yaarum edukkala.",tanglish,sanitation,mid,Ward 12,text,hard_landmark,,hard-example|first-draft-translation
+T0517,மின்வாரிய அலுவலகம் அருகே குப்பை கொட்டப்பட்டு யாரும் அள்ளவில்லை.,ta,sanitation,mid,Ward 21,text,hard_landmark,,hard-example|first-draft-translation
+T0518,Garbage is dumped beside the electricity board office and nobody clears it.,en,sanitation,mid,Ward 18,text,hard_landmark,,hard-example
+T0519,hospital pakkathula street light eriyala.,tanglish,electricity,mid,Ward 5,text,hard_landmark,,hard-example|first-draft-translation
+T0520,அரசு மருத்துவமனை அருகே உள்ள தெருவிளக்கு எரியவில்லை.,ta,electricity,mid,Ward 12,text,hard_landmark,,hard-example|first-draft-translation
+T0521,पुलिस थाने के पास की स्ट्रीट लाइट बंद हो गई है।,hi,electricity,mid,Ward 5,text,hard_landmark,,hard-example|first-draft-translation
+T0522,போலீஸ் நிலையம் அருகே உள்ள தெருவிளக்கு எரியவில்லை.,ta,electricity,mid,Ward 15,text,hard_landmark,,hard-example|first-draft-translation
+T0523,पानी की टंकी के पास की स्ट्रीट लाइट बंद हो गई है।,hi,electricity,mid,Ward 18,text,hard_landmark,,hard-example|first-draft-translation
+T0524,The street light close to the water tank has stopped working.,en,electricity,mid,Ward 7,text,hard_landmark,,hard-example
+T0525,கிளினிக் அருகே உள்ள தெருவிளக்கு எரியவில்லை.,ta,electricity,mid,Ward 7,text,hard_landmark,,hard-example|first-draft-translation
+T0526,The street light close to the clinic has stopped working.,en,electricity,mid,Ward 5,text,hard_landmark,,hard-example
+T0527,The street light close to the school has stopped working.,en,electricity,mid,Ward 21,text,hard_landmark,,hard-example
+T0528,பள்ளி அருகே உள்ள தெருவிளக்கு எரியவில்லை.,ta,electricity,mid,Ward 7,text,hard_landmark,,hard-example|first-draft-translation
+T0529,கோயில் அருகே உள்ள தெருவிளக்கு எரியவில்லை.,ta,electricity,mid,Ward 21,text,hard_landmark,,hard-example|first-draft-translation
+T0530,temple pakkathula street light eriyala.,tanglish,electricity,mid,Ward 12,text,hard_landmark,,hard-example|first-draft-translation
+T0531,பேருந்து நிலையம் அருகே உள்ள தெருவிளக்கு எரியவில்லை.,ta,electricity,mid,Ward 18,text,hard_landmark,,hard-example|first-draft-translation
+T0532,bus stand pakkathula street light eriyala.,tanglish,electricity,mid,Ward 7,text,hard_landmark,,hard-example|first-draft-translation
+T0533,EB office pakkathula street light eriyala.,tanglish,electricity,mid,Ward 12,text,hard_landmark,,hard-example|first-draft-translation
+T0534,மின்வாரிய அலுவலகம் அருகே உள்ள தெருவிளக்கு எரியவில்லை.,ta,electricity,mid,Ward 5,text,hard_landmark,,hard-example|first-draft-translation
+T0535,सरकारी अस्पताल के पास के सार्वजनिक नल में पानी नहीं आ रहा।,hi,water,mid,Ward 15,text,hard_landmark,,hard-example|first-draft-translation
+T0536,hospital pakkathula public tap la thanni varala.,tanglish,water,mid,Ward 5,text,hard_landmark,,hard-example|first-draft-translation
+T0537,போலீஸ் நிலையம் அருகில் உள்ள பொதுக் குழாயில் தண்ணீர் வரவில்லை.,ta,water,mid,Ward 18,text,hard_landmark,,hard-example|first-draft-translation
+T0538,The public tap beside the police station has not been giving water.,en,water,mid,Ward 7,text,hard_landmark,,hard-example
+T0539,The public tap beside the water tank has not been giving water.,en,water,mid,Ward 12,text,hard_landmark,,hard-example
+T0540,thanni tank pakkathula public tap la thanni varala.,tanglish,water,mid,Ward 18,text,hard_landmark,,hard-example|first-draft-translation
+T0541,क्लिनिक के पास के सार्वजनिक नल में पानी नहीं आ रहा।,hi,water,mid,Ward 15,text,hard_landmark,,hard-example|first-draft-translation
+T0542,The public tap beside the clinic has not been giving water.,en,water,mid,Ward 15,text,hard_landmark,,hard-example
+T0543,school pakkathula public tap la thanni varala.,tanglish,water,mid,Ward 5,text,hard_landmark,,hard-example|first-draft-translation
+T0544,The public tap beside the school has not been giving water.,en,water,mid,Ward 5,text,hard_landmark,,hard-example
+T0545,கோயில் அருகில் உள்ள பொதுக் குழாயில் தண்ணீர் வரவில்லை.,ta,water,mid,Ward 12,text,hard_landmark,,hard-example|first-draft-translation
+T0546,मंदिर के पास के सार्वजनिक नल में पानी नहीं आ रहा।,hi,water,mid,Ward 5,text,hard_landmark,,hard-example|first-draft-translation
+T0547,बस स्टैंड के पास के सार्वजनिक नल में पानी नहीं आ रहा।,hi,water,mid,Ward 18,text,hard_landmark,,hard-example|first-draft-translation
+T0548,பேருந்து நிலையம் அருகில் உள்ள பொதுக் குழாயில் தண்ணீர் வரவில்லை.,ta,water,mid,Ward 7,text,hard_landmark,,hard-example|first-draft-translation
+T0549,EB office pakkathula public tap la thanni varala.,tanglish,water,mid,Ward 7,text,hard_landmark,,hard-example|first-draft-translation
+T0550,बिजली विभाग के दफ्तर के पास के सार्वजनिक नल में पानी नहीं आ रहा।,hi,water,mid,Ward 18,text,hard_landmark,,hard-example|first-draft-translation
+T0551,அரசு மருத்துவமனை வெளியே தினமும் இரவில் குடிகாரர்கள் சத்தம் போடுகிறார்கள்.,ta,police,low,Ward 7,text,hard_landmark,,hard-example|first-draft-translation
+T0552,सरकारी अस्पताल के बाहर हर रात शराबी शोर मचाते हैं।,hi,police,low,Ward 15,text,hard_landmark,,hard-example|first-draft-translation
+T0553,போலீஸ் நிலையம் வெளியே தினமும் இரவில் குடிகாரர்கள் சத்தம் போடுகிறார்கள்.,ta,police,low,Ward 12,text,hard_landmark,,hard-example|first-draft-translation
+T0554,पुलिस थाने के बाहर हर रात शराबी शोर मचाते हैं।,hi,police,low,Ward 12,text,hard_landmark,,hard-example|first-draft-translation
+T0555,தண்ணீர் தொட்டி வெளியே தினமும் இரவில் குடிகாரர்கள் சத்தம் போடுகிறார்கள்.,ta,police,low,Ward 21,text,hard_landmark,,hard-example|first-draft-translation
+T0556,पानी की टंकी के बाहर हर रात शराबी शोर मचाते हैं।,hi,police,low,Ward 12,text,hard_landmark,,hard-example|first-draft-translation
+T0557,clinic veliya daily night kudikaararga sathama poduraanga.,tanglish,police,low,Ward 5,text,hard_landmark,,hard-example|first-draft-translation
+T0558,கிளினிக் வெளியே தினமும் இரவில் குடிகாரர்கள் சத்தம் போடுகிறார்கள்.,ta,police,low,Ward 18,text,hard_landmark,,hard-example|first-draft-translation
+T0559,Drunk men make noise outside the school every night.,en,police,low,Ward 7,text,hard_landmark,,hard-example
+T0560,school veliya daily night kudikaararga sathama poduraanga.,tanglish,police,low,Ward 5,text,hard_landmark,,hard-example|first-draft-translation
+T0561,मंदिर के बाहर हर रात शराबी शोर मचाते हैं।,hi,police,low,Ward 18,text,hard_landmark,,hard-example|first-draft-translation
+T0562,Drunk men make noise outside the temple every night.,en,police,low,Ward 12,text,hard_landmark,,hard-example
+T0563,bus stand veliya daily night kudikaararga sathama poduraanga.,tanglish,police,low,Ward 21,text,hard_landmark,,hard-example|first-draft-translation
+T0564,बस स्टैंड के बाहर हर रात शराबी शोर मचाते हैं।,hi,police,low,Ward 15,text,hard_landmark,,hard-example|first-draft-translation
+T0565,மின்வாரிய அலுவலகம் வெளியே தினமும் இரவில் குடிகாரர்கள் சத்தம் போடுகிறார்கள்.,ta,police,low,Ward 5,text,hard_landmark,,hard-example|first-draft-translation
+T0566,बिजली विभाग के दफ्तर के बाहर हर रात शराबी शोर मचाते हैं।,hi,police,low,Ward 7,text,hard_landmark,,hard-example|first-draft-translation
+T0567,"River Road தெருவிளக்கு நேற்றிலிருந்து எரியவில்லை. யாருக்கும் ஆபத்து இல்லை, தெரிவிக்கவே எழுதுகிறேன்.",ta,electricity,mid,Ward 21,text,hard_negated,,hard-example|first-draft-translation
+T0568,"The street light on School Street has been off since yesterday. It is not dangerous, only inconvenient.",en,electricity,mid,Ward 12,text,hard_negated,,hard-example
+T0569,"Gandhi Street தெருவிளக்கு நேற்றிலிருந்து எரியவில்லை. இது ஆபத்தானது அல்ல, சிரமம் மட்டுமே.",ta,electricity,mid,Ward 5,text,hard_negated,,hard-example|first-draft-translation
+T0570,"Library Road की स्ट्रीट लाइट कल से बंद है। कुछ गंभीर नहीं है, कोई आपात स्थिति नहीं, कृपया देखें।",hi,electricity,mid,Ward 18,text,hard_negated,,hard-example|first-draft-translation
+T0571,"Nehru Road சாலையில் பெரிய பள்ளம் உள்ளது. இது ஆபத்தானது அல்ல, சிரமம் மட்டுமே.",ta,roads,mid,Ward 5,text,hard_negated,,hard-example|first-draft-translation
+T0572,"Lake View Road சாலையில் பெரிய பள்ளம் உள்ளது. பெரிய பிரச்சனை இல்லை, அவசரமும் இல்லை, பார்க்கவும்.",ta,roads,mid,Ward 15,text,hard_negated,,hard-example|first-draft-translation
+T0573,"Bazaar Street சாலையில் பெரிய பள்ளம் உள்ளது. பெரிய பிரச்சனை இல்லை, அவசரமும் இல்லை, பார்க்கவும்.",ta,roads,mid,Ward 5,text,hard_negated,,hard-example|first-draft-translation
+T0574,"Station Road சாலையில் பெரிய பள்ளம் உள்ளது. பெரிய பிரச்சனை இல்லை, அவசரமும் இல்லை, பார்க்கவும்.",ta,roads,mid,Ward 18,text,hard_negated,,hard-example|first-draft-translation
+T0575,"Nehru Road பகுதியில் இரண்டு நாட்களாக குப்பை அள்ளப்படவில்லை. இது ஆபத்தானது அல்ல, சிரமம் மட்டுமே.",ta,sanitation,mid,Ward 5,text,hard_negated,,hard-example|first-draft-translation
+T0576,"Canal Road la rendu naala kuppai edukkala. Yaarukkum bayam illa, solla thaan ezhudhuren.",tanglish,sanitation,mid,Ward 15,text,hard_negated,,hard-example|first-draft-translation
+T0577,"Nehru Road में दो दिन से कचरा नहीं उठा। यह खतरनाक नहीं है, बस परेशानी है।",hi,sanitation,mid,Ward 5,text,hard_negated,,hard-example|first-draft-translation
+T0578,"Garbage on River Road has not been collected for two days. It is not dangerous, only inconvenient.",en,sanitation,mid,Ward 21,text,hard_negated,,hard-example
+T0579,"Park Street में सुबह पानी का दबाव कम रहता है। यह खतरनाक नहीं है, बस परेशानी है।",hi,water,low,Ward 15,text,hard_negated,,hard-example|first-draft-translation
+T0580,"Water pressure on Bazaar Street is low in the mornings. Nothing serious and no emergency, please look into it.",en,water,low,Ward 5,text,hard_negated,,hard-example
+T0581,"Nehru Road में सुबह पानी का दबाव कम रहता है। किसी को खतरा नहीं है, बस सूचना देनी थी।",hi,water,low,Ward 5,text,hard_negated,,hard-example|first-draft-translation
+T0582,"Park Street பகுதியில் காலையில் தண்ணீர் அழுத்தம் குறைவாக உள்ளது. பெரிய பிரச்சனை இல்லை, அவசரமும் இல்லை, பார்க்கவும்.",ta,water,low,Ward 15,text,hard_negated,,hard-example|first-draft-translation
+T0583,"Loud music plays on River Road till late at night. It is not dangerous, only inconvenient.",en,police,low,Ward 21,text,hard_negated,,hard-example
+T0584,"Gandhi Street la night late varaikkum sathama music poduraanga. Serious illa, emergency um illa, paarunga.",tanglish,police,low,Ward 5,text,hard_negated,,hard-example|first-draft-translation
+T0585,"Loud music plays on Green Park Avenue till late at night. Nothing serious and no emergency, please look into it.",en,police,low,Ward 18,text,hard_negated,,hard-example
+T0586,"Loud music plays on Bazaar Street till late at night. It is not dangerous, only inconvenient.",en,police,low,Ward 5,text,hard_negated,,hard-example
+T0587,"Please place a dustbin at the corner of Market Road. Nothing serious and no emergency, please look into it.",en,sanitation,low,Ward 7,text,hard_negated,,hard-example
+T0588,"Park Street corner la oru dustbin vaikka venum. Serious illa, emergency um illa, paarunga.",tanglish,sanitation,low,Ward 15,text,hard_negated,,hard-example|first-draft-translation
+T0589,"Station Road corner la oru dustbin vaikka venum. Serious illa, emergency um illa, paarunga.",tanglish,sanitation,low,Ward 18,text,hard_negated,,hard-example|first-draft-translation
+T0590,"Please place a dustbin at the corner of Mill Street. No risk to anyone, just wanted to report it.",en,sanitation,low,Ward 21,text,hard_negated,,hard-example
+T0591,Please organise a free blood pressure check-up camp for senior residents of Gandhi Street.,en,health,low,Ward 5,text,hard_camp,,hard-example
+T0592,Lake View Road மூத்த குடிமக்களுக்கு இலவச இரத்த அழுத்த பரிசோதனை முகாம் நடத்த வேண்டுகிறேன்.,ta,health,low,Ward 15,text,hard_camp,,hard-example|first-draft-translation
+T0593,Bazaar Street के बुजुर्गों के लिए मुफ्त रक्तचाप जांच शिविर लगाने का अनुरोध है।,hi,health,low,Ward 5,text,hard_camp,,hard-example|first-draft-translation
+T0594,River Road la periyavangalukku free BP check-up camp vechchaa nalla irukkum.,tanglish,health,low,Ward 21,text,hard_camp,,hard-example|first-draft-translation
+T0595,"We request a vaccination camp near Gandhi Street, no hurry.",en,health,low,Ward 5,text,hard_camp,,hard-example
+T0596,"Anna Main Road அருகே தடுப்பூசி முகாம் நடத்த கேட்டுக்கொள்கிறோம், அவசரம் இல்லை.",ta,health,low,Ward 12,text,hard_camp,,hard-example|first-draft-translation
+T0597,"Market Road के पास टीकाकरण शिविर लगाने का अनुरोध है, कोई जल्दी नहीं।",hi,health,low,Ward 7,text,hard_camp,,hard-example|first-draft-translation
+T0598,"River Road pakkathula vaccine camp vechchaa nalla irukkum, arasaram illa.",tanglish,health,low,Ward 21,text,hard_camp,,hard-example|first-draft-translation
+T0599,A diabetes screening camp in our colony on River Road would help many families.,en,health,low,Ward 21,text,hard_camp,,hard-example
+T0600,School Street காலனியில் சர்க்கரை நோய் பரிசோதனை முகாம் நடத்தினால் பலருக்கு உதவும்.,ta,health,low,Ward 12,text,hard_camp,,hard-example|first-draft-translation
+T0601,Gandhi Street कॉलोनी में मधुमेह जांच शिविर लगे तो कई परिवारों को मदद मिलेगी।,hi,health,low,Ward 5,text,hard_camp,,hard-example|first-draft-translation
+T0602,Canal Road colony la sugar test camp vechchaa niraiya per ku usefula irukkum.,tanglish,health,low,Ward 15,text,hard_camp,,hard-example|first-draft-translation
+T0603,There was no electricity on Lake View Road for 3 hours yesterday.,en,electricity,mid,Ward 15,text,hard_shortdur,,hard-example
+T0604,There was no electricity on Temple Road for 6 hours yesterday.,en,electricity,mid,Ward 12,text,hard_shortdur,,hard-example
+T0605,Bus Stand Road பகுதியில் நேற்று 4 மணி நேரம் மின்சாரம் இல்லை.,ta,electricity,mid,Ward 7,text,hard_shortdur,,hard-example|first-draft-translation
+T0606,Station Road பகுதியில் நேற்று 5 மணி நேரம் மின்சாரம் இல்லை.,ta,electricity,mid,Ward 18,text,hard_shortdur,,hard-example|first-draft-translation
+T0607,Anna Main Road में कल 4 घंटे बिजली नहीं थी।,hi,electricity,mid,Ward 12,text,hard_shortdur,,hard-example|first-draft-translation
+T0608,Green Park Avenue में कल 10 घंटे बिजली नहीं थी।,hi,electricity,mid,Ward 18,text,hard_shortdur,,hard-example|first-draft-translation
+T0609,School Street la nethu 3 mani neram current illa.,tanglish,electricity,mid,Ward 12,text,hard_shortdur,,hard-example|first-draft-translation
+T0610,Library Road la nethu 3 mani neram current illa.,tanglish,electricity,mid,Ward 18,text,hard_shortdur,,hard-example|first-draft-translation
+T0611,"Water stopped for 5 minutes on Temple Road this morning, please check the valve.",en,water,low,Ward 12,text,hard_shortdur,,hard-example
+T0612,"Water stopped for 6 minutes on Anna Main Road this morning, please check the valve.",en,water,low,Ward 12,text,hard_shortdur,,hard-example
+T0613,"இன்று காலை Park Street இல் 3 நிமிடம் தண்ணீர் நின்றது, வால்வை பார்க்கவும்.",ta,water,low,Ward 15,text,hard_shortdur,,hard-example|first-draft-translation
+T0614,"இன்று காலை Temple Street இல் 3 நிமிடம் தண்ணீர் நின்றது, வால்வை பார்க்கவும்.",ta,water,low,Ward 7,text,hard_shortdur,,hard-example|first-draft-translation
+T0615,"आज सुबह River Road में 4 मिनट पानी बंद रहा, वाल्व देख लीजिए।",hi,water,low,Ward 21,text,hard_shortdur,,hard-example|first-draft-translation
+T0616,"आज सुबह Nehru Road में 10 मिनट पानी बंद रहा, वाल्व देख लीजिए।",hi,water,low,Ward 5,text,hard_shortdur,,hard-example|first-draft-translation
+T0617,"Indru kaalai Bazaar Street la 4 nimisham thanni nindru pochu, valve paarunga.",tanglish,water,low,Ward 5,text,hard_shortdur,,hard-example|first-draft-translation
+T0618,"Indru kaalai Bus Stand Road la 2 nimisham thanni nindru pochu, valve paarunga.",tanglish,water,low,Ward 7,text,hard_shortdur,,hard-example|first-draft-translation
+T0619,The street light at the end of Station Road flickers once in a while.,en,electricity,low,Ward 18,text,hard_shortdur,,hard-example
+T0620,The street light at the end of School Street flickers once in a while.,en,electricity,low,Ward 12,text,hard_shortdur,,hard-example
+T0621,Library Road கடைசியில் உள்ள தெருவிளக்கு அவ்வப்போது மினுங்குகிறது.,ta,electricity,low,Ward 18,text,hard_shortdur,,hard-example|first-draft-translation
+T0622,Mill Street கடைசியில் உள்ள தெருவிளக்கு அவ்வப்போது மினுங்குகிறது.,ta,electricity,low,Ward 21,text,hard_shortdur,,hard-example|first-draft-translation
+T0623,Park Street के आखिर की स्ट्रीट लाइट कभी-कभी टिमटिमाती है।,hi,electricity,low,Ward 15,text,hard_shortdur,,hard-example|first-draft-translation
+T0624,Station Road के आखिर की स्ट्रीट लाइट कभी-कभी टिमटिमाती है।,hi,electricity,low,Ward 18,text,hard_shortdur,,hard-example|first-draft-translation
+T0625,Bazaar Street kadaisila irukkura street light appappo minukkudhu.,tanglish,electricity,low,Ward 5,text,hard_shortdur,,hard-example|first-draft-translation
+T0626,School Street kadaisila irukkura street light appappo minukkudhu.,tanglish,electricity,low,Ward 12,text,hard_shortdur,,hard-example|first-draft-translation
+T0627,My father depends on a home oxygen machine and we have had no electricity since this morning.,en,electricity,high,Ward 5,text,hard_nokeyword,,hard-example
+T0628,"என் தந்தைக்கு வீட்டில் ஆக்சிஜன் இயந்திரம் தேவை, இன்று காலை முதல் மின்சாரம் இல்லை.",ta,electricity,high,Ward 12,text,hard_nokeyword,,hard-example|first-draft-translation
+T0629,मेरे पिता को घर पर ऑक्सीजन मशीन चाहिए और कल रात से बिजली नहीं है।,hi,electricity,high,Ward 15,text,hard_nokeyword,,hard-example|first-draft-translation
+T0630,"Appa ku veetla oxygen machine venum, indru kaalai irundhu current illa.",tanglish,electricity,high,Ward 5,text,hard_nokeyword,,hard-example|first-draft-translation
+T0631,A patient who needs a ventilator lives in our house on Temple Street and the power went off hours ago.,en,electricity,high,Ward 7,text,hard_nokeyword,,hard-example
+T0632,"Station Road எங்கள் வீட்டில் வென்டிலேட்டர் தேவைப்படும் நோயாளி இருக்கிறார், பல மணி நேரமாக மின்சாரம் இல்லை.",ta,electricity,high,Ward 18,text,hard_nokeyword,,hard-example|first-draft-translation
+T0633,Gandhi Street में हमारे घर में वेंटिलेटर वाला मरीज है और कई घंटों से बिजली नहीं है।,hi,electricity,high,Ward 5,text,hard_nokeyword,,hard-example|first-draft-translation
+T0634,"Anna Main Road la enga veetla ventilator venum nu oru patient irukkaanga, pala manineramaa current illa.",tanglish,electricity,high,Ward 12,text,hard_nokeyword,,hard-example|first-draft-translation
+T0635,Students walking to school keep slipping into the uncovered pit on Nehru Road.,en,roads,high,Ward 5,text,hard_nokeyword,,hard-example
+T0636,Market Road இல் மூடப்படாத குழியில் பள்ளி மாணவர்கள் தொடர்ந்து தவறி விழுகிறார்கள்.,ta,roads,high,Ward 7,text,hard_nokeyword,,hard-example|first-draft-translation
+T0637,Market Road पर खुले गड्ढे में स्कूल जाने वाले विद्यार्थी बार-बार गिर रहे हैं।,hi,roads,high,Ward 7,text,hard_nokeyword,,hard-example|first-draft-translation
+T0638,Garden Lane la moodaama irukkura kuzhi la school maanavargal thirumba thirumba vizhuraanga.,tanglish,roads,high,Ward 21,text,hard_nokeyword,,hard-example|first-draft-translation
+T0639,A bike rider fell into the broken road edge on Canal Road an hour ago and cannot get up.,en,roads,high,Ward 15,text,hard_nokeyword,,hard-example
+T0640,Temple Road சாலை ஓரத்தில் ஒரு மணி நேரம் முன் பைக்கில் வந்தவர் விழுந்து எழ முடியாமல் இருக்கிறார்.,ta,roads,high,Ward 12,text,hard_nokeyword,,hard-example|first-draft-translation
+T0641,River Road पर एक घंटे पहले सड़क के किनारे बाइक सवार गिर गया और उठ नहीं पा रहा।,hi,roads,high,Ward 21,text,hard_nokeyword,,hard-example|first-draft-translation
+T0642,Bus Stand Road la oru mani neram munnaadi bike la vandhavar vizhundhutu ezhunthirikka mudiyala.,tanglish,roads,high,Ward 7,text,hard_nokeyword,,hard-example|first-draft-translation
+T0643,Several people in our lane are vomiting after drinking the tap water on Gandhi Street.,en,water,high,Ward 5,text,hard_nokeyword,,hard-example
+T0644,Garden Lane தெருவில் குழாய் நீர் குடித்த பலர் வாந்தி எடுக்கிறார்கள்.,ta,water,high,Ward 21,text,hard_nokeyword,,hard-example|first-draft-translation
+T0645,Nehru Road की गली में नल का पानी पीने के बाद कई लोग उल्टी कर रहे हैं।,hi,water,high,Ward 5,text,hard_nokeyword,,hard-example|first-draft-translation
+T0646,Anna Main Road la tap thanni kudichittu niraiya per vaandhi edukkuraanga.,tanglish,water,high,Ward 12,text,hard_nokeyword,,hard-example|first-draft-translation
+T0647,A group of men is beating a shopkeeper with sticks on Canal Road right now.,en,police,high,Ward 15,text,hard_nokeyword,,hard-example
+T0648,Mill Street இல் ஒரு கடைக்காரரை சிலர் இப்போது கம்புகளால் அடிக்கிறார்கள்.,ta,police,high,Ward 21,text,hard_nokeyword,,hard-example|first-draft-translation
+T0649,Bus Stand Road पर कुछ लोग अभी एक दुकानदार को लाठियों से पीट रहे हैं।,hi,police,high,Ward 7,text,hard_nokeyword,,hard-example|first-draft-translation
+T0650,Anna Main Road la oru kadaikaararai konjam per ippo kambaala adikkiraanga.,tanglish,police,high,Ward 12,text,hard_nokeyword,,hard-example|first-draft-translation
+T0651,The transformer on Library Road is hissing loudly and thick smoke is rising from it.,en,electricity,high,Ward 18,text,hard_nokeyword,,hard-example
+T0652,Green Park Avenue இல் உள்ள மின்மாற்றி பெரும் சத்தத்துடன் அடர்ந்த புகை விடுகிறது.,ta,electricity,high,Ward 18,text,hard_nokeyword,,hard-example|first-draft-translation
+T0653,Station Road का ट्रांसफॉर्मर तेज़ आवाज़ कर रहा है और उससे गाढ़ा धुआँ निकल रहा है।,hi,electricity,high,Ward 18,text,hard_nokeyword,,hard-example|first-draft-translation
+T0654,Temple Road la irukkura transformer periya sathathoda adarndha pugai vittukittu irukku.,tanglish,electricity,high,Ward 12,text,hard_nokeyword,,hard-example|first-draft-translation
+T0655,An elderly man on Gandhi Street collapsed at home and no one has come to help for an hour.,en,health,high,Ward 5,text,hard_nokeyword,,hard-example
+T0656,"Garden Lane இல் ஒரு முதியவர் வீட்டில் மயங்கி விழுந்தார், ஒரு மணி நேரமாக உதவி வரவில்லை.",ta,health,high,Ward 21,text,hard_nokeyword,,hard-example|first-draft-translation
+T0657,Mill Street पर एक बुज़ुर्ग घर में बेहोश हो गए और एक घंटे से कोई मदद नहीं आई।,hi,health,high,Ward 21,text,hard_nokeyword,,hard-example|first-draft-translation
+T0658,"Station Road la oru periyavar veetla mayangi vizhundhutaar, oru mani neramaa yaarum udhavikku varala.",tanglish,health,high,Ward 18,text,hard_nokeyword,,hard-example|first-draft-translation
+T0659,Sewage is flowing into the houses on Temple Road and an old couple cannot leave their room.,en,sanitation,high,Ward 12,text,hard_nokeyword,,hard-example
+T0660,"Market Road இல் வீடுகளுக்குள் கழிவுநீர் புகுந்துவிட்டது, ஒரு முதிய தம்பதி அறையை விட்டு வெளியே வர முடியவில்லை.",ta,sanitation,high,Ward 7,text,hard_nokeyword,,hard-example|first-draft-translation
+T0661,Anna Main Road में घरों के अंदर सीवर का पानी घुस गया है और एक बुज़ुर्ग दंपति कमरे से बाहर नहीं निकल पा रहे।,hi,sanitation,high,Ward 12,text,hard_nokeyword,,hard-example|first-draft-translation
+T0662,"Bazaar Street la veedukkulla kazhivu neer pugundhuduchu, oru vayasaana dhampathi room vittu veliya varamudiyala.",tanglish,sanitation,high,Ward 5,text,hard_nokeyword,,hard-example|first-draft-translation

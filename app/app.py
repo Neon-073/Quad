@@ -16,7 +16,7 @@ import streamlit as st  # noqa: E402
 import streamlit.components.v1 as components  # noqa: E402
 
 import style  # noqa: E402
-from src import auth, db, voice_api  # noqa: E402
+from src import auth, db  # noqa: E402
 from src.models import read_rows  # noqa: E402
 
 _voice_recorder = components.declare_component(
@@ -34,7 +34,7 @@ URGS = ["high", "mid", "low"]
 WARDS = read_rows("wards.csv")
 WARD_NAMES = [w["ward"] for w in WARDS]
 CLERKS = {c["clerk_id"]: c for c in read_rows("clerks.csv")}
-BAR = "#0F4C5C"
+BAR = "#2F63E0"
 
 
 @st.cache_resource(show_spinner="Loading the language model (first time only)...")
@@ -46,6 +46,7 @@ def warm_up():
 
 @st.cache_resource
 def ensure_voice_api():
+    from src import voice_api  # heavy imports (torch) only when the citizen page needs them
     return voice_api.start_background_server()
 
 
@@ -191,7 +192,7 @@ def citizen_home():
                                 key="petition_text",
                                 placeholder="For example: No water supply on Gandhi Street for 5 days, children are suffering.")
             ward = st.selectbox("Ward", ["I don't know"] + WARD_NAMES)
-            go = st.form_submit_button("Analyze & Submit petition", type="primary")
+            go = st.form_submit_button("Submit petition", type="primary")
 
         if go:
             from src.context_classifier import classify_petition
@@ -325,88 +326,64 @@ def analytics():
 
 # ------------------------------------------------------------------ login pages
 def _logout():
+    u = st.session_state.user
     with st.sidebar:
-        u = st.session_state.user
-        st.markdown(f'<div style="margin-bottom:.6rem"><b>{escape(u["display_name"])}</b><br>'
-                    f'<span style="color:#5E6B6F;font-size:.85rem">{escape(u["role"].capitalize())}</span></div>', unsafe_allow_html=True)
+        style.sidebar_brand("Citizens Portal" if u["role"] == "citizen" else "Staff Console", u["display_name"], u["role"].capitalize())
         if st.button("Log out"):
             st.session_state.user = None
             st.rerun()
 
 
-def citizen_login():
-    style.apply()
-    left, right = st.columns([1, 1], gap="large")
+def _login_page(kind):
+    """Both sign-in pages share one layout: top bar, hero text, sign-in card, feature strip."""
+    staff = kind == "staff"
+    style.apply(staff=staff, login=True)
+    style.topbar(kind)
+    left, right = st.columns([1.25, 1], gap="large")
     with left:
-        style.brand_panel("citizen", "Say what is wrong. Watch it get fixed.",
-                          ["Write in English, Tamil, Hindi or a mix",
-                           "Get a tracking ID the moment you file",
-                           "See each step as the ward clerk updates it"])
+        style.hero(kind)
     with right:
-        style.header("Citizen portal", "Sign in", "New here? Create a free account on the second tab.")
-        tab_in, tab_up = st.tabs(["Log in", "Create an account"])
-        with tab_in:
-            with st.form("citizen_in"):
-                user = st.text_input("Username")
-                pw = st.text_input("Password", type="password")
-                if st.form_submit_button("Log in", type="primary"):
-                    try:
-                        st.session_state.user = auth.login(user, pw, allowed_roles=("citizen",))
-                        st.rerun()
-                    except auth.LoginError as e:
-                        st.error(str(e))
-        with tab_up:
-            with st.form("citizen_up"):
-                name = st.text_input("Your name (use a made-up name in this demo)")
-                user = st.text_input("Choose a username")
-                pw = st.text_input("Choose a password (6+ characters)", type="password")
-                if st.form_submit_button("Create account", type="primary"):
-                    try:
-                        auth.create_user(user, pw, "citizen", name)
-                        st.session_state.user = auth.login(user, pw, allowed_roles=("citizen",))
-                        st.rerun()
-                    except auth.LoginError as e:
-                        st.error(str(e))
-        st.page_link(PAGE_STAFF_LOGIN, label="Ward clerk or supervisor? Go to staff login  →")
+        with st.container(border=True):
+            style.signin_head("New clerk? Create an account on the second tab." if staff else "New here? Create a free account on the second tab.")
+            tab_in, tab_up = st.tabs(["Log in", "Create account"])
+            roles = ("clerk", "supervisor") if staff else ("citizen",)
+            with tab_in:
+                with st.form(f"{kind}_in", border=False):
+                    user = st.text_input("Staff username" if staff else "Username", placeholder="Username")
+                    pw = st.text_input("Password", type="password", placeholder="Password")
+                    if st.form_submit_button("Log In  \u2192", type="primary"):
+                        try:
+                            st.session_state.user = auth.login(user, pw, allowed_roles=roles)
+                            st.rerun()
+                        except auth.LoginError as e:
+                            st.error(str(e))
+            with tab_up:
+                with st.form(f"{kind}_up", border=False):
+                    name = st.text_input("Your name (use a made-up name in this demo)")
+                    ward_pick = st.selectbox("Your ward", [f"{c['ward']} ({c['clerk_id']})" for c in CLERKS.values()]) if staff else None
+                    user = st.text_input("Choose a staff username" if staff else "Choose a username")
+                    pw = st.text_input("Choose a password (6+ characters)", type="password")
+                    if st.form_submit_button("Create account", type="primary"):
+                        try:
+                            if staff:
+                                auth.create_staff_account(name, user, pw, ward_pick.split("(")[1].rstrip(")"))
+                            else:
+                                auth.create_user(user, pw, "citizen", name)
+                            st.session_state.user = auth.login(user, pw, allowed_roles=roles)
+                            st.rerun()
+                        except auth.LoginError as e:
+                            st.error(str(e))
+                if staff:
+                    st.caption("New accounts are ward clerks and see only their own ward. Supervisor accounts are created by the project owners.")
+    style.features(kind)
+
+
+def citizen_login():
+    _login_page("citizen")
 
 
 def staff_login():
-    style.apply(staff=True)
-    left, right = st.columns([1, 1], gap="large")
-    with left:
-        style.brand_panel("staff", "Every petition, sorted before you open it.",
-                          ["Urgent petitions come first",
-                           "Repeat complaints are flagged for you",
-                           "The model suggests. You decide."])
-    with right:
-        style.header("Staff portal", "Sign in", "For ward clerks and supervisors. New clerk? Create an account on the second tab.")
-        tab_in, tab_up = st.tabs(["Log in", "Create an account"])
-        with tab_in:
-            with st.form("staff_in"):
-                user = st.text_input("Staff username")
-                pw = st.text_input("Password", type="password")
-                if st.form_submit_button("Log in", type="primary"):
-                    try:
-                        st.session_state.user = auth.login(user, pw, allowed_roles=("clerk", "supervisor"))
-                        st.rerun()
-                    except auth.LoginError as e:
-                        st.error(str(e))
-        with tab_up:
-            with st.form("staff_up"):
-                name = st.text_input("Your name (use a made-up name in this demo)")
-                ward_pick = st.selectbox("Your ward", [f"{c['ward']} ({c['clerk_id']})" for c in CLERKS.values()])
-                user = st.text_input("Choose a staff username")
-                pw = st.text_input("Choose a password (6+ characters)", type="password")
-                if st.form_submit_button("Create staff account", type="primary"):
-                    try:
-                        auth.create_staff_account(name, user, pw, ward_pick.split("(")[1].rstrip(")"))
-                        st.session_state.user = auth.login(user, pw, allowed_roles=("clerk", "supervisor"))
-                        st.rerun()
-                    except auth.LoginError as e:
-                        st.error(str(e))
-            st.caption("New accounts are ward clerks and see only their own ward. Supervisor accounts are created by the project owners.")
-        st.caption("Demo accounts are listed in data/demo_credentials.txt (created when you run scripts/seed_demo.py).")
-        st.page_link(PAGE_CITIZEN_LOGIN, label="Citizen? Go to citizen login  →")
+    _login_page("staff")
 
 
 PAGE_CITIZEN_LOGIN = st.Page(citizen_login, title="Citizen login", url_path="citizen-login", default=True)
@@ -415,7 +392,7 @@ PAGE_STAFF_LOGIN = st.Page(staff_login, title="Staff login", url_path="staff-log
 st.session_state.setdefault("user", None)
 user = st.session_state.user
 if user is None:
-    nav = st.navigation([PAGE_CITIZEN_LOGIN, PAGE_STAFF_LOGIN])
+    nav = st.navigation([PAGE_CITIZEN_LOGIN, PAGE_STAFF_LOGIN], position="hidden")
 elif user["role"] == "citizen":
     nav = st.navigation([st.Page(citizen_home, title="My petitions", url_path="citizen", default=True)])
 elif user["role"] == "clerk":

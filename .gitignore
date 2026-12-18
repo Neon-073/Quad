@@ -19,3 +19,7 @@ PetitionModels/
 
 data/demo_credentials.txt
 .claude/
+
+venv/
+PetitionModels/
+indictrans2/

@@ -77,6 +77,53 @@ DAYS_RE = re.compile(rf"(\d+|{_NUM})\s*{_UNIT}", re.IGNORECASE)
 WEEK_RE = re.compile(r"(?:\b(?:a|one|1)\s+week\b|oru vaaram|ஒரு வாரம்|एक हफ्ते|एक सप्ताह)", re.IGNORECASE)
 ESSENTIAL = ("water", "electricity", "sanitation", "health")
 
+# ---- guarded rule evidence (used by triage(); keyword_predict above is kept only as the v0 baseline) -------------------
+# Strong words describe an act or object that is dangerous by itself. Weak words are often used in harmless ways
+# ("fire station", "emergency exit", "fever camp"), so on their own they only nudge the model a little.
+STRONG_DANGER = ["live wire", "sparking", "electrocut", "weapon", "knife", "armed", "gang", "attacking", "threat",
+                 "unconscious", "bleeding", "outbreak", "collapse", "shock adikk", "மின்கம்பி", "ஆயுத", "தீப்பொறி", "கத்தி",
+                 "மிரட்ட", "உயிருக்கு", "theeppori", "kathi", "aayudh", "uyirukku", "तार लटक", "हथियार", "चिंगारी", "चाकू",
+                 "धमकी", "जान को", "जान पर", "टूटकर"]
+WEAK_DANGER = [k for k in HIGH_KEYWORDS if k not in STRONG_DANGER]
+# a danger word is ignored when it is denied: "no danger", "not dangerous", "nothing serious", "ஆபத்து இல்லை", "कोई खतरा नहीं", "bayam illa"
+_NEG_BEFORE = re.compile(r"(?:\b(?:no|not|nothing|without|never|nor|zero)\b|n't\b|कोई|बिना|illa\b|illai\b)[\s\w\-]{0,18}$", re.IGNORECASE)
+_NEG_AFTER = re.compile(r"^[\w\u0B80-\u0BFF\u0900-\u097F\s]{0,22}?(?:இல்லை|இல்ல|அல்ல|नहीं|नही|\billa\b|\billai\b|\bvendam\b|\bnot needed\b|\bno longer\b)", re.IGNORECASE)
+RULE_WEIGHT = {"strong": 0.40, "duration": 0.35, "vulnerable": 0.30, "weak": 0.15, "request": 0.25}
+
+
+def _is_negated(low, start, end):
+    return bool(_NEG_BEFORE.search(low[max(0, start - 24):start])) or bool(_NEG_AFTER.search(low[end:end + 40]))
+
+
+def _first_unnegated(low, words):
+    for w in words:
+        for m in re.finditer(re.escape(w), low):
+            if not _is_negated(low, m.start(), m.end()):
+                return w
+    return None
+
+
+def rule_evidence(text, dept):
+    """Evidence from the label-guide rules as (urgency, weight, reason), or None. It is added to the model's own
+    probabilities in triage(); it never decides alone, so a stray keyword cannot overrule a confident model."""
+    low = text.lower()
+    days = _days(text)
+    strong = _first_unnegated(low, STRONG_DANGER)
+    if strong:
+        return "high", RULE_WEIGHT["strong"], f"Mentions a danger ('{strong}')"
+    if dept in ESSENTIAL and days >= 4:
+        return "high", RULE_WEIGHT["duration"], f"Essential service ({dept}) missing for {days} days"
+    vulnerable = _first_unnegated(low, VULNERABLE_WORDS)
+    if vulnerable and dept in ESSENTIAL:
+        return "high", RULE_WEIGHT["vulnerable"], "Children, elderly or sick people are affected"
+    weak = _first_unnegated(low, WEAK_DANGER)
+    if weak:
+        return "high", RULE_WEIGHT["weak"], f"Contains a possible danger word ('{weak}')"
+    if _first_unnegated(low, REQUEST_WORDS):
+        return "low", RULE_WEIGHT["request"], "Looks like a request or suggestion"
+    return None
+
+
 _model_cache = {}
 
 
@@ -201,19 +248,26 @@ def triage(text, ward=None, source="text", kind=None):
     if conf < REVIEW_CONFIDENCE:
         review.append(f"low department confidence ({conf:.2f})")
 
-    # urgency: re-run the rules with the final department (some rules only apply to essential services)
-    kw = keyword_predict(text, dept_hint=dept)
-    if kw["rule_fired"] or urg_model is None:
+    # urgency: the model's probabilities, plus guarded rule evidence (see rule_evidence). Rules nudge, they do not decide.
+    ev = rule_evidence(text, dept)
+    if urg_model is None:
+        kw = keyword_predict(text, dept_hint=dept)
         urgency, reason = kw["urgency"], kw["reason"]
-        if urg_model is not None:
-            m_urg = urg_model.predict([text])[0]
-            if m_urg != urgency:
-                review.append(f"rules say {urgency} but model says {m_urg}")
     else:
-        uprobs = urg_model.predict_proba([text])[0]
-        i = uprobs.argmax()
-        urgency = urg_model.classes_[i]
-        reason = f"No danger or duration rule matched; model estimate ({uprobs[i]:.2f})"
+        uprobs = {c: float(p) for c, p in zip(urg_model.classes_, urg_model.predict_proba([text])[0])}
+        model_pick = max(uprobs, key=uprobs.get)
+        score = dict(uprobs)
+        if ev:
+            score[ev[0]] += ev[1]
+        urgency = max(score, key=score.get)
+        if ev and urgency == ev[0]:
+            reason = ev[2] + (" (model agrees)" if model_pick == urgency else " (model leaned " + model_pick + ")")
+        else:
+            reason = f"Model estimate: {urgency} ({uprobs[urgency]:.0%}); no clear danger or duration rule"
+        if ev and ev[0] != model_pick and ev[1] >= 0.25:  # a weak keyword hint alone never sends a petition to review
+            review.append(f"rule hint '{ev[0]}' differs from the model ('{model_pick}')")
+        elif max(uprobs.values()) < 0.45:
+            review.append("urgency model is unsure")
 
     found_ward = _find_ward(text, ward)
     if found_ward is None:

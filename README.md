@@ -18,19 +18,26 @@ flowchart LR
     L -- English / Hindi --> E[Multilingual embeddings model]
     T --> D[Department + confidence]
     E --> D
-    C --> U[Urgency rules + model average] --> R[Urgency + reason]
+    C --> I{Intent check: clear petition?}
+    I -- vague / fragment / not a petition --> Q[Ask the citizen a clarifying question]
+    C --> U[Urgency model + guarded rule evidence] --> R[Urgency + reason]
     C --> W[Ward finder] --> K[Clerk]
     C --> S[Repeat-complaint finder]
     D & R & K & S --> V{Needs review?}
-    V --> DB[(SQLite)]
+    V --> DB[(PostgreSQL / Supabase)]
     DB --> CD[Clerk dashboard]
     DB --> CP[Citizen portal]
 ```
 
 - **Department:** Tamil and Tanglish go to a character n-gram TF-IDF model; English and Hindi go to a pretrained multilingual
   sentence-embeddings model. Both sit under a logistic regression, whose probability is the confidence.
-- **Urgency:** rules written from the label guide (danger, an essential service gone 4+ days, children or elderly affected),
-  in all four languages, give a readable reason. If no rule fires, the average of the two models decides.
+- **Urgency:** the trained urgency model decides. Danger words, an essential service gone 4+ days, and children or elderly
+  affected are only *evidence* added to the model's probabilities, never an override: a negated danger ("no fire, not
+  dangerous") is ignored, and weak words (a hospital or fire station named as a landmark) count for little. If the rule
+  hint and the model disagree, the petition is flagged for a clerk. Every urgency shows its reason.
+- **Intent check:** an E5 + IndicBERT classifier stops "there is a zebra", "help" or "what is the weather" from being routed,
+  and asks one clarifying question instead. It only blocks when it is clearly sure, so real complaints are never stopped by a borderline score.
+- **Voice:** Whisper (faster-whisper, CPU) turns Tamil, Hindi, Telugu or English speech into text for the same pipeline.
 - **Needs review:** low department confidence, unknown ward, or rules and models disagreeing.
 - **Repeats:** same ward, same department, and similar meaning (works across languages).
 - **Two separate portals** with their own login pages: citizens file and track their own petitions; ward clerks work their
@@ -38,23 +45,26 @@ flowchart LR
 
 ## Results (held-out, hand-made test petitions)
 
-| | Main set (195 petitions) | Fresh Tamil/Tanglish set (40) |
-|---|---|---|
-| Department accuracy | **93.3%** | **90.0%** |
-| Urgency accuracy | **81.0%** | **82.5%** |
-| Truly urgent petitions caught | **88.7%** | **88.2%** |
-| Of petitions called urgent, truly urgent | 75.9% | 75.0% |
-| Time per petition (laptop CPU) | about 0.03 s | about 0.03 s |
+| | Main set (195) | Fresh Tamil/Tanglish (40) | Keyword-trap probes (55) |
+|---|---|---|---|
+| Department accuracy | **92.3%** | **90.0%** | **90.9%** |
+| Urgency accuracy | **78.5%** | **77.5%** | **74.5%** |
+| Truly urgent petitions caught | **84.5%** | **88.2%** | 60.0% |
+| Of petitions called urgent, truly urgent | 75.0% | 71.4% | 75.0% |
+| Time per petition (laptop CPU) | about 0.1 s | about 0.1 s | about 0.1 s |
 
-Department accuracy by language on the main set: English 98%, Hindi 93%, Tamil 90%, Tanglish 92%.
+The keyword-trap set (`data/test_adversarial.csv`) holds negated danger words ("no fire, not serious"), misleading landmarks
+(a water leak outside a hospital), requests that sound urgent, and urgent cases with no danger word. With the old override
+rules, urgency on that set was **49%**; the model alone gets 74.5%, and the guarded rules keep that while still explaining the reason.
+We lowered main-set urgent recall from 88.7% to 84.5% to get that robustness, and we think it is the right trade.
+Intent check on 38 hand-written probes: 92% (35/38); it wrongly blocked **0 of 290** clear petitions.
 Repeat-complaint finder (36 duplicate and 36 near-miss pairs): precision 0.82, recall 0.86.
 
-**Honest limits.** Training data is synthetic and repetitive (24 issue types), and its Tamil, Hindi and Tanglish wording
-still needs native-speaker review. Some design choices (language routing, urgency averaging, rule wording) were made after
-seeing test results, so the numbers are slightly optimistic; the held-out sets were never used for training. Urgency is the
-weaker task (mid vs high is a judgement call). Voice and image petitions are not processed by the system itself: the test data
-contains voice transcripts and photo-tagged text, but speech-to-text and OCR are not built. Full detail, error analysis and
-likely questions: [docs/project_explainer.md](docs/project_explainer.md).
+**Honest limits.** Training data is synthetic and repetitive, and its Tamil, Hindi and Tanglish wording still needs
+native-speaker review. The keyword-trap probes and the extra hard training examples were both written by one author (with AI help)
+after we saw the first results, so some overlap exists and the numbers are somewhat optimistic; held-out sets were never used
+for training. Urgency is the weaker task (mid vs high is a judgement call). Speech-to-text works but is not yet measured
+(no word-error-rate test). Image petitions and OCR are not built. Full detail: [docs/project_explainer.md](docs/project_explainer.md).
 
 ## Quick start (Windows PowerShell, Python 3.12)
 

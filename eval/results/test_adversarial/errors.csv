@@ -1,0 +1,16 @@
+id,language,source,text,true_dept,pred_dept,dept_conf,true_urgency,pred_urgency,urgency_reason,review_reasons
+A004,en,text,"The emergency exit sign at the ward office is not lit, please fix at your convenience.",electricity,electricity,0.75,low,mid,Model estimate: mid (47%); no clear danger or duration rule,unknown ward
+A007,en,text,"It is not dangerous but the water tap near the temple drips all day, please fix the washer.",water,water,0.97,low,mid,Model estimate: mid (74%); no clear danger or duration rule,unknown ward
+A009,en,text,"There is no live wire problem anymore, the department fixed it. We only want a new street light on 2nd cross.",electricity,electricity,1.0,low,mid,Model estimate: mid (62%); no clear danger or duration rule,unknown ward
+A010,en,text,The fever clinic board outside the hospital is faded and needs repainting.,health,sanitation,0.59,low,mid,Model estimate: mid (54%); no clear danger or duration rule,unknown ward
+A018,en,text,"The pit in front of the school gate is deep and uncovered, small kids almost slipped in today.",roads,roads,0.96,high,mid,Model estimate: mid (65%); no clear danger or duration rule,unknown ward
+A024,tanglish,text,"School pasanga pogura vazhi la kuzhi moodama irukku, rendu per vizhundhutaanga.",roads,roads,0.76,high,mid,Model estimate: mid (46%); no clear danger or duration rule,unknown ward
+A025,hi,text,"पड़ोस के दो लोग नल का पानी पीने के बाद से अस्पताल में भर्ती हैं, पानी बदबूदार है।",water,water,0.85,high,mid,Model estimate: mid (52%); no clear danger or duration rule,unknown ward
+A026,ta,text,"மின்மாற்றியில் இருந்து புகை வருகிறது, பள்ளி அருகில் உள்ளது.",electricity,electricity,0.65,high,mid,Model estimate: mid (66%); no clear danger or duration rule,unknown ward
+A027,en,text,The open drain beside the primary school has overflowed onto the playground.,sanitation,water,0.43,high,mid,Model estimate: mid (46%); no clear danger or duration rule,low department confidence (0.43); unknown ward
+A031,en,text,Someone stole the copper wire from the transformer last night.,police,electricity,0.82,mid,high,Model estimate: high (73%); no clear danger or duration rule,unknown ward
+A033,en,text,The pipe near the school gate burst and the whole road is flooded.,water,roads,0.54,high,high,Contains a possible danger word ('burst') (model agrees),unknown ward
+A035,en,text,The ambulance route near the market has a huge pothole.,roads,roads,0.9,mid,high,Contains a possible danger word ('ambulance') (model agrees),unknown ward
+A037,tanglish,text,Police station back side la kuppai alla maatranga.,sanitation,sanitation,0.49,mid,low,Model estimate: low (37%); no clear danger or duration rule,low department confidence (0.49); urgency model is unsure; unknown ward
+A050,en,text,Power was cut for four hours last night in our area.,electricity,electricity,0.91,mid,high,Model estimate: high (57%); no clear danger or duration rule,unknown ward
+A053,tanglish,text,"Kuzhai udanju thanni veliya varudhu, road muzhuka vellam.",water,police,0.32,high,mid,Model estimate: mid (38%); no clear danger or duration rule,low department confidence (0.32); urgency model is unsure; unknown ward

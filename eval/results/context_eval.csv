@@ -1,0 +1,21 @@
+set,measure,setting,value
+test_handmade.csv,department_accuracy,w=0.0,0.923
+test_handmade.csv,department_accuracy,w=0.25,0.928
+test_handmade.csv,department_accuracy,w=0.5,0.903
+test_handmade.csv,department_accuracy,w=0.75,0.887
+test_handmade.csv,department_accuracy,w=1.0,0.846
+test_handmade.csv,false_reject,,0/195
+test_fresh.csv,department_accuracy,w=0.0,0.9
+test_fresh.csv,department_accuracy,w=0.25,0.9
+test_fresh.csv,department_accuracy,w=0.5,0.875
+test_fresh.csv,department_accuracy,w=0.75,0.825
+test_fresh.csv,department_accuracy,w=1.0,0.75
+test_fresh.csv,false_reject,,0/40
+test_adversarial.csv,department_accuracy,w=0.0,0.909
+test_adversarial.csv,department_accuracy,w=0.25,0.909
+test_adversarial.csv,department_accuracy,w=0.5,0.927
+test_adversarial.csv,department_accuracy,w=0.75,0.891
+test_adversarial.csv,department_accuracy,w=1.0,0.855
+test_adversarial.csv,false_reject,,0/55
+test_intent.csv,intent_accuracy,,0.921
+all petition sets,false_reject_rate,,0.0

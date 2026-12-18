@@ -170,7 +170,8 @@ def train_and_evaluate():
     torch.manual_seed(SEED)
 
     base_rows = _load_base_train()
-    all_rows = base_rows + CONTRASTIVE_EXAMPLES
+    from .make_intent import build as intent_rows
+    all_rows = base_rows + CONTRASTIVE_EXAMPLES + intent_rows()
     texts = [r[0] for r in all_rows]
     intents = [r[1] for r in all_rows]
     depts = [r[2] for r in all_rows]

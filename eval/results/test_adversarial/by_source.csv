@@ -1,0 +1,10 @@
+system,source,n,dept_accuracy,urgency_accuracy
+keyword_rules_v0,text,55,0.818,0.4
+tfidf_lr_only,text,55,0.891,0.727
+embeddings_lr_only,text,55,0.855,0.727
+tfidf_plus_rules,text,55,0.891,0.727
+emb_plus_rules,text,55,0.855,0.745
+avg_plus_rules,text,55,0.945,0.745
+avg_model_only,text,55,0.945,0.727
+hybrid_model_only,text,55,0.909,0.745
+FINAL_hybrid_plus_rules,text,55,0.909,0.745

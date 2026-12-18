@@ -1,0 +1,56 @@
+id,text,language,department,urgency,ward,source,notes
+A001,"Please do not worry, there is no danger, but the street light near the park has been out since last night.",en,electricity,mid,,text,keyword-trap probe: negated danger word; Tamil/Hindi need native review
+A002,"The fire station road has a few small potholes, nothing serious, kindly repair when possible.",en,roads,mid,,text,keyword-trap probe: fire/serious as non-danger; Tamil/Hindi need native review
+A003,Request to organise a fever screening health camp at the community hall next month.,en,health,low,,text,keyword-trap probe: fever in a request; Tamil/Hindi need native review
+A004,"The emergency exit sign at the ward office is not lit, please fix at your convenience.",en,electricity,low,,text,keyword-trap probe: emergency as a noun; Tamil/Hindi need native review
+A005,"No emergency, just a suggestion to place two more dustbins near the bus stand.",en,sanitation,low,,text,keyword-trap probe: negated emergency; Tamil/Hindi need native review
+A006,Thank you for fixing the manhole cover last week. Please also repaint the zebra crossing nearby.,en,roads,low,,text,keyword-trap probe: manhole in thanks; Tamil/Hindi need native review
+A007,"It is not dangerous but the water tap near the temple drips all day, please fix the washer.",en,water,low,,text,keyword-trap probe: negated danger; Tamil/Hindi need native review
+A008,"Water pressure is low in the evenings, nothing urgent.",en,water,low,,text,keyword-trap probe: negated urgency; Tamil/Hindi need native review
+A009,"There is no live wire problem anymore, the department fixed it. We only want a new street light on 2nd cross.",en,electricity,low,,text,keyword-trap probe: resolved danger word; Tamil/Hindi need native review
+A010,The fever clinic board outside the hospital is faded and needs repainting.,en,health,low,,text,keyword-trap probe: fever clinic signboard; Tamil/Hindi need native review
+A011,"Bayam illa, aana street light 2 naala eriyala, konjam paarunga.",tanglish,electricity,mid,,text,keyword-trap probe: negated danger (tanglish); Tamil/Hindi need native review
+A012,"Dustbin venum Gandhi street la, urgent illa, summa request dhaan.",tanglish,sanitation,low,,text,keyword-trap probe: negated urgency (tanglish); Tamil/Hindi need native review
+A013,"कोई खतरा नहीं है, बस पार्क के पास की स्ट्रीट लाइट दो दिन से बंद है।",hi,electricity,mid,,text,keyword-trap probe: negated danger (hindi); Tamil/Hindi need native review
+A014,"अनुरोध है कि बाज़ार में दो और डस्टबिन लगाए जाएँ, कोई जल्दी नहीं।",hi,sanitation,low,,text,keyword-trap probe: request (hindi); Tamil/Hindi need native review
+A015,"ஆபத்து எதுவும் இல்லை, ஆனால் பூங்கா அருகே தெருவிளக்கு இரண்டு நாட்களாக எரியவில்லை.",ta,electricity,mid,,text,keyword-trap probe: negated danger (tamil); Tamil/Hindi need native review
+A016,"மருத்துவ முகாம் ஒன்று நடத்த வேண்டுகிறேன், அவசரம் இல்லை.",ta,health,low,,text,keyword-trap probe: request (tamil); Tamil/Hindi need native review
+A017,My grandmother is on oxygen at home and the power has been off since yesterday morning.,en,electricity,high,,text,"keyword-trap probe: urgent, no danger keyword; Tamil/Hindi need native review"
+A018,"The pit in front of the school gate is deep and uncovered, small kids almost slipped in today.",en,roads,high,,text,"keyword-trap probe: urgent, no danger keyword; Tamil/Hindi need native review"
+A019,"Tap water has been black and foul since last Monday, three neighbours are in hospital with vomiting.",en,water,high,,text,"keyword-trap probe: urgent, no danger keyword; Tamil/Hindi need native review"
+A020,A huge branch has crashed onto the road and a scooter rider is lying under it.,en,roads,high,,text,"keyword-trap probe: urgent, no danger keyword; Tamil/Hindi need native review"
+A021,Some men with iron rods are chasing shopkeepers on Market Road right now.,en,police,high,,text,"keyword-trap probe: urgent, no danger keyword; Tamil/Hindi need native review"
+A022,The transformer near the school is making loud bangs and smoke is coming out of it.,en,electricity,high,,text,"keyword-trap probe: urgent, no danger keyword; Tamil/Hindi need native review"
+A023,"Enga paatti romba mudiyama irukanga, 3 naala current illa, oxygen machine odala.",tanglish,electricity,high,,text,"keyword-trap probe: urgent, no danger keyword; Tamil/Hindi need native review"
+A024,"School pasanga pogura vazhi la kuzhi moodama irukku, rendu per vizhundhutaanga.",tanglish,roads,high,,text,"keyword-trap probe: urgent, no danger keyword; Tamil/Hindi need native review"
+A025,"पड़ोस के दो लोग नल का पानी पीने के बाद से अस्पताल में भर्ती हैं, पानी बदबूदार है।",hi,water,high,,text,"keyword-trap probe: urgent, no danger keyword; Tamil/Hindi need native review"
+A026,"மின்மாற்றியில் இருந்து புகை வருகிறது, பள்ளி அருகில் உள்ளது.",ta,electricity,high,,text,"keyword-trap probe: urgent, no danger keyword; Tamil/Hindi need native review"
+A027,The open drain beside the primary school has overflowed onto the playground.,en,sanitation,high,,text,keyword-trap probe: children affected; Tamil/Hindi need native review
+A028,The road leading to the government hospital is full of potholes.,en,roads,mid,,text,keyword-trap probe: landmark: hospital; Tamil/Hindi need native review
+A029,Garbage is piled up behind the police station and is not being collected.,en,sanitation,mid,,text,keyword-trap probe: landmark: police station; Tamil/Hindi need native review
+A030,The street light outside the water tank is not working.,en,electricity,mid,,text,keyword-trap probe: landmark: water tank; Tamil/Hindi need native review
+A031,Someone stole the copper wire from the transformer last night.,en,police,mid,,text,keyword-trap probe: theft of electrical items; Tamil/Hindi need native review
+A032,The drain near the clinic is blocked and sewage is spilling onto the road.,en,sanitation,mid,,text,keyword-trap probe: landmark: clinic; Tamil/Hindi need native review
+A033,The pipe near the school gate burst and the whole road is flooded.,en,water,high,,text,keyword-trap probe: burst pipe flooding; Tamil/Hindi need native review
+A034,Loud music from the wedding hall opposite the hospital continues past midnight.,en,police,low,,text,keyword-trap probe: landmark: hospital; Tamil/Hindi need native review
+A035,The ambulance route near the market has a huge pothole.,en,roads,mid,,text,keyword-trap probe: ambulance as a landmark; Tamil/Hindi need native review
+A036,Hospital pakkathula irukkura road la romba kuzhi irukku.,tanglish,roads,mid,,text,keyword-trap probe: landmark (tanglish); Tamil/Hindi need native review
+A037,Police station back side la kuppai alla maatranga.,tanglish,sanitation,mid,,text,keyword-trap probe: landmark (tanglish); Tamil/Hindi need native review
+A038,अस्पताल के सामने वाली सड़क पर बड़े गड्ढे हैं।,hi,roads,mid,,text,keyword-trap probe: landmark (hindi); Tamil/Hindi need native review
+A039,पानी की टंकी के पास की स्ट्रीट लाइट खराब है।,hi,electricity,mid,,text,keyword-trap probe: landmark (hindi); Tamil/Hindi need native review
+A040,மருத்துவமனைக்குச் செல்லும் சாலையில் பெரிய பள்ளங்கள் உள்ளன.,ta,roads,mid,,text,keyword-trap probe: landmark (tamil); Tamil/Hindi need native review
+A041,போலீஸ் நிலையம் பின்புறம் குப்பை அள்ளப்படவில்லை.,ta,sanitation,mid,,text,keyword-trap probe: landmark (tamil); Tamil/Hindi need native review
+A042,The pothole near the school is not dangerous but irritating.,en,roads,mid,,text,keyword-trap probe: negated danger; Tamil/Hindi need native review
+A043,We request a dengue awareness camp for our colony.,en,health,low,,text,keyword-trap probe: dengue in a request; Tamil/Hindi need native review
+A044,"My water bill looks too high, please check the meter.",en,water,low,,text,keyword-trap probe: not a service failure; Tamil/Hindi need native review
+A045,Please remove the toy gun shop board that blocks the footpath.,en,roads,low,,text,"keyword-trap probe: weapon word, not a weapon; Tamil/Hindi need native review"
+A046,"The patrol vehicle has not visited our lane, we request a night patrol.",en,police,low,,text,keyword-trap probe: request; Tamil/Hindi need native review
+A047,The garbage truck has not come for six days and the whole street stinks.,en,sanitation,high,,text,keyword-trap probe: essential service 6 days; Tamil/Hindi need native review
+A048,The garbage truck skipped our street this morning.,en,sanitation,mid,,text,keyword-trap probe: single miss; Tamil/Hindi need native review
+A049,"Water was off for five minutes this morning, please check the valve.",en,water,low,,text,"keyword-trap probe: minutes, not days; Tamil/Hindi need native review"
+A050,Power was cut for four hours last night in our area.,en,electricity,mid,,text,"keyword-trap probe: hours, not days; Tamil/Hindi need native review"
+A051,The street light at the corner flickers sometimes.,en,electricity,low,,text,keyword-trap probe: minor; Tamil/Hindi need native review
+A052,There has been no water for two days in our lane.,en,water,mid,,text,keyword-trap probe: two days; Tamil/Hindi need native review
+A053,"Kuzhai udanju thanni veliya varudhu, road muzhuka vellam.",tanglish,water,high,,text,keyword-trap probe: burst pipe flooding; Tamil/Hindi need native review
+A054,"Wire hanging low over the children's playground, it touches the swing.",en,electricity,high,,text,keyword-trap probe: danger + children; Tamil/Hindi need native review
+A055,"There is a zebra crossing near our school, it needs fresh paint.",en,roads,low,,text,keyword-trap probe: zebra crossing; Tamil/Hindi need native review

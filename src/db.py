@@ -11,6 +11,8 @@ corrections (a log of every time a clerk overruled the model, which is exactly t
 """
 import json
 import os
+import threading
+import time
 from datetime import datetime
 from pathlib import Path
 
@@ -30,11 +32,24 @@ ROOT = Path(__file__).resolve().parent.parent
 DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://postgres:postgres@localhost:5432/arziflow")
 # Stricter than the 0.40 chosen on the pair test: with a whole database there are many more look-alikes to confuse
 # the finder, so the dashboard only shows strong matches. (A judgement call, not tuned on the test set.)
-DB_MIN_SCORE = 0.55
+DB_MIN_SCORE = 0.65
+# The embedding model scores unrelated Tamil/Telugu sentences as near-identical when they share a street name, so a pair that
+# involves those scripts (or Tanglish) must clear a higher bar. Real repeats score about 0.7 and above (cross-language ones ~0.95).
+LANG_MIN_SCORE = {"ta": 0.85, "te": 0.85, "tanglish": 0.75}
+
+
+def min_repeat_score(*langs):
+    from .duplicates import threshold
+    return max([threshold(), DB_MIN_SCORE] + [LANG_MIN_SCORE.get(l, 0.0) for l in langs])
 STATUSES = ["New", "In progress", "Resolved"]
 URGENCY_ORDER = {"high": 0, "mid": 1, "low": 2}
 
 _initialized = False
+# every column except the embedding blob: over a hosted database the blob made each list or lookup about 3 s slower
+LIST_COLS = ('id, created_at, text, language, petitioner, ward, issue, source, department, dept_confidence, urgency, urgency_reason, '
+             'needs_review, review_reasons, "similar", duplicate_of, clerk_id, model_version, owner, status, final_department, '
+             'final_urgency, confirmed_by, note, original_text, processed_text, predicted_category, classification_status, '
+             'clarification_question, clarification_response, manual_correction')
 
 SCHEMA_STATEMENTS = [
     """
@@ -79,6 +94,12 @@ SCHEMA_STATEMENTS = [
     "CREATE INDEX IF NOT EXISTS idx_petitions_ward_dept ON petitions(ward, department)",
     "CREATE INDEX IF NOT EXISTS idx_petitions_clerk ON petitions(clerk_id)",
     "CREATE INDEX IF NOT EXISTS idx_petitions_status ON petitions(classification_status)",
+    # Supabase publishes every table in the public schema through its REST API. Row-level security with no policies
+    # blocks that public route completely; this app connects as the database owner, which is not affected.
+    "ALTER TABLE petitions ENABLE ROW LEVEL SECURITY",
+    "ALTER TABLE users ENABLE ROW LEVEL SECURITY",
+    "ALTER TABLE settings ENABLE ROW LEVEL SECURITY",
+    "ALTER TABLE corrections ENABLE ROW LEVEL SECURITY",
 ]
 
 
@@ -95,8 +116,55 @@ def _ensure_database():
             con.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(dbname)))
 
 
+_shared = None
+_last_used = 0.0
+_lock = threading.RLock()
+IDLE_PING_SECONDS = 45  # hosted databases drop idle connections; re-check one that has been quiet for a while
+
+
+class _Session:
+    """Reuses ONE connection per process. Opening a hosted (Supabase) connection costs about 3 s and every query is a
+    network round trip, so connecting per call made each page take tens of seconds. Same usage as before:
+    `with connect() as con:` commits on success and rolls back on error, but does not close the connection."""
+
+    def __enter__(self):
+        global _shared, _last_used
+        _lock.acquire()
+        try:
+            if _shared is not None and not _shared.closed and time.time() - _last_used > IDLE_PING_SECONDS:
+                try:
+                    _shared.execute("SELECT 1")
+                    _shared.commit()
+                except Exception:
+                    _shared = None
+            if _shared is None or _shared.closed:
+                _shared = psycopg.connect(DATABASE_URL, row_factory=dict_row)
+            return _shared
+        except BaseException:
+            _lock.release()
+            raise
+
+    def __exit__(self, exc_type, exc, tb):
+        global _shared, _last_used
+        try:
+            if exc_type is None:
+                _shared.commit()
+            else:
+                _shared.rollback()
+            _last_used = time.time()
+        except Exception:
+            try:
+                _shared.close()
+            except Exception:
+                pass
+            _shared = None
+        finally:
+            _lock.release()
+        return False
+
+
 def connect():
-    return psycopg.connect(DATABASE_URL, row_factory=dict_row)
+    return _Session()
 
 
 def init():
@@ -105,15 +173,13 @@ def init():
         return
     try:
         with connect() as con:
-            for stmt in SCHEMA_STATEMENTS:
-                con.execute(stmt)
+            con.execute(";\n".join(s.strip() for s in SCHEMA_STATEMENTS))  # one round trip, not 18
     except psycopg.OperationalError as exc:
         if "does not exist" not in str(exc):
             raise
         _ensure_database()
         with connect() as con:
-            for stmt in SCHEMA_STATEMENTS:
-                con.execute(stmt)
+            con.execute(";\n".join(s.strip() for s in SCHEMA_STATEMENTS))
     _initialized = True
 
 
@@ -122,7 +188,7 @@ def _next_id(con, year):
     return f"ARZ-{year}-{n:04d}"
 
 
-def _db_duplicates(con, emb, ward, department, k=3, exclude_id=None):
+def _db_duplicates(con, emb, ward, department, k=3, exclude_id=None, language=None):
     """Earlier petitions in the DB, same ward and department, whose meaning is close enough."""
     from .duplicates import threshold
     rows = con.execute(
@@ -135,7 +201,7 @@ def _db_duplicates(con, emb, ward, department, k=3, exclude_id=None):
         if r["id"] == exclude_id:
             continue
         score = float(np.frombuffer(r["embedding"], dtype="float32") @ emb)
-        if score >= max(threshold(), DB_MIN_SCORE):
+        if score >= min_repeat_score(language, r.get("language")):
             out.append({"id": r["id"], "score": round(score, 2), "text": r["text"]})
     return sorted(out, key=lambda x: -x["score"])[:k]
 
@@ -166,7 +232,7 @@ def save_classified_petition(
         review_reasons.append("unknown ward")
 
     with connect() as con:
-        similar = _db_duplicates(con, emb, c["ward"], confirmed_dept) if (emb is not None and c.get("ward") and confirmed_dept) else []
+        similar = _db_duplicates(con, emb, c["ward"], confirmed_dept, language=c.get("language")) if (emb is not None and c.get("ward") and confirmed_dept) else []
         pid = _next_id(con, when[:4])
         con.execute(
             "INSERT INTO petitions (id, created_at, text, language, petitioner, ward, issue, source, department, "
@@ -205,7 +271,7 @@ def submit(text, ward=None, source="text", petitioner=None, created_at=None, own
     emb = embed([t["text"]])[0]
     when = created_at or datetime.now().isoformat(timespec="seconds")
     with connect() as con:
-        similar = _db_duplicates(con, emb, t["extracted"]["location"], t["department"]) if t["extracted"]["location"] else []
+        similar = _db_duplicates(con, emb, t["extracted"]["location"], t["department"], language=t["language"]) if t["extracted"]["location"] else []
         pid = _next_id(con, when[:4])
         con.execute(
             "INSERT INTO petitions (id, created_at, text, language, petitioner, ward, issue, source, department, "
@@ -235,14 +301,14 @@ def _row(r):
 def get(pid):
     init()
     with connect() as con:
-        r = con.execute("SELECT * FROM petitions WHERE id = %s", (pid.strip().upper(),)).fetchone()
+        r = con.execute(f"SELECT {LIST_COLS} FROM petitions WHERE id = %s", (pid.strip().upper(),)).fetchone()
     return _row(r) if r else None
 
 
 def list_petitions(clerk_id=None, status=None, department=None, urgency=None, needs_review=None, owner=None):
     """Newest first, then urgent first. Filters are optional. Department and urgency use the clerk's final answer if set."""
     init()
-    q, args = "SELECT * FROM petitions WHERE 1=1", []
+    q, args = f"SELECT {LIST_COLS} FROM petitions WHERE 1=1", []
     if clerk_id:
         q += " AND clerk_id = %s"; args.append(clerk_id)
     if owner:

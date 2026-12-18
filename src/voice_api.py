@@ -5,14 +5,13 @@ import time
 
 from typing import Optional
 
-from fastapi import FastAPI, File, UploadFile
+from fastapi import FastAPI, File, Form, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
-from .context_classifier import classify_petition
-from .voice import inspect_local_models, transcribe_audio
+from .voice import WHISPER_SIZE, get_whisper_model, inspect_local_models, transcribe_audio
 
 app = FastAPI(title="ARZIFLOW Voice Transcription API")
 
@@ -29,16 +28,16 @@ app.add_middleware(
 def health():
     return {
         "status": "ok",
-        "whisper_model": "base",
+        "whisper_model": WHISPER_SIZE,
         "compute_type": "int8",
         "local_models": inspect_local_models(),
     }
 
 
 @app.post("/api/transcribe")
-async def transcribe_endpoint(file: UploadFile = File(...)):
+async def transcribe_endpoint(file: UploadFile = File(...), language: Optional[str] = Form(None)):
     data = await file.read()
-    result = await run_in_threadpool(transcribe_audio, data, file.filename or "recording.webm")
+    result = await run_in_threadpool(transcribe_audio, data, file.filename or "recording.webm", language)
     status_code = 200 if result["success"] else 400
     return JSONResponse(content=result, status_code=status_code)
 
@@ -52,6 +51,7 @@ class ClassifyRequest(BaseModel):
 
 @app.post("/api/classify")
 async def classify_endpoint(req: ClassifyRequest):
+    from .context_classifier import classify_petition  # imported here: torch is slow to load
     result = await run_in_threadpool(
         classify_petition,
         req.text,
@@ -68,6 +68,19 @@ def _port_open(host: str, port: int) -> bool:
         return s.connect_ex((host, port)) == 0
 
 
+def _warm_up():
+    """Load the language models in the background so the first petition and the first recording are not slow."""
+    try:
+        from .context_classifier import classify_petition
+        classify_petition("warm up petition about the street light")
+    except Exception:
+        pass
+    try:
+        get_whisper_model()
+    except Exception:
+        pass
+
+
 def start_background_server(host: str = "127.0.0.1", port: int = 8000) -> str:
     """Start uvicorn in a daemon thread if not already listening on host:port."""
     url = f"http://{host}:{port}"
@@ -80,6 +93,7 @@ def start_background_server(host: str = "127.0.0.1", port: int = 8000) -> str:
     server = uvicorn.Server(config)
     thread = threading.Thread(target=server.run, daemon=True, name="voice-api-server")
     thread.start()
+    threading.Thread(target=_warm_up, daemon=True, name="warm-up").start()
 
     for _ in range(30):
         if _port_open(host, port):

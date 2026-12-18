@@ -32,15 +32,51 @@ _whisper_lock = threading.Lock()
 _whisper_model = None
 
 
+WHISPER_SIZE = os.getenv("WHISPER_MODEL", "small")  # "base" is too weak for Tamil, Hindi and Telugu; "small" is the CPU sweet spot
+SUPPORTED = ("en", "ta", "hi", "te")  # the petition languages; detection is restricted to these
+# A short domain hint in each language helps Whisper spell civic words (street light, drain, ward) correctly.
+PROMPTS = {
+    "en": "A citizen petition about water supply, roads, electricity, street lights, garbage, drains, health or police.",
+    "ta": "குடிநீர், சாலை, மின்சாரம், தெருவிளக்கு, குப்பை, சாக்கடை, சுகாதாரம், காவல்துறை தொடர்பான குடிமக்கள் மனு.",
+    "hi": "पानी, सड़क, बिजली, स्ट्रीट लाइट, कचरा, नाली, स्वास्थ्य या पुलिस के बारे में नागरिक की शिकायत।",
+    "te": "నీరు, రోడ్డు, విద్యుత్, వీధి దీపం, చెత్త, డ్రైనేజీ, ఆరోగ్యం లేదా పోలీసు గురించి పౌర ఫిర్యాదు.",
+}
+MIN_SECONDS = 0.6
+
+
 def get_whisper_model():
-    """Load and cache the faster-whisper base multilingual model on CPU (INT8)."""
+    """Load and cache faster-whisper on CPU (INT8). Uses PetitionModels/whisper-<size> when it exists, else downloads."""
     global _whisper_model
     if _whisper_model is None:
         with _whisper_lock:
             if _whisper_model is None:
                 from faster_whisper import WhisperModel
-                _whisper_model = WhisperModel("base", device="cpu", compute_type="int8")
+                local = PETITION_MODELS_DIR / f"whisper-{WHISPER_SIZE}"
+                # Use the local copy when it is complete. Otherwise fall back to "base" so a missing file never blocks the demo.
+                source = str(local) if (local / "model.bin").is_file() else ("base" if WHISPER_SIZE == "small" else WHISPER_SIZE)
+                _whisper_model = WhisperModel(source, device="cpu", compute_type="int8", cpu_threads=max(2, (os.cpu_count() or 4) // 2))
     return _whisper_model
+
+
+def _prepare(audio: np.ndarray) -> np.ndarray:
+    """Browser microphones are often quiet. Remove DC offset, then scale so the loudest part sits near 0.9."""
+    audio = audio - float(np.mean(audio))
+    peak = float(np.max(np.abs(audio))) if audio.size else 0.0
+    if 1e-4 < peak < 0.6:
+        audio = audio * (0.9 / peak)
+    return np.clip(audio, -1.0, 1.0).astype(np.float32, copy=False)
+
+
+def _pick_language(model, audio, forced=None):
+    """Return (language, probability, was_forced). Auto-detection only chooses among our supported languages, because
+    short clips of Tamil are otherwise often labelled Malayalam or Kannada, and the wrong language ruins the text."""
+    if forced in SUPPORTED:
+        return forced, 1.0, True
+    _, _, all_probs = model.detect_language(audio, language_detection_segments=2)
+    probs = {l: p for l, p in all_probs if l in SUPPORTED}
+    total = sum(probs.values()) or 1.0
+    best = max(probs, key=probs.get)
+    return best, probs[best] / total, False
 
 
 def inspect_local_models():
@@ -78,7 +114,7 @@ def _decode_audio_to_16k_mono(path: str) -> np.ndarray:
     return np.concatenate(chunks).astype(np.float32, copy=False)
 
 
-def transcribe_audio(file_bytes: bytes, filename: str = "recording.webm") -> dict:
+def transcribe_audio(file_bytes: bytes, filename: str = "recording.webm", language: str = None) -> dict:
     """Transcribe audio bytes with faster-whisper (multilingual, preserves original language)."""
     t0 = time.perf_counter()
     if not file_bytes:
@@ -133,36 +169,44 @@ def transcribe_audio(file_bytes: bytes, filename: str = "recording.webm") -> dic
                 "error": "Audio recording is empty.",
             }
 
+        if audio.size < MIN_SECONDS * 16000:
+            return {
+                "success": False, "transcription": "", "detected_language": None, "language_name": None,
+                "language_probability": 0.0, "processing_time": round(time.perf_counter() - t0, 3),
+                "error": "The recording is too short. Please speak for at least a second.",
+            }
+        audio = _prepare(audio)
         model = get_whisper_model()
+        lang, lang_prob, forced = _pick_language(model, audio, (language or "").lower() or None)
         segments, info = model.transcribe(
             audio,
-            task="transcribe",  # preserve original spoken language
+            task="transcribe",  # keep the language that was spoken
+            language=lang,
             beam_size=5,
             vad_filter=True,
+            vad_parameters=dict(threshold=0.35, min_silence_duration_ms=700, speech_pad_ms=400),
+            condition_on_previous_text=False,  # stops one bad phrase from repeating through the whole text
+            initial_prompt=PROMPTS[lang],
+            temperature=[0.0, 0.2, 0.4],
+            compression_ratio_threshold=2.2,
+            no_speech_threshold=0.6,
         )
         text = " ".join(seg.text.strip() for seg in segments if seg.text.strip()).strip()
+        if text.strip(" .।") == PROMPTS[lang].strip(" .।"):
+            text = ""  # Whisper sometimes echoes its hint when there is no speech
         elapsed = round(time.perf_counter() - t0, 3)
 
         if not text:
             return {
-                "success": False,
-                "transcription": "",
-                "detected_language": getattr(info, "language", None),
-                "language_name": LANGUAGE_NAMES.get(getattr(info, "language", ""), getattr(info, "language", None)),
-                "language_probability": round(float(getattr(info, "language_probability", 0.0)), 4),
-                "processing_time": elapsed,
-                "error": "No speech detected in the audio. Please try speaking clearly.",
+                "success": False, "transcription": "", "detected_language": lang,
+                "language_name": LANGUAGE_NAMES.get(lang, lang), "language_probability": round(lang_prob, 4),
+                "processing_time": elapsed, "error": "No speech detected in the audio. Please try speaking clearly.",
             }
 
-        lang = info.language
         return {
-            "success": True,
-            "transcription": text,
-            "detected_language": lang,
-            "language_name": LANGUAGE_NAMES.get(lang, lang),
-            "language_probability": round(float(info.language_probability), 4),
-            "processing_time": elapsed,
-            "error": None,
+            "success": True, "transcription": text, "detected_language": lang,
+            "language_name": LANGUAGE_NAMES.get(lang, lang), "language_probability": round(lang_prob, 4),
+            "language_forced": forced, "processing_time": elapsed, "error": None,
         }
     except Exception as exc:
         return {

@@ -1,0 +1,39 @@
+id,text,language,intent,notes
+I001,What is the weather like in Chennai tomorrow?,en,unrelated,hand-written intent probe; labels are one author's judgement
+I002,Please recommend a good biryani restaurant near the beach.,en,unrelated,hand-written intent probe; labels are one author's judgement
+I003,Who won the cricket match yesterday?,en,unrelated,hand-written intent probe; labels are one author's judgement
+I004,"Happy birthday to my sister, God bless her!",en,unrelated,hand-written intent probe; labels are one author's judgement
+I005,"My phone screen is cracked, where can I get it repaired?",en,unrelated,hand-written intent probe; labels are one author's judgement
+I006,Which movie should I watch tonight?,en,unrelated,hand-written intent probe; labels are one author's judgement
+I007,I need a loan to start a small shop.,en,unrelated,hand-written intent probe; labels are one author's judgement
+I008,என் மகனுக்கு கணிதம் சொல்லிக்கொடுக்க ஒரு ஆசிரியர் வேண்டும்.,ta,unrelated,hand-written intent probe; labels are one author's judgement
+I009,"मुझे एक नई नौकरी चाहिए, कोई सुझाव दीजिए।",hi,unrelated,hand-written intent probe; labels are one author's judgement
+I010,"Movie ticket kidaikkuma, yaaravadhu sollunga.",tanglish,unrelated,hand-written intent probe; labels are one author's judgement
+I011,help,en,incomplete,hand-written intent probe; labels are one author's judgement
+I012,urgent please,en,incomplete,hand-written intent probe; labels are one author's judgement
+I013,complaint,en,incomplete,hand-written intent probe; labels are one author's judgement
+I014,hello sir,en,incomplete,hand-written intent probe; labels are one author's judgement
+I015,problem,en,incomplete,hand-written intent probe; labels are one author's judgement
+I016,தண்ணீர்,ta,incomplete,hand-written intent probe; labels are one author's judgement
+I017,पानी,hi,incomplete,hand-written intent probe; labels are one author's judgement
+I018,madam,en,incomplete,hand-written intent probe; labels are one author's judgement
+I019,There is a problem near the school.,en,ambiguous,hand-written intent probe; labels are one author's judgement
+I020,Something is wrong on our street.,en,ambiguous,hand-written intent probe; labels are one author's judgement
+I021,Issue near the temple road.,en,ambiguous,hand-written intent probe; labels are one author's judgement
+I022,The place near the bus stand is bad.,en,ambiguous,hand-written intent probe; labels are one author's judgement
+I023,Please look at the corner near the market.,en,ambiguous,hand-written intent probe; labels are one author's judgement
+I024,Enga area la oru problem irukku.,tanglish,ambiguous,hand-written intent probe; labels are one author's judgement
+I025,हमारे यहाँ कुछ गड़बड़ है।,hi,ambiguous,hand-written intent probe; labels are one author's judgement
+I026,எங்கள் பகுதியில் ஒரு பிரச்சனை உள்ளது.,ta,ambiguous,hand-written intent probe; labels are one author's judgement
+I027,There is a pole near my house.,en,ambiguous,hand-written intent probe; labels are one author's judgement
+I028,Please check the thing next to the hospital.,en,ambiguous,hand-written intent probe; labels are one author's judgement
+I029,Garbage has not been collected on Nehru Road for four days.,en,valid_petition,hand-written intent probe; labels are one author's judgement
+I030,The water pipe near the market has burst and is leaking badly.,en,valid_petition,hand-written intent probe; labels are one author's judgement
+I031,Street light on Anna Salai opposite the bank is not working.,en,valid_petition,hand-written intent probe; labels are one author's judgement
+I032,There is a deep pothole on Temple Street where bikes keep slipping.,en,valid_petition,hand-written intent probe; labels are one author's judgement
+I033,Thieves broke into two shops on Market Road last night.,en,valid_petition,hand-written intent probe; labels are one author's judgement
+I034,"Mosquito breeding in the stagnant drain beside our colony, many people have fever.",en,valid_petition,hand-written intent probe; labels are one author's judgement
+I035,"Gandhi Street la moonu naala kuppai edukkala, romba smell adikkuthu.",tanglish,valid_petition,hand-written intent probe; labels are one author's judgement
+I036,நேரு சாலையில் நான்கு நாட்களாக தண்ணீர் வரவில்லை.,ta,valid_petition,hand-written intent probe; labels are one author's judgement
+I037,हमारी गली की स्ट्रीट लाइट कई दिनों से बंद है।,hi,valid_petition,hand-written intent probe; labels are one author's judgement
+I038,पानी की पाइपलाइन फट गई है और सड़क पर पानी भर गया है।,hi,valid_petition,hand-written intent probe; labels are one author's judgement

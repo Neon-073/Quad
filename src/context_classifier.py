@@ -15,7 +15,9 @@ from .config import (
     CONTEXT_MODEL_PATH,
     E5_SIMILARITY_MIN,
     E5_SMALL_DIR,
+    ENSEMBLE_CONTEXT_WEIGHT,
     INDIC_BERT_DIR,
+    INTENT_MIN_CONFIDENCE,
 )
 from .text_utils import clean_text, short_issue
 
@@ -73,6 +75,29 @@ def _encode_single(text: str):
     return np.hstack([e5_vec, ib_vec]).astype(np.float32), e5_vec[0]
 
 
+def context_scores(text: str) -> dict:
+    """Raw scores from the E5 + IndicBERT classifier: intent probabilities, department probabilities, E5 vector."""
+    bundle = _get_bundle()
+    feat, e5_vec = _encode_single(text)
+    intent_p = dict(zip(bundle["intent_classes"], (float(p) for p in bundle["intent_clf"].predict_proba(feat)[0])))
+    dept_p = dict(zip(bundle["dept_classes"], (float(p) for p in bundle["dept_clf"].predict_proba(feat)[0])))
+    return {"intent": intent_p, "dept": dept_p, "e5": e5_vec, "version": bundle["version"]}
+
+
+def blended_department(text: str, ctx_dept: dict, w: float = None):
+    """Average the language-aware TF-IDF/embedding hybrid with the context classifier. w = weight of the context model."""
+    from .triage import _model
+    w = ENSEMBLE_CONTEXT_WEIGHT if w is None else w
+    hybrid = _model("department", "hybrid")
+    if hybrid is None or w >= 1.0:
+        probs = dict(ctx_dept)
+    else:
+        hp = dict(zip(hybrid.classes_, (float(p) for p in hybrid.predict_proba([text])[0])))
+        probs = {c: (1 - w) * hp.get(c, 0.0) + w * ctx_dept.get(c, 0.0) for c in set(hp) | set(ctx_dept)}
+    ranked = sorted(probs.items(), key=lambda kv: -kv[1])
+    return ranked
+
+
 def _retrieve_similar(e5_vec: np.ndarray, top_k: int = 3):
     bundle = _get_bundle()
     pool = bundle["pool"]
@@ -92,7 +117,6 @@ def _retrieve_similar(e5_vec: np.ndarray, top_k: int = 3):
 
 def _build_clarification(text: str, status: str, top_depts: list[tuple[str, float]]) -> dict:
     """Generate dynamic, context-relevant clarification questions and options."""
-    low = text.lower()
     if status == "unrelated":
         return {
             "question": "This description does not appear to be a civic or government service petition. Could you describe the actual public issue or service request?",
@@ -100,28 +124,6 @@ def _build_clarification(text: str, status: str, top_depts: list[tuple[str, floa
                 "Report a civic issue (water, roads, streetlight, garbage, health, or police)",
                 "Request a new public facility or repair",
                 "Something else (explain below)",
-            ],
-        }
-
-    if "zebra" in low and "crossing" not in low:
-        return {
-            "question": "What do you mean by 'zebra'? Please clarify so we route this correctly:",
-            "options": [
-                "A zebra crossing needs repair or repainting",
-                "A new zebra crossing is required",
-                "An actual animal is on the road",
-                "Something else",
-            ],
-        }
-
-    if "zebra crossing" in low:
-        return {
-            "question": "What is the specific issue with the zebra crossing?",
-            "options": [
-                "The zebra crossing paint has faded or worn out",
-                "Please construct a new zebra crossing here",
-                "The zebra crossing is damaged or blocked",
-                "Something else",
             ],
         }
 
@@ -155,7 +157,7 @@ def classify_petition(
     clarification_response: Optional[str] = None,
 ) -> dict:
     """Run the full context-aware classification pipeline."""
-    from .triage import _clerk_for, _find_ward, detect_language, keyword_predict
+    from .triage import _clerk_for, _find_ward, detect_language, triage
 
     original_text = text or ""
     combined_text = original_text.strip()
@@ -190,25 +192,20 @@ def classify_petition(
         }
 
     bundle = _get_bundle()
-    feat, e5_vec = _encode_single(processed_text)
-
-    intent_probs = bundle["intent_clf"].predict_proba(feat)[0]
-    intent_classes = bundle["intent_classes"]
-    intent_idx = int(np.argmax(intent_probs))
-    intent = intent_classes[intent_idx]
-    intent_conf = float(intent_probs[intent_idx])
-
-    dept_probs = bundle["dept_clf"].predict_proba(feat)[0]
-    dept_classes = bundle["dept_classes"]
-    ranked_depts = sorted(zip(dept_classes, [float(p) for p in dept_probs]), key=lambda x: -x[1])
+    sc = context_scores(processed_text)
+    e5_vec = sc["e5"]
+    intent = max(sc["intent"], key=sc["intent"].get)
+    intent_conf = sc["intent"][intent]
+    # Only gate on intent when the classifier is clearly sure the text is NOT a clear petition. A borderline score
+    # must never block a real complaint, so uncertain cases continue to routing and are flagged for a clerk instead.
+    if intent != "valid_petition" and intent_conf < INTENT_MIN_CONFIDENCE:
+        intent, intent_conf = "valid_petition", 1.0 - intent_conf
+    ranked_depts = blended_department(processed_text, sc["dept"])
     top_dept, dept_conf = ranked_depts[0]
 
     similar = _retrieve_similar(e5_vec, top_k=3)
     semantic_agree = bool(similar and similar[0]["department"] == top_dept)
-
-    # Effective confidence: calibrated dept probability, boosted slightly by E5 semantic agreement
-    effective_conf = dept_conf * (0.96 + 0.04 * (1.0 if semantic_agree else 0.0))
-    effective_conf = min(0.99, round(effective_conf, 4))
+    effective_conf = round(min(0.99, dept_conf), 4)
 
     found_ward = _find_ward(processed_text, ward)
     clerk_id = _clerk_for(found_ward) if found_ward else None
@@ -216,75 +213,42 @@ def classify_petition(
     if intent == "unrelated":
         clar = _build_clarification(processed_text, "unrelated", ranked_depts)
         return {
-            "original_text": original_text,
-            "processed_text": processed_text,
-            "language": lang,
-            "classification_status": "unrelated",
-            "intent": intent,
-            "predicted_category": None,
-            "predicted_department": None,
-            "confidence": round(intent_conf, 4),
-            "urgency": "low",
-            "urgency_reason": "Input does not appear to be a government petition",
-            "ward": found_ward or "",
-            "clerk_id": None,
-            "issue": short_issue(processed_text),
-            "similar_examples": similar,
-            "semantic_agreement": False,
-            "clarification_question": clar["question"],
-            "clarification_options": clar["options"],
-            "needs_confirmation": False,
-            "model_version": bundle["version"],
+            "original_text": original_text, "processed_text": processed_text, "language": lang,
+            "classification_status": "unrelated", "intent": intent, "predicted_category": None,
+            "predicted_department": None, "confidence": round(intent_conf, 4), "urgency": "low",
+            "urgency_reason": "Input does not appear to be a government petition", "ward": found_ward or "",
+            "clerk_id": None, "issue": short_issue(processed_text), "similar_examples": similar,
+            "semantic_agreement": False, "clarification_question": clar["question"],
+            "clarification_options": clar["options"], "needs_confirmation": False, "model_version": bundle["version"],
         }
 
-    if intent in ("ambiguous", "incomplete") or effective_conf < CONFIDENCE_CONFIRM:
+    if intent in ("ambiguous", "incomplete"):
         status = "insufficient_info" if intent == "incomplete" else "ambiguous"
         clar = _build_clarification(processed_text, status, ranked_depts)
         return {
-            "original_text": original_text,
-            "processed_text": processed_text,
-            "language": lang,
-            "classification_status": status,
-            "intent": intent,
-            "predicted_category": None,
-            "predicted_department": None,
-            "confidence": round(effective_conf, 4),
-            "urgency": "mid",
-            "urgency_reason": "Clarification required before routing",
-            "ward": found_ward or "",
-            "clerk_id": None,
-            "issue": short_issue(processed_text),
-            "similar_examples": similar,
-            "semantic_agreement": semantic_agree,
-            "clarification_question": clar["question"],
-            "clarification_options": clar["options"],
-            "needs_confirmation": False,
-            "model_version": bundle["version"],
+            "original_text": original_text, "processed_text": processed_text, "language": lang,
+            "classification_status": status, "intent": intent, "predicted_category": None,
+            "predicted_department": None, "confidence": round(intent_conf, 4), "urgency": "mid",
+            "urgency_reason": "Clarification required before routing", "ward": found_ward or "",
+            "clerk_id": None, "issue": short_issue(processed_text), "similar_examples": similar,
+            "semantic_agreement": semantic_agree, "clarification_question": clar["question"],
+            "clarification_options": clar["options"], "needs_confirmation": False, "model_version": bundle["version"],
         }
 
-    # Valid petition: determine auto-route vs confirmation needed
-    needs_confirm = effective_conf < CONFIDENCE_AUTO_ROUTE or (bool(similar) and not semantic_agree)
+    # Clear petition: urgency, reason and review flags come from the main pipeline (evaluated model + guarded rules),
+    # NOT from keyword matching. Department comes from the blended score above.
+    core = triage(processed_text, ward=ward)
+    urgency, urgency_reason = core["urgency"], core["urgency_reason"]
+    soft_reasons = [r for r in core["review_reasons"] if r != "unknown ward"]
+    needs_confirm = bool(soft_reasons) or effective_conf < CONFIDENCE_CONFIRM or top_dept != core["department"] and effective_conf < CONFIDENCE_AUTO_ROUTE
     status = "confirm_needed" if needs_confirm else "valid"
-
-    kw = keyword_predict(processed_text, dept_hint=top_dept)
     return {
-        "original_text": original_text,
-        "processed_text": processed_text,
-        "language": lang,
-        "classification_status": status,
-        "intent": intent,
-        "predicted_category": CATEGORY_LABELS.get(top_dept, top_dept.capitalize()),
-        "predicted_department": top_dept,
-        "confidence": round(effective_conf, 4),
-        "urgency": kw["urgency"],
-        "urgency_reason": kw["reason"],
-        "ward": found_ward or "",
-        "clerk_id": clerk_id,
-        "issue": short_issue(processed_text),
-        "similar_examples": similar,
-        "semantic_agreement": semantic_agree,
-        "clarification_question": None,
-        "clarification_options": [],
-        "needs_confirmation": needs_confirm,
-        "model_version": bundle["version"],
+        "original_text": original_text, "processed_text": processed_text, "language": lang,
+        "classification_status": status, "intent": intent,
+        "predicted_category": CATEGORY_LABELS.get(top_dept, top_dept.capitalize()), "predicted_department": top_dept,
+        "confidence": effective_conf, "urgency": urgency, "urgency_reason": urgency_reason,
+        "ward": found_ward or "", "clerk_id": clerk_id, "issue": short_issue(processed_text),
+        "similar_examples": similar, "semantic_agreement": semantic_agree, "clarification_question": None,
+        "clarification_options": [], "needs_confirmation": needs_confirm, "review_reasons": soft_reasons,
+        "model_version": bundle["version"] + "+triage-v4",
     }
