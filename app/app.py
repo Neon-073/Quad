@@ -13,16 +13,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import pandas as pd  # noqa: E402
 import streamlit as st  # noqa: E402
-import streamlit.components.v1 as components  # noqa: E402
 
 import style  # noqa: E402
-from src import auth, db, voice_api  # noqa: E402
+from src import auth, db, voice, voice_api  # noqa: E402
 from src.models import read_rows  # noqa: E402
-
-_voice_recorder = components.declare_component(
-    "voice_recorder",
-    path=str(Path(__file__).resolve().parent / "voice_recorder"),
-)
 
 st.set_page_config(page_title="ARZIFLOW", page_icon="📄", layout="wide")
 db.init()
@@ -167,13 +161,23 @@ def citizen_home():
                  f"Signed in as {escape(me['display_name'])}. This demo uses synthetic data only: please do not enter real personal details.")
     tab_new, tab_mine = st.tabs(["File a petition", "My petitions"])
     with tab_new:
-        api_url = ensure_voice_api()
-        voice_res = _voice_recorder(api_url=api_url, key="voice_widget", default=None)
-        if isinstance(voice_res, dict) and voice_res.get("nonce") and voice_res["nonce"] != st.session_state.get("_voice_nonce"):
-            st.session_state["_voice_nonce"] = voice_res["nonce"]
-            st.session_state["petition_text"] = voice_res.get("transcription", "")
-            st.session_state["petition_source"] = "voice"
-            st.session_state["voice_meta"] = voice_res
+        ensure_voice_api()
+        with st.expander("Voice Petition Input (Record or Upload Audio)", expanded=True):
+            v_col1, v_col2 = st.columns([2, 1])
+            recorded_audio = v_col1.audio_input("Record your petition (English, தமிழ், हिन्दी, తెలుగు)", key="mic_audio")
+            uploaded_audio = v_col2.file_uploader("Or upload audio", type=["wav", "mp3", "webm", "ogg", "m4a"], key="up_audio")
+            active_audio = recorded_audio or uploaded_audio
+            if active_audio is not None:
+                if st.button("Convert to Text", type="primary", key="btn_transcribe_audio"):
+                    with st.spinner("Transcribing audio locally with Whisper..."):
+                        vres = voice.transcribe_audio(active_audio.getvalue(), active_audio.name or "recording.wav")
+                    if vres["success"]:
+                        st.session_state["petition_text"] = vres["transcription"]
+                        st.session_state["petition_source"] = "voice"
+                        st.session_state["voice_meta"] = vres
+                        st.rerun()
+                    else:
+                        st.error(vres.get("error") or "Transcription failed.")
 
         if st.session_state.get("voice_meta"):
             vm = st.session_state["voice_meta"]
@@ -186,12 +190,11 @@ def citizen_home():
                 "good",
             )
 
-        with st.form("new"):
-            text = st.text_area("Describe the problem (English, தமிழ், हिन्दी or a mix)", height=150,
-                                key="petition_text",
-                                placeholder="For example: No water supply on Gandhi Street for 5 days, children are suffering.")
-            ward = st.selectbox("Ward", ["I don't know"] + WARD_NAMES)
-            go = st.form_submit_button("Analyze & Submit petition", type="primary")
+        text = st.text_area("Describe the problem (English, தமிழ், हिन्दी or a mix)", height=150,
+                            key="petition_text",
+                            placeholder="For example: No water supply on Gandhi Street for 5 days, children are suffering.")
+        ward = st.selectbox("Ward", ["I don't know"] + WARD_NAMES)
+        go = st.button("Analyze & Submit petition", type="primary", key="btn_analyze_submit")
 
         if go:
             from src.context_classifier import classify_petition
@@ -233,44 +236,26 @@ def citizen_home():
                     st.session_state["pending_clar_text"] = clar_combined
                     st.rerun()
             else:
-                # valid or confirm_needed: show predicted category, department, confidence, and allow confirm/correct
-                pred_dept = pending["predicted_department"]
-                conf = pending["confidence"]
-                cat = pending.get("predicted_category") or pred_dept.capitalize()
-                badge_type = "alert" if st_code == "confirm_needed" else "good"
-                msg_head = "Please confirm the department" if st_code == "confirm_needed" else "Classification ready"
+                # valid or confirm_needed: automatically save and show tracking ID + classification summary
+                source = st.session_state.get("petition_source", "text")
+                pid = db.save_classified_petition(
+                    pending,
+                    source=source,
+                    petitioner=me["display_name"],
+                    owner=me["username"],
+                    clarification_response=st.session_state.get("pending_clar_text"),
+                )
+                st.session_state["petition_source"] = "text"
+                st.session_state.pop("voice_meta", None)
+                st.session_state.pop("pending_cls", None)
+                st.session_state.pop("pending_clar_text", None)
+                p = db.get(pid)
                 style.notice(
-                    f"<b>{msg_head}</b> · Category: <b>{escape(cat)}</b> · "
-                    f"Department: <b>{escape(pred_dept.capitalize())}</b> · Confidence: <b>{conf:.0%}</b>"
-                    f"<br><span style='color:#5E6B6F'>Urgency: {escape(pending['urgency'].upper())} — {escape(pending['urgency_reason'])}</span>",
-                    badge_type,
+                    f"<b>Petition received!</b> Your tracking ID is <b>{pid}</b>. Follow it under My petitions.",
+                    "good",
                 )
-                chosen_dept = st.selectbox(
-                    "Confirm or correct department",
-                    DEPTS,
-                    index=DEPTS.index(pred_dept) if pred_dept in DEPTS else 0,
-                    key="confirm_dept_select",
-                )
-                if st.button("Confirm & Save Petition", type="primary", key="btn_confirm_save"):
-                    source = st.session_state.get("petition_source", "text")
-                    pid = db.save_classified_petition(
-                        pending,
-                        source=source,
-                        petitioner=me["display_name"],
-                        owner=me["username"],
-                        final_department=chosen_dept,
-                        clarification_response=st.session_state.get("pending_clar_text"),
-                    )
-                    st.session_state["petition_source"] = "text"
-                    st.session_state.pop("voice_meta", None)
-                    st.session_state.pop("pending_cls", None)
-                    st.session_state.pop("pending_clar_text", None)
-                    p = db.get(pid)
-                    style.notice(
-                        f"<b>Petition saved!</b> Tracking ID: <b>{pid}</b>. Routed to <b>{escape(final(p, 'department'))}</b>"
-                        + (f", {escape(p['ward'])}." if p["ward"] else ". Ward will be confirmed by a clerk."),
-                        "good",
-                    )
+                if p["urgency"] == "high":
+                    style.notice("Marked as urgent. It will be looked at first.", "alert")
     with tab_mine:
         mine = db.list_petitions(owner=me["username"])
         mine.sort(key=lambda r: r["created_at"], reverse=True)

@@ -361,6 +361,7 @@
       window.parent.postMessage({
         isStreamlitMessage: true,
         type: "streamlit:setComponentValue",
+        dataType: "json",
         value: {
           transcription: data.transcription,
           detected_language: data.detected_language,

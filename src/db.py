@@ -118,8 +118,12 @@ def init():
 
 
 def _next_id(con, year):
-    n = con.execute("SELECT COUNT(*) AS cnt FROM petitions").fetchone()["cnt"] + 1
-    return f"ARZ-{year}-{n:04d}"
+    r = con.execute(
+        "SELECT COALESCE(MAX(CAST(SPLIT_PART(id, '-', 3) AS INTEGER)), 0) + 1 AS nxt "
+        "FROM petitions WHERE id LIKE %s",
+        (f"ARZ-{year}-%",),
+    ).fetchone()
+    return f"ARZ-{year}-{r['nxt']:04d}"
 
 
 def _db_duplicates(con, emb, ward, department, k=3, exclude_id=None):

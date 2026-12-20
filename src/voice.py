@@ -138,7 +138,7 @@ def transcribe_audio(file_bytes: bytes, filename: str = "recording.webm") -> dic
             audio,
             task="transcribe",  # preserve original spoken language
             beam_size=5,
-            vad_filter=True,
+            vad_filter=False,
         )
         text = " ".join(seg.text.strip() for seg in segments if seg.text.strip()).strip()
         elapsed = round(time.perf_counter() - t0, 3)
